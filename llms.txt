@@ -26,7 +26,7 @@ Everything below is taken from the pages on micahprentice.com.
 ## Pages
 
 - [Home](https://micahprentice.com/): What Micah does in home services, proof of value, corporate initiatives, and how to get in touch.
-- [More](https://micahprentice.com/more): Workshop — incubator projects, ikigai, bookshelf, and In your corner.
+- [Past ideas](https://micahprentice.com/past-ideas): Older projects — Homventory, Quantec Power, Speeedbiz, and The Build Podcast.
 - [Custom event software](https://micahprentice.com/events): Branded registration, RSVP, check-in, attendee portals, and follow-up for corporate events.
 - [Homventory](https://micahprentice.com/homventory): Free tool that turns listing photos into a tap-to-decide inventory of what conveys with a home.
 

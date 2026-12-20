@@ -14,7 +14,7 @@ Everything below is taken from the pages on micahprentice.com.
 ## Ventures
 
 - [Roxy’s Plumbing & Drain](https://roxysplumbing.com): Plumbing and drain company in Tampa.
-- [Prism](https://getprismpro.com): The OS for trade service businesses. Generate demand, intelligent pricing, beautiful presentation, payment processing, and intelligent nurturing from one place.
+- [Prism](https://getprismpro.com): The OS for trade service businesses. Admin side: demand, intelligent pricing, presentation, payments, and nurturing. Crew side: smart routing, aligned incentives, performance & pay, gamified productivity, and clear roles.
 - Demand generation: through a lens of business sense — not just marketing strategy. Interpersonal skills, buyer psychology, and behavioral science focused on what actually causes someone to buy.
 - Holiday lighting (Tampa and Louisville): [Ugly Sweater Holiday Lighting](https://uglysweaterlights.com) and [Holiday Lighting of Kentuckiana](https://christmaslightingky.com).
 

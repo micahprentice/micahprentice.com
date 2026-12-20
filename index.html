@@ -456,9 +456,31 @@ picture { display: contents; }
 .spot-ctas .btn { padding: 10px 16px; font-size: 13px; }
 .btn-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.18); }
 .btn-light:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
-.stage-tabs { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-.stage-tabs button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 600; padding: 6px 11px; border-radius: 99px; cursor: pointer; transition: .2s; white-space: nowrap; line-height: 1.2; }
-.stage-tabs button.on { background: #fff; color: #0C1A2E; border-color: #fff; }
+.prism-lanes { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.prism-lane {
+  display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 10px 12px; align-items: start;
+  width: 100%; padding: 10px 12px; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08); background: transparent;
+  text-align: left; cursor: pointer; transition: background .2s, border-color .2s;
+}
+.prism-lane:hover { background: rgba(255,255,255,0.04); }
+.prism-lane.on { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
+.lane-kicker {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.42); padding-top: 2px;
+}
+.prism-lane.on .lane-kicker { color: #fff; }
+.lane-caps { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 0; min-width: 0; }
+.lane-cap {
+  background: none; border: 0; padding: 0; margin: 0; font: inherit;
+  font-size: 12.5px; font-weight: 600; line-height: 1.45;
+  color: rgba(255,255,255,0.48); cursor: pointer; white-space: nowrap;
+}
+.prism-lane.on .lane-cap { color: rgba(255,255,255,0.74); }
+.lane-cap.on { color: #fff; }
+.lane-cap:not(:last-child)::after {
+  content: '·'; margin: 0 8px; color: rgba(255,255,255,0.28); font-weight: 700;
+}
 .spot-disclaimer { margin-top: 10px; font-size: 11.5px; color: rgba(255,255,255,0.5); font-style: italic; display: flex; align-items: center; gap: 6px; }
 .spot-disclaimer svg { width: 12px; height: 12px; flex-shrink: 0; }
 
@@ -985,8 +1007,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .leaf-logo.wide { width: 64px; }
   #chat-drawer { right: 16px; bottom: 84px; height: 70vh; }
   .spotlight { padding: 18px 16px 16px; border-radius: 20px; }
-  .stage-tabs { gap: 5px; }
-  .stage-tabs button { font-size: 10.5px; padding: 6px 10px; }
+  .prism-lane { grid-template-columns: 1fr; padding: 10px 12px; gap: 4px; }
+  .lane-cap { font-size: 12.5px; }
   .hero-h1 { font-size: 40px; }
   #chat-fab { right: 16px; bottom: 16px; }
   .int-row { grid-template-columns: 1fr; }
@@ -1106,11 +1128,30 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         </div>
       </div>
 
-      <div class="stage-tabs" id="stage-tabs">
-        <button class="on" data-view="0">Generate demand</button><button data-view="1">Intelligent pricing</button><button data-view="2">Beautiful presentation</button><button data-view="3">Payment processing</button><button data-view="4">Intelligent nurturing</button>
+      <div class="prism-lanes" id="prism-lanes">
+        <div class="prism-lane on" data-side="admin">
+          <span class="lane-kicker">Admin</span>
+          <div class="lane-caps">
+            <button type="button" class="lane-cap on" data-side="admin" data-view="0">Generate demand</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="1">Intelligent pricing</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="2">Beautiful presentation</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="3">Payment processing</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="4">Intelligent nurturing</button>
+          </div>
+        </div>
+        <div class="prism-lane" data-side="crew">
+          <span class="lane-kicker">Crew</span>
+          <div class="lane-caps">
+            <button type="button" class="lane-cap" data-side="crew" data-view="0">Smart routing</button>
+            <button type="button" class="lane-cap" data-side="crew" data-view="1">Aligned incentives</button>
+            <button type="button" class="lane-cap" data-side="crew" data-view="2">Performance &amp; pay</button>
+            <button type="button" class="lane-cap" data-side="crew" data-view="3">Gamified productivity</button>
+            <button type="button" class="lane-cap" data-side="crew" data-view="4">Clear roles</button>
+          </div>
+        </div>
       </div>
       <div class="spot-foot">
-        <p><strong>Generate demand, intelligent pricing, beautiful presentation, payment processing, and intelligent nurturing</strong> — one OS, built from the field up.</p>
+        <p><strong>One OS for both sides of the business</strong> — demand, pricing, and payments for the office; smart routing, aligned incentives, and gamified performance for the crew.</p>
         <div class="spot-ctas">
           <a class="btn btn-light" href="https://getprismpro.com" target="_blank" rel="noopener">getprismpro.com <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
@@ -1146,7 +1187,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         </div>
         <div class="pillar-kicker">Software</div>
         <h3>The OS for the trades</h3>
-        <p>The operating system for trade service businesses — generate demand, intelligent pricing, beautiful presentation, payment processing, and intelligent nurturing in one place, built from the field up.</p>
+        <p>The operating system for trade service businesses — demand, intelligent pricing, presentation, payments, and nurturing on the admin side; smart routing, aligned incentives, and performance pay for the crew.</p>
         <a class="go" href="https://getprismpro.com" target="_blank" rel="noopener">getprismpro.com <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9.5 9.5 3M4.5 3H9.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </article>
       <article class="pillar-card reveal" data-delay="2">
@@ -1420,7 +1461,7 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
     ['Riverbend Church', 'Steeple + wreaths', '$4,200'],
     ['The Garners', 'Roofline + wrap', '$1,860'],
   ];
-  const views = [
+  const adminViews = [
     () => `<div class="ui-h"><b>Demand</b><span class="btnx">+ Campaign</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>Leads</small><b>32</b></div><div class="ui-kpi"><small>Booked</small><b class="g">11</b></div><div class="ui-kpi"><small>Conv</small><b>34%</b></div></div>
       ${[['Whitaker residence', 'Google · estimate form', 'New'], ['Oak Hill HOA', 'Referral · warm', 'Warm'], ['Dr. Patel', 'Retarget · opened 2x', 'Warm'], ['Riverbend Church', 'Direct · missed call', 'New'], ['The Garners', 'Repeat · last year', 'Hot']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${i % 3 === 0 ? 'q' : 's'}">${j[2]}</span></div>`).join('')}`,
@@ -1436,19 +1477,60 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
       ${jobs.slice(0, 2).map(j => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">Card on file</span><span class="p">${j[2]}</span><span class="pill paid">Paid</span></div>`).join('')}`,
     () => `<div class="ui-h"><b>Nurture</b><span class="btnx">+ Sequence</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>In sequence</small><b>24</b></div><div class="ui-kpi"><small>Replied</small><b class="g">7</b></div><div class="ui-kpi"><small>Booked</small><b>4</b></div></div>
-      ${[['Whitaker residence', 'Day 2 · value recap', 'Active'], ['Oak Hill HOA', 'Day 5 · social proof', 'Active'], ['Dr. Patel', 'Day 9 · bump price', 'Paused'], ['Riverbend Church', 'Booked from SMS', 'Won'], ['The Garners', 'Day 14 · last look', 'Active']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${j[2] === 'Won' ? 'paid' : j[2] === 'Paused' ? 'd' : 'n'}">${j[2]}</span></div>`).join('')}`,
+      ${[['Whitaker residence', 'Day 2 · value recap', 'Active'], ['Oak Hill HOA', 'Day 5 · social proof', 'Active'], ['Dr. Patel', 'Day 9 · bump price', 'Paused'], ['Riverbend Church', 'Booked from SMS', 'Won'], ['The Garners', 'Day 14 · last look', 'Active']].map((j) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${j[2] === 'Won' ? 'paid' : j[2] === 'Paused' ? 'd' : 'n'}">${j[2]}</span></div>`).join('')}`,
   ];
-  const main = $('#ui-main'), tabs = $$('#ui-tabs span'), stageTabs = $$('#stage-tabs button');
-  let cur = -1, timer;
+  const crewViews = [
+    () => `<div class="ui-h"><b>Smart routing</b><span class="btnx">Optimize</span></div>
+      <div class="ui-crews">${[['Crew A · Tyler', ['Whitaker', 'Patel', 'Garners']], ['Crew B · Marcus', ['Oak Hill HOA']], ['Crew C · Dee', ['Riverbend', 'Two Rivers']], ['Crew D · Sam', ['Service calls']]].map(c => `<div class="ui-crew"><b><i></i>${c[0]}</b><div class="st">${c[1].map(s => `<span>${s}</span>`).join('')}</div></div>`).join('')}</div>`,
+    () => `<div class="ui-h"><b>Aligned incentives</b><span class="btnx">This week</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>Job split</small><b>38%</b></div><div class="ui-kpi"><small>Bonus pool</small><b class="g">$1.2k</b></div><div class="ui-kpi"><small>On-time</small><b>96%</b></div></div>
+      ${[['Tyler', 'Lead tech · 38% + bonus', '$1,840'], ['Marcus', 'Tech · 32% + quality', '$1,260'], ['Dee', 'Tech · 32%', '$980'], ['Sam', 'Apprentice · 18% + mentorship', '$640']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i ? 's' : 'paid'}">${i ? 'On track' : 'Top split'}</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Performance & pay</b><span class="btnx">Pay period</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>Hours</small><b>41.5</b></div><div class="ui-kpi"><small>Jobs</small><b>18</b></div><div class="ui-kpi"><small>Take-home</small><b class="g">$2,410</b></div></div>
+      ${[['Tyler', 'CSAT 4.9 · 0 callbacks', '$2,410'], ['Marcus', 'CSAT 4.7 · 1 callback', '$1,880'], ['Dee', 'CSAT 4.8 · on-time 100%', '$1,640'], ['Sam', 'Ride-along · 3 signed off', '$920']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i === 0 ? 'paid' : 'q'}">${i === 0 ? 'Lead' : 'Paid Fri'}</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Gamified productivity</b><span class="btnx">This week</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>Streak</small><b>12d</b></div><div class="ui-kpi"><small>Points</small><b class="g">840</b></div><div class="ui-kpi"><small>Rank</small><b>#1</b></div></div>
+      ${[['Tyler', '12-day streak · 3 badges', '840'], ['Marcus', 'Route king · 2 badges', '710'], ['Dee', 'Zero callbacks', '640'], ['Sam', 'First solo close', '290']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i === 0 ? 'paid' : 'n'}">${i === 0 ? 'Leading' : 'In it'}</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Clear roles</b><span class="btnx">Org</span></div>
+      <div class="ui-crews">${[['Lead tech', ['Quote on-site', 'Coach techs', 'Own CSAT']], ['Tech', ['Run the job', 'Upsell add-ons', 'Close clean']], ['Apprentice', ['Assist', 'Learn the system', 'Ride-alongs']], ['Dispatcher', ['Smart routes', 'Fill gaps', 'Text the customer']]].map(c => `<div class="ui-crew"><b><i></i>${c[0]}</b><div class="st">${c[1].map(s => `<span>${s}</span>`).join('')}</div></div>`).join('')}</div>`,
+  ];
+  const chromeTabs = {
+    admin: ['Demand', 'Pricing', 'Present', 'Pay', 'Nurture'],
+    crew: ['Route', 'Split', 'Board', 'Streaks', 'Roles'],
+  };
+  const main = $('#ui-main'), tabs = $$('#ui-tabs span');
+  const lanes = $$('#prism-lanes .prism-lane');
+  const caps = $$('#prism-lanes .lane-cap');
+  let side = 'admin', cur = -1, timer;
+  function pack() { return side === 'admin' ? adminViews : crewViews; }
   function show(i) {
-    if (i === cur) return; cur = i;
-    main.innerHTML = `<div class="ui-view">${views[i]()}</div>`;
+    cur = i;
+    main.innerHTML = `<div class="ui-view">${pack()[i]()}</div>`;
     requestAnimationFrame(() => $('.ui-view', main).classList.add('on'));
-    tabs.forEach((t, k) => t.classList.toggle('on', k === i));
-    stageTabs.forEach((t, k) => t.classList.toggle('on', k === i));
+    tabs.forEach((t, k) => {
+      t.textContent = chromeTabs[side][k];
+      t.classList.toggle('on', k === i);
+    });
+    lanes.forEach(l => l.classList.toggle('on', l.dataset.side === side));
+    caps.forEach(c => c.classList.toggle('on', c.dataset.side === side && +c.dataset.view === i));
   }
-  function auto() { clearInterval(timer); if (!reduceMotion) timer = setInterval(() => show((cur + 1) % views.length), 3800); }
-  stageTabs.forEach(b => b.addEventListener('click', () => { show(+b.dataset.view); auto(); }));
+  function setSide(s, i = 0) {
+    side = s;
+    show(i);
+    auto();
+  }
+  function auto() {
+    clearInterval(timer);
+    if (!reduceMotion) timer = setInterval(() => show((cur + 1) % 5), 3800);
+  }
+  lanes.forEach(l => l.addEventListener('click', (e) => {
+    if (e.target.closest('.lane-cap')) return;
+    setSide(l.dataset.side, 0);
+  }));
+  caps.forEach(c => c.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setSide(c.dataset.side, +c.dataset.view);
+  }));
   show(0); auto();
   // pause rotation when off-screen
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? auto() : clearInterval(timer))).observe(wrap);

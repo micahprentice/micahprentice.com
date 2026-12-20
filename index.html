@@ -163,7 +163,7 @@
   --shadow: 0 4px 24px rgba(11,18,32,0.06);
   --shadow-lg: 0 20px 60px rgba(11,18,32,0.12);
   --nav-h: 64px;
-  --ease: cubic-bezier(.22,.8,.26,.99);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html { scroll-behavior: smooth; overflow-x: hidden; }
@@ -208,7 +208,7 @@ picture { display: contents; }
   transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .18s, border-color .18s, color .18s;
   white-space: nowrap; line-height: 1; position: relative; overflow: hidden;
 }
-.btn svg { width: 16px; height: 16px; }
+.btn svg { width: 16px; height: 16px; transition: transform .22s var(--ease); }
 .btn:active { transform: scale(.97); }
 .btn-primary { background: var(--text); color: #fff; box-shadow: 0 6px 18px rgba(12,26,46,0.18); }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(12,26,46,0.24); }
@@ -229,13 +229,13 @@ picture { display: contents; }
 @keyframes shine { 0%, 60% { left: -80%; } 100% { left: 140%; } }
 
 /* ─── REVEAL / MOTION ─── */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .46s var(--ease), transform .46s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
-.reveal[data-delay="1"] { transition-delay: .08s; }
-.reveal[data-delay="2"] { transition-delay: .16s; }
-.reveal[data-delay="3"] { transition-delay: .24s; }
-.reveal[data-delay="4"] { transition-delay: .32s; }
-.split-word { display: inline-block; opacity: 0; transform: translateY(14px) rotate(1deg); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+.reveal[data-delay="1"] { transition-delay: .06s; }
+.reveal[data-delay="2"] { transition-delay: .12s; }
+.reveal[data-delay="3"] { transition-delay: .18s; }
+.reveal[data-delay="4"] { transition-delay: .24s; }
+.split-word { display: inline-block; opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity .4s var(--ease), transform .4s var(--ease); }
 .split-word.in { opacity: 1; transform: none; }
 
 #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--prism-grad); z-index: 999; transition: width .1s linear; }
@@ -331,11 +331,25 @@ picture { display: contents; }
   overflow: hidden; isolation: isolate;
 }
 .spotlight::before {
-  content: ''; position: absolute; inset: -40%; z-index: -1;
+  content: ''; position: absolute; inset: -40%; z-index: 0;
   background: conic-gradient(from 180deg at 50% 50%, rgba(37,99,235,0.18), rgba(14,42,82,0.14), rgba(37,99,235,0.16), rgba(14,42,82,0.18));
-  filter: blur(60px); opacity: .55; animation: spin 28s linear infinite;
+  filter: blur(60px); opacity: .55; animation: spin 28s linear infinite; pointer-events: none;
+}
+.spotlight::after {
+  content: ''; position: absolute; left: 18%; top: 6%; width: 64%; height: 48%;
+  border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, rgba(59,130,246,0.34) 0%, rgba(30,64,175,0.1) 42%, transparent 70%);
+  animation: glowBreath 7.5s ease-in-out infinite; transform: translateZ(0);
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes glowBreath {
+  0%,100% { opacity: .42; transform: scale(1); }
+  50% { opacity: .88; transform: scale(1.14); }
+}
+.spot-head, .stage-wrap, .prism-lanes, .spot-foot, .engine { position: relative; z-index: 1; }
+.spotlight:not(.is-live) .dev-float,
+.spotlight:not(.is-live)::before,
+.spotlight:not(.is-live)::after { animation-play-state: paused; }
 .spot-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .spot-brand { display: flex; align-items: center; gap: 10px; }
 .spot-brand img { width: 30px; height: 36px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
@@ -353,12 +367,15 @@ picture { display: contents; }
   position: absolute; left: 0; top: 0; width: 560px; height: 400px; transform-origin: 0 0;
   transform-style: preserve-3d; transform: scale(var(--s, 1));
 }
-.stage-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .35s ease-out; }
-.dev { position: absolute; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.45)); will-change: transform; }
+.stage-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s var(--ease); }
+.dev { position: absolute; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.45)); }
 .dev-float { animation: floaty 7s ease-in-out infinite; }
 .dev-tablet.dev-float { animation-duration: 8.5s; animation-delay: -2s; }
 .dev-phone.dev-float { animation-duration: 6.5s; animation-delay: -4s; }
-@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes floaty {
+  0%,100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
 
 .dev-desktop { left: 80px; top: 6px; width: 400px; }
 .dev-desktop .bezel { background: #0F172A; border-radius: 14px; padding: 9px; border: 1px solid rgba(255,255,255,0.08); }
@@ -390,9 +407,10 @@ picture { display: contents; }
 .ui-side .it i { width: 6px; height: 6px; border-radius: 2px; background: #CBD5E1; }
 .ui-side .it.on { background: #F1F5FF; color: #0C1A2E; }
 .ui-side .it.on i { background: var(--prism-grad); }
-.ui-main { flex: 1; padding: 8px 9px; min-width: 0; position: relative; }
-.ui-view { position: absolute; inset: 8px 9px; opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .45s var(--ease); pointer-events: none; }
+.ui-main { flex: 1; padding: 8px 9px; min-width: 0; position: relative; overflow: hidden; }
+.ui-view { position: absolute; inset: 8px 9px; opacity: 0; transform: translate3d(8px, 0, 0); transition: opacity .32s var(--ease), transform .32s var(--ease); pointer-events: none; }
 .ui-view.on { opacity: 1; transform: none; }
+.ui-view.out { opacity: 0; }
 .ui-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .ui-h b { font-size: 9.5px; letter-spacing: -0.2px; }
 .ui-h .btnx { background: #0C1A2E; color: #fff; border-radius: 4px; padding: 2px 6px; font-size: 6.5px; font-weight: 700; }
@@ -456,12 +474,13 @@ picture { display: contents; }
 .spot-ctas .btn { padding: 10px 16px; font-size: 13px; }
 .btn-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.18); }
 .btn-light:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+.btn-light:hover svg { transform: translate(2px, -2px); }
 .prism-lanes { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .prism-lane {
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   width: 100%; padding: 10px 12px; border-radius: 14px;
   border: 1px solid rgba(255,255,255,0.08); background: transparent;
-  text-align: left; cursor: pointer; transition: background .2s, border-color .2s, opacity .2s;
+  text-align: left; cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease), transform .2s var(--ease);
 }
 .prism-lane:hover { background: rgba(255,255,255,0.04); }
 .prism-lane.on { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.16); }
@@ -479,11 +498,11 @@ picture { display: contents; }
   font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.2;
   color: rgba(255,255,255,0.52); cursor: pointer; white-space: nowrap;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  transition: background .18s, color .18s, border-color .18s;
+  min-height: 32px; transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
 }
 .prism-lane.on .lane-cap { color: rgba(255,255,255,0.78); background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
 .lane-cap.on { background: #fff; color: #0C1A2E; border-color: #fff; }
-.lane-cap:not(.on):hover { color: #fff; border-color: rgba(255,255,255,0.28); }
+.lane-cap:not(.on):hover { color: #fff; border-color: rgba(255,255,255,0.28); transform: translateY(-1px); }
 .spot-disclaimer { margin-top: 10px; font-size: 11.5px; color: rgba(255,255,255,0.5); font-style: italic; display: flex; align-items: center; gap: 6px; }
 .spot-disclaimer svg { width: 12px; height: 12px; flex-shrink: 0; }
 
@@ -567,7 +586,7 @@ section { padding: 88px 0; }
   background: #fff; border: 1px solid var(--border); border-radius: 22px;
   padding: 0 0 22px; box-shadow: var(--shadow);
   display: flex; flex-direction: column; gap: 10px;
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
   min-width: 0; overflow: hidden;
 }
 .pillar-visual {
@@ -594,7 +613,7 @@ section { padding: 88px 0; }
 section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-.pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #C5D0DC; }
 .pillar-kicker {
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary);
 }
@@ -606,7 +625,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   min-height: 44px;
 }
 .pillar-card .go:hover { color: var(--primary); }
-.pillar-card .go svg { width: 14px; height: 14px; }
+.pillar-card .go svg { width: 14px; height: 14px; transition: transform .22s var(--ease); }
+.pillar-card .go:hover svg { transform: translate(2px, -2px); }
 .quiet-strip {
   margin-top: 28px; padding: 20px 24px; border-radius: 16px;
   background: var(--bg-alt); border: 1px solid var(--border-light);
@@ -634,7 +654,9 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   background: linear-gradient(160deg, #070B14 0%, #0B1B33 100%);
   color: #fff; border-radius: 24px; padding: 36px 32px;
   box-shadow: 0 30px 80px rgba(11,18,32,0.22), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
 }
+.corp-card:hover { transform: translateY(-3px); box-shadow: 0 36px 88px rgba(11,18,32,0.28), inset 0 1px 0 rgba(255,255,255,0.1); }
 .corp-card h3 { font-size: 26px; font-weight: 750; letter-spacing: -0.6px; margin-bottom: 10px; }
 .corp-card p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 22px; }
 .corp-card .btn { background: #fff; color: var(--text); }
@@ -736,6 +758,10 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 .lev-ring-base { fill: none; stroke: rgba(255,255,255,.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .lev-ring { fill: none; stroke: rgba(255,255,255,.16); stroke-width: .18; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1); }
 .lev-ring.on { stroke-dashoffset: 0; }
+.lev-orbit { transform-origin: 50px 50px; animation: levOrbit 42s linear infinite; }
+.lev-ring-spin { fill: none; stroke: rgba(126,176,255,.32); stroke-width: .12; stroke-dasharray: .06 .14; }
+@keyframes levOrbit { to { transform: rotate(360deg); } }
+.lev-diagram:not(.lev-live) .lev-orbit { animation-play-state: paused; }
 .lev-line { stroke: var(--lev-line); stroke-width: .22; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s var(--ease), stroke .5s var(--ease), opacity .5s var(--ease); }
 .lev-line.on { stroke-dashoffset: 0; }
 .lev-diagram.has-sel .lev-line.on { opacity: .45; }
@@ -764,7 +790,11 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 .lev-node.sel .lev-label { color: #fff; font-weight: 600; }
 
 .lev-core { position: absolute; left: 50%; top: 50%; width: 25%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none; }
-.lev-core-ring { position: absolute; inset: 0; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.12)); box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); }
+.lev-core-ring { position: absolute; inset: 0; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.12)); box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); animation: coreGlow 5.5s ease-in-out infinite; }
+@keyframes coreGlow {
+  0%,100% { box-shadow: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 0 0 rgba(37,99,235,0); }
+  50% { box-shadow: 0 24px 70px -16px rgba(37,99,235,.4), 0 0 0 8px rgba(37,99,235,.08); }
+}
 .lev-core-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--lev-bg); display: block; }
 .lev-mult { position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%); display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 11px 6px; border-radius: 99px; background: #fff; color: var(--text); white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
 .lev-mult small { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -803,7 +833,9 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .lev-panel h3 { font-size: 27px; }
   .lev-outcome { margin-top: 40px; padding-top: 28px; } .lev-out-main { font-size: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .lev-hint i { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lev-hint i, .lev-orbit, .lev-core-ring { animation: none; }
+}
 
 /* ─── BOOKS (shelf) ─── */
 #books { background: var(--bg-alt); overflow: hidden; }
@@ -1012,14 +1044,15 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .spotlight { padding: 18px 16px 16px; border-radius: 20px; }
   .prism-lane { padding: 9px 10px; gap: 7px; }
   .lane-caps { display: grid; grid-template-columns: repeat(2, max-content); gap: 5px; }
-  .lane-cap { font-size: 11px; padding: 5px 9px; }
+  .lane-cap { font-size: 11px; padding: 7px 10px; min-height: 36px; }
   .hero-h1 { font-size: 40px; }
   #chat-fab { right: 16px; bottom: 16px; }
   .int-row { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal, .split-word, .leaf, .book, .tree-node::before { opacity: 1 !important; transform: none !important; }
+  .reveal, .split-word, .leaf, .book, .tree-node::before, .ui-view { opacity: 1 !important; transform: none !important; }
+  .spotlight::after, .spotlight::before, .dev-float, .lev-orbit, .lev-core-ring { animation: none !important; }
 }
 </style>
 </head>
@@ -1067,7 +1100,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
       </div>
 
       <div class="contact-card reveal" data-delay="4" id="contact-card">
-        <div class="contact-avatar"><img src="micah-avatar.webp" srcset="micah-avatar-240.webp 240w, micah-avatar.webp 480w" sizes="72px" width="480" height="480" alt="Micah Prentice" /></div>
+        <div class="contact-avatar"><img src="micah-avatar.webp" srcset="micah-avatar-240.webp 240w, micah-avatar.webp 480w" sizes="72px" width="480" height="480" alt="Micah Prentice" loading="eager" fetchpriority="high" decoding="async" /></div>
         <div>
           <div class="contact-name">Micah Prentice</div>
           <div class="contact-role">Operator · Prism founder · Tampa</div>
@@ -1081,7 +1114,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
     </div>
 
     <!-- SPOTLIGHT: Prism on desktop / iPad / iPhone -->
-    <div class="spotlight reveal" data-delay="2" id="spotlight">
+    <div class="spotlight reveal is-live" data-delay="2" id="spotlight">
       <div class="spot-head">
         <div class="spot-brand">
           <picture><source type="image/avif" srcset="logos/prism-60.avif" /><source type="image/webp" srcset="logos/prism-60.webp" /><img src="logos/prism-60.png" width="60" height="74" alt="Prism logo" /></picture>
@@ -1227,6 +1260,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         <svg class="lev-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="levG0" gradientUnits="userSpaceOnUse" x1="50.00" y1="35.80" x2="50.00" y2="23.20"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#7EB0FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="levG1" gradientUnits="userSpaceOnUse" x1="62.30" y1="42.90" x2="73.21" y2="36.60"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#7EB0FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="levG2" gradientUnits="userSpaceOnUse" x1="62.30" y1="57.10" x2="73.21" y2="63.40"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#7EB0FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="levG3" gradientUnits="userSpaceOnUse" x1="50.00" y1="64.20" x2="50.00" y2="76.80"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#7EB0FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="levG4" gradientUnits="userSpaceOnUse" x1="37.70" y1="57.10" x2="26.79" y2="63.40"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#7EB0FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="levG5" gradientUnits="userSpaceOnUse" x1="37.70" y1="42.90" x2="26.79" y2="36.60"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#7EB0FF"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
           <circle class="lev-ring-base" cx="50" cy="50" r="36"/>
+          <g class="lev-orbit"><circle class="lev-ring-spin" cx="50" cy="50" r="36" pathLength="1"/></g>
           <circle class="lev-ring" cx="50" cy="50" r="36" pathLength="1" transform="rotate(-90 50 50)"/>
           <line class="lev-line" pathLength="1" x1="50.00" y1="35.80" x2="50.00" y2="23.20"/><line class="lev-line" pathLength="1" x1="62.30" y1="42.90" x2="73.21" y2="36.60"/><line class="lev-line" pathLength="1" x1="62.30" y1="57.10" x2="73.21" y2="63.40"/><line class="lev-line" pathLength="1" x1="50.00" y1="64.20" x2="50.00" y2="76.80"/><line class="lev-line" pathLength="1" x1="37.70" y1="57.10" x2="26.79" y2="63.40"/><line class="lev-line" pathLength="1" x1="37.70" y1="42.90" x2="26.79" y2="36.60"/>
           <g id="lev-pulses"></g>
@@ -1401,8 +1435,16 @@ function toggleMobileMenu() { $('#mobile-menu').classList.toggle('open'); }
 // ═══════════════════════════════════════════
 const revealObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
-}, { threshold: 0.12 });
+}, { threshold: 0.04, rootMargin: '0px 0px -6% 0px' });
 $$('.reveal').forEach(el => revealObs.observe(el));
+const markVisibleReveals = () => {
+  $$('.reveal:not(.in)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 1.12 && r.bottom > 0) el.classList.add('in');
+  });
+};
+requestAnimationFrame(markVisibleReveals);
+window.addEventListener('load', markVisibleReveals);
 
 $$('.h2').forEach(el => {
   if (el.children.length) return;
@@ -1499,10 +1541,28 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
   const caps = $$('#prism-lanes .lane-cap');
   let side = 'admin', cur = -1, timer;
   function pack() { return side === 'admin' ? adminViews : crewViews; }
-  function show(i) {
+  function show(i, fromSide) {
+    if (i === cur && (fromSide === undefined || fromSide === side) && $('.ui-view.on', main)) return;
+    const dir = fromSide && fromSide !== side ? (side === 'crew' ? 1 : -1) : (i >= cur ? 1 : -1);
+    const incoming = document.createElement('div');
+    incoming.className = 'ui-view';
+    if (!reduceMotion && cur !== -1) incoming.style.transform = `translate3d(${dir * 10}px, 0, 0)`;
+    incoming.innerHTML = pack()[i]();
+    const outgoing = $$('.ui-view', main);
+    main.appendChild(incoming);
+    requestAnimationFrame(() => {
+      incoming.classList.add('on');
+      incoming.style.transform = '';
+      outgoing.forEach(el => {
+        el.classList.remove('on');
+        el.classList.add('out');
+        if (!reduceMotion) el.style.transform = `translate3d(${dir * -8}px, 0, 0)`;
+        const done = () => { el.remove(); };
+        el.addEventListener('transitionend', done, { once: true });
+        setTimeout(done, 420);
+      });
+    });
     cur = i;
-    main.innerHTML = `<div class="ui-view">${pack()[i]()}</div>`;
-    requestAnimationFrame(() => $('.ui-view', main).classList.add('on'));
     tabs.forEach((t, k) => {
       t.textContent = chromeTabs[side][k];
       t.classList.toggle('on', k === i);
@@ -1511,8 +1571,9 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
     caps.forEach(c => c.classList.toggle('on', c.dataset.side === side && +c.dataset.view === i));
   }
   function setSide(s, i = 0) {
+    const prev = side;
     side = s;
-    show(i);
+    show(i, prev);
     auto();
   }
   function auto() {
@@ -1528,8 +1589,11 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
     setSide(c.dataset.side, +c.dataset.view);
   }));
   show(0); auto();
-  // pause rotation when off-screen
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? auto() : clearInterval(timer))).observe(wrap);
+  // pause rotation and ambient motion when off-screen
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) auto(); else clearInterval(timer);
+    spot.classList.toggle('is-live', e.isIntersecting);
+  })).observe(wrap);
 
   // tablet: today's schedule
   $('#ui-tablet').innerHTML = `<div class="ui-h"><b>Tue, Dec 9</b><span class="btnx">6 jobs</span></div>` +
@@ -1654,9 +1718,10 @@ $$('#filters button').forEach(b => b.addEventListener('click', () => {
     timers.push(setTimeout(() => ring.classList.add('on'), end));
     timers.push(setTimeout(() => { outcome.classList.add('on'); introDone = true; select(0); }, end + 1100));
   }
-  if (reduceMotion || !('IntersectionObserver' in window)) { visible = true; finishIntro(); select(0); return; }
+  if (reduceMotion || !('IntersectionObserver' in window)) { visible = true; root.classList.add('lev-live'); finishIntro(); select(0); return; }
   new IntersectionObserver(es => es.forEach(e => {
     visible = e.isIntersecting;
+    root.classList.toggle('lev-live', visible);
     if (visible && !started) { started = true; intro(); }
     visible ? startFlow() : clearInterval(flow);
   }), { threshold: 0.35 }).observe(root);

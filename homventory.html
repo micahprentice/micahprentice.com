@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homventory by Micah Prentice — Decide What Conveys With the Home</title>
+<title>Homventory by Micah Prentice: Decide What Conveys With the Home</title>
 <meta name="description" content="Homventory turns listing photos into a tap-to-decide inventory. Pin each item, send it to your buyer, and settle what conveys with the home before closing.">
 <link rel="canonical" href="https://micahprentice.com/homventory">
-<meta property="og:title" content="Homventory — Decide What Conveys With the Home">
+<meta property="og:title" content="Homventory: Decide What Conveys With the Home">
 <meta property="og:image" content="https://micahprentice.com/og-micah.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Homventory — Decide What Conveys With the Home">
+<meta name="twitter:title" content="Homventory: Decide What Conveys With the Home">
 <meta name="twitter:description" content="Turn listing photos into a tap-to-decide inventory of what conveys with the home.">
 <meta name="twitter:image" content="https://micahprentice.com/og-micah.jpg">
 <meta property="og:description" content="Turn listing photos into a tap-to-decide inventory of what conveys with the home.">
@@ -405,7 +405,7 @@
       What conveys with the home
     </div>
     <h1>Turn listing photos into a <em>tap-to-decide</em> inventory.</h1>
-    <p class="hero-sub">Upload your rooms, drop a pin on each item, and send it to your buyer. They tap what they want included, excluded, or negotiated — no more messy email threads at closing.</p>
+    <p class="hero-sub">Upload your rooms, drop a pin on each item, and send it to your buyer. They tap what they want included, excluded, or negotiated. No more messy email threads at closing.</p>
 
     <div class="home-cards">
       <div class="home-card">
@@ -430,7 +430,7 @@
       <span class="soon-badge">Coming later</span>
       <div>
         <b>Import straight from a Zillow / Realtor.com listing</b>
-        <p>Pulling photos automatically from a listing link needs licensed MLS access — it's on the roadmap. For now, upload the photos directly (you already have them).</p>
+        <p>Pulling photos automatically from a listing link needs licensed MLS access. It's on the roadmap. For now, upload the photos directly (you already have them).</p>
       </div>
     </div>
 
@@ -440,7 +440,7 @@
       <span class="ln"><span class="dot-pip"></span>Negotiable</span>
     </div>
 
-    <p class="page-foot" style="margin-top:28px">Homventory records preferences only. What's actually binding is your purchase contract or addendum — this tool feeds that conversation, it doesn't replace the paperwork.</p>
+    <p class="page-foot" style="margin-top:28px">Homventory records preferences only. What's actually binding is your purchase contract or addendum. This tool feeds that conversation; it doesn't replace the paperwork.</p>
     <p class="page-foot" style="margin-top:10px"><a href="https://micahprentice.com">A free resource from Micah Prentice</a></p>
   </div>
 </section>
@@ -519,7 +519,7 @@
 <div class="modal" id="exportModal">
   <div class="mcard">
     <h3>Your selections</h3>
-    <p>Send these to your realtor or the seller. <b>Share</b> opens your phone's share menu — Messages, Mail, WhatsApp, AirDrop.</p>
+    <p>Send these to your realtor or the seller. <b>Share</b> opens your phone's share menu: Messages, Mail, WhatsApp, AirDrop.</p>
     <textarea id="out" readonly></textarea>
     <div class="mrow">
       <button class="primary" onclick="shareSelections()">Share with realtor</button>
@@ -549,7 +549,7 @@ let uid=0; const nid=()=> 'x'+(Date.now().toString(36))+(uid++);
 /* ---------------- persistence (graceful if storage absent) ---------------- */
 function save(){
   try{ localStorage.setItem('homventory:project', JSON.stringify(project)); flagSaved('Saved in this browser'); }
-  catch(e){ flagSaved('Storage full — use "Save / send file" to keep your work'); }
+  catch(e){ flagSaved('Storage full. Use "Save / send file" to keep your work'); }
 }
 function loadSaved(){
   try{ const v=localStorage.getItem('homventory:project'); if(v){ const p=JSON.parse(v); if(p&&p.rooms&&p.rooms.length){ project=p; } } }
@@ -610,7 +610,7 @@ async function addRoomPhoto(e){
 function renderCreate(){
   const host=document.getElementById('createRooms'); host.innerHTML='';
   if(!project.rooms.length){
-    host.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><div>No rooms yet — add your first photo below.</div></div>';
+    host.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><div>No rooms yet. Add your first photo below.</div></div>';
     return;
   }
   project.rooms.forEach(room=>{
@@ -686,7 +686,7 @@ document.getElementById('labelInput').addEventListener('keydown',e=>{ if(e.key==
 function previewBuyer(){
   if(!project.rooms.length || !project.rooms.some(r=>r.spots.length)){ alert('Add at least one room with one item first.'); return; }
   mode='preview'; renderPreview(); go('preview');
-  document.getElementById('pvTitle').textContent = project.name ? ('"'+project.name+'" — tell us what you’d like') : 'Tap an item. Tell us what you’d like.';
+  document.getElementById('pvTitle').textContent = project.name ? ('"'+project.name+'": tell us what you’d like') : 'Tap an item. Tell us what you’d like.';
 }
 
 function renderPreview(){
@@ -712,7 +712,7 @@ function renderPreview(){
       const li=document.createElement('div'); li.className='li'+(sp.state?' '+sp.state:''); li.dataset.id=sp.id;
       const num=document.createElement('span'); num.className='num'; num.textContent=String(i+1).padStart(2,'0');
       const name=document.createElement('span'); name.className='name'; name.textContent=sp.label;
-      const st=document.createElement('span'); st.className='state'; st.textContent=sp.state?LBL[sp.state]:'—';
+      const st=document.createElement('span'); st.className='state'; st.textContent=sp.state?LBL[sp.state]:'–';
       li.appendChild(num); li.appendChild(name); li.appendChild(st);
       li.onclick=()=>{ const dot=[...frame.querySelectorAll('.dot')].find((d,idx)=>room.spots[idx].id===sp.id); cyclePreview(sp,dot,dot.nextSibling,room); };
       list.appendChild(li);
@@ -730,7 +730,7 @@ function cyclePreview(sp,dot,tag,room){
   if(sp.state){ dot.classList.add('set',sp.state); svg.innerHTML=ICON[sp.state]; } else { svg.innerHTML=''; }
   const li=document.querySelector('.li[data-id="'+sp.id+'"]');
   if(li){ li.classList.remove('keep','excl','neg'); const stt=li.querySelector('.state');
-    if(sp.state){ li.classList.add(sp.state); stt.textContent=LBL[sp.state]; } else { stt.textContent='—'; } }
+    if(sp.state){ li.classList.add(sp.state); stt.textContent=LBL[sp.state]; } else { stt.textContent='–'; } }
   save(); tally();
 }
 
@@ -742,7 +742,7 @@ function tally(){
 }
 
 function buildList(){
-  let out='HOMVENTORY — BUYER SELECTIONS\n';
+  let out='HOMVENTORY: BUYER SELECTIONS\n';
   if(project.name) out+='Property: '+project.name+'\n';
   out+='Date: '+new Date().toLocaleDateString()+'\n'+'='.repeat(42)+'\n\n';
   const order={keep:0,neg:1,excl:2,'':3};
@@ -761,7 +761,7 @@ function buildList(){
 function closeModal(id){ document.getElementById(id).classList.remove('on'); }
 async function shareSelections(){
   const text=document.getElementById('out').value;
-  const title='Homventory — '+(project.name||'home')+' selections';
+  const title='Homventory: '+(project.name||'home')+' selections';
   if(navigator.share){
     try{ await navigator.share({title, text}); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
@@ -769,7 +769,7 @@ async function shareSelections(){
   copyOut();
 }
 function emailSelections(){
-  const subject=encodeURIComponent('Homventory — '+(project.name||'home')+' selections');
+  const subject=encodeURIComponent('Homventory: '+(project.name||'home')+' selections');
   const body=encodeURIComponent(document.getElementById('out').value);
   window.location.href='mailto:?subject='+subject+'&body='+body;
 }
@@ -793,9 +793,9 @@ async function shareOrSaveProject(){
   const fname=projFileName();
   const blob=new Blob([JSON.stringify(project)],{type:'application/json'});
   const file=new File([blob],fname,{type:'application/json'});
-  if(await shareFileObj(file,'Homventory inventory')){ flagSaved('Shared — open it in Homventory to review'); return; }
+  if(await shareFileObj(file,'Homventory inventory')){ flagSaved('Shared. Open it in Homventory to review'); return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
-  flagSaved('File saved — send it to your realtor or buyer');
+  flagSaved('File saved. Send it to your realtor or buyer');
 }
 function importProject(){ document.getElementById('importInput').click(); }
 async function onImportFile(e){

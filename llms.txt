@@ -6,7 +6,7 @@ Everything below is taken from the pages on micahprentice.com.
 
 ## About
 
-- Micah Prentice operates Roxy’s Plumbing & Drain in Tampa, builds Prism, and generates demand through a lens of business sense — not just marketing strategy.
+- Micah Prentice operates Roxy’s Plumbing & Drain in Tampa, builds Prism, and generates demand through a lens of business sense, not just marketing strategy.
 - Thesis: the best software for the trades gets built by people who have run the crews.
 - Proof: he built a transport company from zero to two Sprinter vans and a team of six, then sold it to a strategic operator.
 - Also operates holiday-lighting brands in Tampa and Louisville.
@@ -14,8 +14,8 @@ Everything below is taken from the pages on micahprentice.com.
 ## Ventures
 
 - [Roxy’s Plumbing & Drain](https://roxysplumbing.com): Plumbing and drain company in Tampa.
-- [Prism](https://getprismpro.com): The OS for trade service businesses. Admin side: demand, intelligent pricing, presentation, payments, and nurturing. Crew side: smart routing, aligned incentives, performance & pay, gamified productivity, and clear roles.
-- Demand generation: through a lens of business sense — not just marketing strategy. Interpersonal skills, buyer psychology, and behavioral science focused on what actually causes someone to buy.
+- [Prism](https://getprismpro.com): The OS for trade service businesses. Admin side: demand gen, smart pricing, presentation, and payments, with intelligent nurturing in the office workflow. Crew side: smart routing, aligned incentives, gamified pay, and clear roles.
+- Demand generation: through a lens of business sense, not just marketing strategy. Interpersonal skills, buyer psychology, and behavioral science focused on what actually causes someone to buy.
 - Holiday lighting (Tampa and Louisville): [Ugly Sweater Holiday Lighting](https://uglysweaterlights.com) and [Holiday Lighting of Kentuckiana](https://christmaslightingky.com).
 
 ## Corporate Initiatives
@@ -26,7 +26,7 @@ Everything below is taken from the pages on micahprentice.com.
 ## Pages
 
 - [Home](https://micahprentice.com/): What Micah does in home services, proof of value, corporate initiatives, and how to get in touch.
-- [Past ideas](https://micahprentice.com/past-ideas): Older projects — Homventory, Quantec Power, Speeedbiz, and The Build Podcast.
+- [Past ideas](https://micahprentice.com/past-ideas): Older projects. Homventory, Quantec Power, Speeedbiz, and The Build Podcast.
 - [Custom event software](https://micahprentice.com/events): Branded registration, RSVP, check-in, attendee portals, and follow-up for corporate events.
 - [Homventory](https://micahprentice.com/homventory): Free tool that turns listing photos into a tap-to-decide inventory of what conveys with a home.
 

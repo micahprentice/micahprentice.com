@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Micah Prentice — Creating value in home services</title>
-<meta name="description" content="Micah Prentice operates Roxy’s Plumbing & Drain in Tampa, builds Prism for trade service businesses, and generates demand through a lens of business sense — buyer psychology, interpersonal skills, and behavioral science." />
+<title>Micah Prentice: Creating value in home services</title>
+<meta name="description" content="Micah Prentice operates Roxy’s Plumbing & Drain in Tampa, builds Prism for trade service businesses, and generates demand through a lens of business sense: buyer psychology, interpersonal skills, and behavioral science." />
 <link rel="canonical" href="https://micahprentice.com/" />
-<meta property="og:title" content="Micah Prentice — Creating value in home services" />
+<meta property="og:title" content="Micah Prentice: Creating value in home services" />
 <meta property="og:description" content="Plumbing company. Trade software. Demand generation. Operator of Roxy’s Plumbing & Drain, builder of Prism." />
 <meta property="og:image" content="https://micahprentice.com/og-micah.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Micah Prentice" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Micah Prentice — Creating value in home services" />
+<meta name="twitter:title" content="Micah Prentice: Creating value in home services" />
 <meta name="twitter:description" content="Plumbing company. Trade software. Demand generation. Operator of Roxy’s Plumbing & Drain, builder of Prism." />
 <meta name="twitter:image" content="https://micahprentice.com/og-micah.jpg" />
 <meta name="twitter:image:alt" content="Micah Prentice" />
@@ -29,7 +29,7 @@
       "@type": "ProfilePage",
       "@id": "https://micahprentice.com/#profilepage",
       "url": "https://micahprentice.com/",
-      "name": "Micah Prentice — Creating value in home services",
+      "name": "Micah Prentice: Creating value in home services",
       "description": "Micah Prentice operates Roxy’s Plumbing & Drain in Tampa, builds Prism for trade service businesses, and generates demand through a lens of business sense.",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://micahprentice.com/#website" },
@@ -63,7 +63,7 @@
       "image": { "@id": "https://micahprentice.com/#image" },
       "email": "mailto:hq@micahprentice.com",
       "jobTitle": "Operator and builder",
-      "description": "Operator of Roxy’s Plumbing & Drain in Tampa. Building Prism, the operating system for trade service businesses, and generating demand through a lens of business sense — buyer psychology and behavioral science.",
+      "description": "Operator of Roxy’s Plumbing & Drain in Tampa. Building Prism, the operating system for trade service businesses, and generating demand through a lens of business sense: buyer psychology and behavioral science.",
       "worksFor": [
         { "@id": "https://roxysplumbing.com/#organization" },
         { "@id": "https://getprismpro.com/#organization" }
@@ -458,29 +458,32 @@ picture { display: contents; }
 .btn-light:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
 .prism-lanes { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .prism-lane {
-  display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 10px 12px; align-items: start;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   width: 100%; padding: 10px 12px; border-radius: 14px;
   border: 1px solid rgba(255,255,255,0.08); background: transparent;
-  text-align: left; cursor: pointer; transition: background .2s, border-color .2s;
+  text-align: left; cursor: pointer; transition: background .2s, border-color .2s, opacity .2s;
 }
 .prism-lane:hover { background: rgba(255,255,255,0.04); }
-.prism-lane.on { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
+.prism-lane.on { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.16); }
+.prism-lane:not(.on) { opacity: 0.62; }
+.prism-lane:not(.on):hover { opacity: 0.88; }
 .lane-kicker {
   font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgba(255,255,255,0.42); padding-top: 2px;
+  color: rgba(255,255,255,0.42);
 }
 .prism-lane.on .lane-kicker { color: #fff; }
-.lane-caps { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 0; min-width: 0; }
+.lane-caps { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; width: 100%; }
 .lane-cap {
-  background: none; border: 0; padding: 0; margin: 0; font: inherit;
-  font-size: 12.5px; font-weight: 600; line-height: 1.45;
-  color: rgba(255,255,255,0.48); cursor: pointer; white-space: nowrap;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  padding: 5px 9px; margin: 0; border-radius: 99px;
+  font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.2;
+  color: rgba(255,255,255,0.52); cursor: pointer; white-space: nowrap;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background .18s, color .18s, border-color .18s;
 }
-.prism-lane.on .lane-cap { color: rgba(255,255,255,0.74); }
-.lane-cap.on { color: #fff; }
-.lane-cap:not(:last-child)::after {
-  content: '·'; margin: 0 8px; color: rgba(255,255,255,0.28); font-weight: 700;
-}
+.prism-lane.on .lane-cap { color: rgba(255,255,255,0.78); background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
+.lane-cap.on { background: #fff; color: #0C1A2E; border-color: #fff; }
+.lane-cap:not(.on):hover { color: #fff; border-color: rgba(255,255,255,0.28); }
 .spot-disclaimer { margin-top: 10px; font-size: 11.5px; color: rgba(255,255,255,0.5); font-style: italic; display: flex; align-items: center; gap: 6px; }
 .spot-disclaimer svg { width: 12px; height: 12px; flex-shrink: 0; }
 
@@ -1007,8 +1010,9 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .leaf-logo.wide { width: 64px; }
   #chat-drawer { right: 16px; bottom: 84px; height: 70vh; }
   .spotlight { padding: 18px 16px 16px; border-radius: 20px; }
-  .prism-lane { grid-template-columns: 1fr; padding: 10px 12px; gap: 4px; }
-  .lane-cap { font-size: 12.5px; }
+  .prism-lane { padding: 9px 10px; gap: 7px; }
+  .lane-caps { display: grid; grid-template-columns: repeat(2, max-content); gap: 5px; }
+  .lane-cap { font-size: 11px; padding: 5px 9px; }
   .hero-h1 { font-size: 40px; }
   #chat-fab { right: 16px; bottom: 16px; }
   .int-row { grid-template-columns: 1fr; }
@@ -1055,7 +1059,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         <span class="line">Build the trades.</span>
       </h1>
       <p class="hero-thesis reveal" data-delay="2">
-        I run a plumbing company in Tampa, build Prism for trade service businesses, and generate demand through a lens of business sense — trucks, software, and demand generation as one engine.
+        I run a plumbing company in Tampa, build Prism for trade service businesses, and generate demand through a lens of business sense. Trucks, software, and demand generation as one engine.
       </p>
       <div class="hero-ctas reveal" data-delay="3">
         <button class="btn btn-primary" onclick="bookCall()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg> Book a call</button>
@@ -1096,7 +1100,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
                   <div class="ui">
                     <div class="ui-top">
                       <picture><source type="image/avif" srcset="logos/prism-60.avif" /><source type="image/webp" srcset="logos/prism-60.webp" /><img src="logos/prism-60.png" width="60" height="74" alt="" /></picture><span class="t">Prism</span>
-                      <div class="tabs" id="ui-tabs"><span class="on">Demand</span><span>Pricing</span><span>Present</span><span>Pay</span><span>Nurture</span></div>
+                      <div class="tabs" id="ui-tabs"><span class="on">Demand</span><span>Pricing</span><span>Present</span><span>Pay</span></div>
                       <span class="avatar"></span>
                     </div>
                     <div class="ui-body">
@@ -1132,11 +1136,10 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         <div class="prism-lane on" data-side="admin">
           <span class="lane-kicker">Admin</span>
           <div class="lane-caps">
-            <button type="button" class="lane-cap on" data-side="admin" data-view="0">Generate demand</button>
-            <button type="button" class="lane-cap" data-side="admin" data-view="1">Intelligent pricing</button>
-            <button type="button" class="lane-cap" data-side="admin" data-view="2">Beautiful presentation</button>
-            <button type="button" class="lane-cap" data-side="admin" data-view="3">Payment processing</button>
-            <button type="button" class="lane-cap" data-side="admin" data-view="4">Intelligent nurturing</button>
+            <button type="button" class="lane-cap on" data-side="admin" data-view="0">Demand gen</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="1">Smart pricing</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="2">Presentation</button>
+            <button type="button" class="lane-cap" data-side="admin" data-view="3">Payments</button>
           </div>
         </div>
         <div class="prism-lane" data-side="crew">
@@ -1144,14 +1147,13 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
           <div class="lane-caps">
             <button type="button" class="lane-cap" data-side="crew" data-view="0">Smart routing</button>
             <button type="button" class="lane-cap" data-side="crew" data-view="1">Aligned incentives</button>
-            <button type="button" class="lane-cap" data-side="crew" data-view="2">Performance &amp; pay</button>
-            <button type="button" class="lane-cap" data-side="crew" data-view="3">Gamified productivity</button>
-            <button type="button" class="lane-cap" data-side="crew" data-view="4">Clear roles</button>
+            <button type="button" class="lane-cap" data-side="crew" data-view="2">Gamified pay</button>
+            <button type="button" class="lane-cap" data-side="crew" data-view="3">Clear roles</button>
           </div>
         </div>
       </div>
       <div class="spot-foot">
-        <p><strong>One OS for both sides of the business</strong> — demand, pricing, and payments for the office; smart routing, aligned incentives, and gamified performance for the crew.</p>
+        <p><strong>One OS for both sides of the business.</strong> Demand, pricing, payments, and nurturing for the office. Smart routing, aligned incentives, and gamified pay for the crew.</p>
         <div class="spot-ctas">
           <a class="btn btn-light" href="https://getprismpro.com" target="_blank" rel="noopener">getprismpro.com <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
@@ -1177,7 +1179,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         </div>
         <div class="pillar-kicker">Plumbing Co.</div>
         <h3>Roxy’s Plumbing &amp; Drain</h3>
-        <p>Operating a modern neighborhood plumbing and drain company in Tampa Bay — real trucks, real crews, real customer experience.</p>
+        <p>Operating a modern neighborhood plumbing and drain company in Tampa Bay. Real trucks, real crews, real customer experience.</p>
         <a class="go" href="https://roxysplumbing.com" target="_blank" rel="noopener">roxysplumbing.com <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9.5 9.5 3M4.5 3H9.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </article>
       <article class="pillar-card reveal" data-delay="1">
@@ -1187,7 +1189,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         </div>
         <div class="pillar-kicker">Software</div>
         <h3>The OS for the trades</h3>
-        <p>The operating system for trade service businesses — demand, intelligent pricing, presentation, payments, and nurturing on the admin side; smart routing, aligned incentives, and performance pay for the crew.</p>
+        <p>The operating system for trade service businesses. Demand, smart pricing, presentation, and payments on the admin side. Smart routing, aligned incentives, and gamified pay for the crew.</p>
         <a class="go" href="https://getprismpro.com" target="_blank" rel="noopener">getprismpro.com <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9.5 9.5 3M4.5 3H9.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </article>
       <article class="pillar-card reveal" data-delay="2">
@@ -1197,7 +1199,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         </div>
         <div class="pillar-kicker">Demand Generation</div>
         <h3>Built on why people buy</h3>
-        <p>Demand generation through a lens of business sense — not just marketing strategy. Interpersonal skills, buyer psychology, and behavioral science focused on what actually causes someone to buy.</p>
+        <p>Demand generation through a lens of business sense, not just marketing strategy. Interpersonal skills, buyer psychology, and behavioral science focused on what actually causes someone to buy.</p>
       </article>
     </div>
     <div class="quiet-strip reveal" data-delay="3">
@@ -1218,7 +1220,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   <div class="wrap lev-grid">
     <div class="lev-copy">
       <h2 class="h2 reveal" id="lev-title">Leverage, engineered.</h2>
-      <p class="lev-sub reveal" data-delay="1">Six levers turn one operator into an enterprise. This is how value gets created — in plumbing, software, and every hard initiative in between.</p>
+      <p class="lev-sub reveal" data-delay="1">Six levers turn one operator into an enterprise. This is how value gets created in plumbing, software, and every hard initiative in between.</p>
     </div>
     <div class="lev-stage">
       <div class="lev-diagram" id="lev-diagram">
@@ -1267,7 +1269,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         <div class="lev-panel-meta"><b>06</b><span>of 06</span></div>
         <h3>Distribution</h3>
         <p class="lev-line-copy">Owned channels bring customers in on repeat, so growth isn’t one big sale at a time.</p>
-        <div class="lev-proof"><small>In practice · Marketing</small><p>Brand, paid and organic acquisition, and conversion — built to fill calendars for home-service companies.</p></div>
+        <div class="lev-proof"><small>In practice · Marketing</small><p>Brand, paid and organic acquisition, and conversion, built to fill calendars for home-service companies.</p></div>
       </div>
     </div>
     <div class="lev-outcome"><p class="lev-out-main"><small>The result</small>A profitable, scalable, transferable enterprise.</p><p class="lev-out-proof">Done once already. I built a transport company from zero to two Sprinter vans and a team of six, then sold it to a strategic operator.</p></div>
@@ -1279,18 +1281,18 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   <div class="wrap corp-grid">
     <div>
       <h2 class="h2 reveal">Corporate Initiatives</h2>
-      <p class="sub reveal" data-delay="1">Software, hard operational initiatives, turnarounds, and high-stakes execution — handled by a hands-on team that has already run the trucks.</p>
+      <p class="sub reveal" data-delay="1">Software, hard operational initiatives, turnarounds, and high-stakes execution, handled by a hands-on team that has already run the trucks.</p>
       <div class="corp-list reveal" data-delay="2">
         <div class="corp-item"><i></i><div><b>Custom software builds</b><span>Operating systems, portals, and internal tools that have to work on a Tuesday with crews in the field.</span></div></div>
         <div class="corp-item"><i></i><div><b>Hard operational initiatives</b><span>Stand up, tighten, or take over the work that stalls inside a growing company.</span></div></div>
-        <div class="corp-item"><i></i><div><b>Turnarounds</b><span>When the numbers, the crew, or the customer experience are off — get in, diagnose, and move.</span></div></div>
+        <div class="corp-item"><i></i><div><b>Turnarounds</b><span>When the numbers, the crew, or the customer experience are off. Get in, diagnose, and move.</span></div></div>
         <div class="corp-item"><i></i><div><b>High-stakes execution</b><span>Compressed timelines, real operators, no theater. We take the work and ship it.</span></div></div>
       </div>
     </div>
     <div class="corp-card reveal" data-delay="2">
       <div class="corp-photo"><img src="micah-avatar.webp" srcset="micah-avatar-240.webp 240w, micah-avatar.webp 480w" sizes="72px" width="480" height="480" alt="" /></div>
       <h3>Hire Micah &amp; team</h3>
-      <p>Custom software. Hard operational initiatives. Turnarounds. High-stakes execution. 30 minutes — we’ll tell you if we should take it on, what it would take, and what it would cost.</p>
+      <p>Custom software. Hard operational initiatives. Turnarounds. High-stakes execution. 30 minutes. We’ll tell you if we should take it on, what it would take, and what it would cost.</p>
       <button class="btn" onclick="bookCall()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg> Hire Micah &amp; team</button>
     </div>
   </div>
@@ -1462,10 +1464,10 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
     ['The Garners', 'Roofline + wrap', '$1,860'],
   ];
   const adminViews = [
-    () => `<div class="ui-h"><b>Demand</b><span class="btnx">+ Campaign</span></div>
+    () => `<div class="ui-h"><b>Demand gen</b><span class="btnx">+ Campaign</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>Leads</small><b>32</b></div><div class="ui-kpi"><small>Booked</small><b class="g">11</b></div><div class="ui-kpi"><small>Conv</small><b>34%</b></div></div>
       ${[['Whitaker residence', 'Google · estimate form', 'New'], ['Oak Hill HOA', 'Referral · warm', 'Warm'], ['Dr. Patel', 'Retarget · opened 2x', 'Warm'], ['Riverbend Church', 'Direct · missed call', 'New'], ['The Garners', 'Repeat · last year', 'Hot']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${i % 3 === 0 ? 'q' : 's'}">${j[2]}</span></div>`).join('')}`,
-    () => `<div class="ui-h"><b>Pricing</b><span class="btnx">Suggest price</span></div>
+    () => `<div class="ui-h"><b>Smart pricing</b><span class="btnx">Suggest price</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>Avg ticket</small><b>$3.7k</b></div><div class="ui-kpi"><small>Margin</small><b class="g">42%</b></div><div class="ui-kpi"><small>Win rate</small><b>68%</b></div></div>
       ${jobs.map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${['Smart range', 'Crew-cost + 38%', 'Match last win', 'Peak-week lift', 'Bundle save'][i]}</span><span class="p">${j[2]}</span><span class="pill ${i % 2 ? 's' : 'q'}">${i % 2 ? 'Suggested' : 'Locked'}</span></div>`).join('')}`,
     () => `<div class="ui-h"><b>Presentation</b><span class="btnx">Send proposal</span></div>
@@ -1475,9 +1477,6 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
       <div class="ui-kpis"><div class="ui-kpi"><small>Invoiced</small><b>$48.2k</b></div><div class="ui-kpi"><small>Collected</small><b class="g">$41.7k</b></div><div class="ui-kpi"><small>Overdue</small><b>2</b></div></div>
       <div class="ui-bars">${[.35, .5, .42, .66, .58, .8, .74, .95].map(h => `<i style="height:${h * 100}%"></i>`).join('')}</div>
       ${jobs.slice(0, 2).map(j => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">Card on file</span><span class="p">${j[2]}</span><span class="pill paid">Paid</span></div>`).join('')}`,
-    () => `<div class="ui-h"><b>Nurture</b><span class="btnx">+ Sequence</span></div>
-      <div class="ui-kpis"><div class="ui-kpi"><small>In sequence</small><b>24</b></div><div class="ui-kpi"><small>Replied</small><b class="g">7</b></div><div class="ui-kpi"><small>Booked</small><b>4</b></div></div>
-      ${[['Whitaker residence', 'Day 2 · value recap', 'Active'], ['Oak Hill HOA', 'Day 5 · social proof', 'Active'], ['Dr. Patel', 'Day 9 · bump price', 'Paused'], ['Riverbend Church', 'Booked from SMS', 'Won'], ['The Garners', 'Day 14 · last look', 'Active']].map((j) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${j[2] === 'Won' ? 'paid' : j[2] === 'Paused' ? 'd' : 'n'}">${j[2]}</span></div>`).join('')}`,
   ];
   const crewViews = [
     () => `<div class="ui-h"><b>Smart routing</b><span class="btnx">Optimize</span></div>
@@ -1485,18 +1484,15 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
     () => `<div class="ui-h"><b>Aligned incentives</b><span class="btnx">This week</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>Job split</small><b>38%</b></div><div class="ui-kpi"><small>Bonus pool</small><b class="g">$1.2k</b></div><div class="ui-kpi"><small>On-time</small><b>96%</b></div></div>
       ${[['Tyler', 'Lead tech · 38% + bonus', '$1,840'], ['Marcus', 'Tech · 32% + quality', '$1,260'], ['Dee', 'Tech · 32%', '$980'], ['Sam', 'Apprentice · 18% + mentorship', '$640']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i ? 's' : 'paid'}">${i ? 'On track' : 'Top split'}</span></div>`).join('')}`,
-    () => `<div class="ui-h"><b>Performance & pay</b><span class="btnx">Pay period</span></div>
-      <div class="ui-kpis"><div class="ui-kpi"><small>Hours</small><b>41.5</b></div><div class="ui-kpi"><small>Jobs</small><b>18</b></div><div class="ui-kpi"><small>Take-home</small><b class="g">$2,410</b></div></div>
-      ${[['Tyler', 'CSAT 4.9 · 0 callbacks', '$2,410'], ['Marcus', 'CSAT 4.7 · 1 callback', '$1,880'], ['Dee', 'CSAT 4.8 · on-time 100%', '$1,640'], ['Sam', 'Ride-along · 3 signed off', '$920']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i === 0 ? 'paid' : 'q'}">${i === 0 ? 'Lead' : 'Paid Fri'}</span></div>`).join('')}`,
-    () => `<div class="ui-h"><b>Gamified productivity</b><span class="btnx">This week</span></div>
+    () => `<div class="ui-h"><b>Gamified pay</b><span class="btnx">This week</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>Streak</small><b>12d</b></div><div class="ui-kpi"><small>Points</small><b class="g">840</b></div><div class="ui-kpi"><small>Rank</small><b>#1</b></div></div>
       ${[['Tyler', '12-day streak · 3 badges', '840'], ['Marcus', 'Route king · 2 badges', '710'], ['Dee', 'Zero callbacks', '640'], ['Sam', 'First solo close', '290']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i === 0 ? 'paid' : 'n'}">${i === 0 ? 'Leading' : 'In it'}</span></div>`).join('')}`,
     () => `<div class="ui-h"><b>Clear roles</b><span class="btnx">Org</span></div>
       <div class="ui-crews">${[['Lead tech', ['Quote on-site', 'Coach techs', 'Own CSAT']], ['Tech', ['Run the job', 'Upsell add-ons', 'Close clean']], ['Apprentice', ['Assist', 'Learn the system', 'Ride-alongs']], ['Dispatcher', ['Smart routes', 'Fill gaps', 'Text the customer']]].map(c => `<div class="ui-crew"><b><i></i>${c[0]}</b><div class="st">${c[1].map(s => `<span>${s}</span>`).join('')}</div></div>`).join('')}</div>`,
   ];
   const chromeTabs = {
-    admin: ['Demand', 'Pricing', 'Present', 'Pay', 'Nurture'],
-    crew: ['Route', 'Split', 'Board', 'Streaks', 'Roles'],
+    admin: ['Demand', 'Pricing', 'Present', 'Pay'],
+    crew: ['Route', 'Split', 'Pay', 'Roles'],
   };
   const main = $('#ui-main'), tabs = $$('#ui-tabs span');
   const lanes = $$('#prism-lanes .prism-lane');
@@ -1521,7 +1517,7 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
   }
   function auto() {
     clearInterval(timer);
-    if (!reduceMotion) timer = setInterval(() => show((cur + 1) % 5), 3800);
+    if (!reduceMotion) timer = setInterval(() => show((cur + 1) % pack().length), 3800);
   }
   lanes.forEach(l => l.addEventListener('click', (e) => {
     if (e.target.closest('.lane-cap')) return;

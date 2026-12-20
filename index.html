@@ -380,7 +380,7 @@ picture { display: contents; }
 .ui-top { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: #fff; border-bottom: 1px solid #E6EEF7; flex-shrink: 0; }
 .ui-top img { width: 10px; height: 12px; object-fit: contain; }
 .ui-top .t { font-weight: 800; font-size: 8.5px; letter-spacing: -0.1px; }
-.ui-top .tabs { display: flex; gap: 8px; margin-left: 10px; color: #7B8AA0; font-weight: 600; font-size: 7px; }
+.ui-top .tabs { display: flex; gap: 6px; margin-left: 8px; color: #7B8AA0; font-weight: 600; font-size: 6.5px; min-width: 0; overflow: hidden; }
 .ui-top .tabs span { padding-bottom: 1px; border-bottom: 1.5px solid transparent; transition: .3s; }
 .ui-top .tabs span.on { color: #0C1A2E; border-color: #2563EB; }
 .ui-top .avatar { margin-left: auto; width: 10px; height: 10px; border-radius: 50%; background: var(--prism-grad); }
@@ -408,7 +408,7 @@ picture { display: contents; }
 .ui-row .s { color: #6B7A90; font-size: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-row .p { font-weight: 700; font-size: 7.5px; text-align: right; }
 .pill { font-size: 6px; font-weight: 700; padding: 2px 5px; border-radius: 99px; white-space: nowrap; transition: background .4s, color .4s; }
-.pill.q { background: #EEF4FF; color: #1D4ED8; } .pill.s { background: #EEF4FF; color: #1D4ED8; } .pill.d { background: #FFF7ED; color: #C2410C; } .pill.paid { background: #ECFDF5; color: #047857; }
+.pill.q { background: #EEF4FF; color: #1D4ED8; } .pill.s { background: #EEF4FF; color: #1D4ED8; } .pill.d { background: #FFF7ED; color: #C2410C; } .pill.paid { background: #ECFDF5; color: #047857; } .pill.n { background: #F5F3FF; color: #6D28D9; }
 .ui-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; height: calc(100% - 20px); }
 .ui-cal .col { background: #fff; border: 1px solid #E6EEF7; border-radius: 5px; padding: 4px 3px; display: flex; flex-direction: column; gap: 3px; }
 .ui-cal .col small { color: #7B8AA0; font-size: 6px; font-weight: 700; text-align: center; margin-bottom: 1px; }
@@ -449,15 +449,15 @@ picture { display: contents; }
 .ph-stop b { font-size: 7px; display: block; } .ph-stop span { font-size: 6px; color: #6B7A90; }
 .ph-cta { margin-top: 4px; background: #0C1A2E; color: #fff; border-radius: 6px; text-align: center; padding: 5px; font-size: 7px; font-weight: 700; }
 
-.spot-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-.spot-foot p { font-size: 13.5px; color: rgba(255,255,255,0.78); max-width: 360px; line-height: 1.55; }
+.spot-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
+.spot-foot p { font-size: 13.5px; color: rgba(255,255,255,0.78); max-width: none; line-height: 1.55; }
 .spot-foot p strong { color: #fff; }
 .spot-ctas { display: flex; gap: 8px; flex-wrap: wrap; }
 .spot-ctas .btn { padding: 10px 16px; font-size: 13px; }
 .btn-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.18); }
 .btn-light:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
 .stage-tabs { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-.stage-tabs button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 99px; cursor: pointer; transition: .2s; }
+.stage-tabs button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 600; padding: 6px 11px; border-radius: 99px; cursor: pointer; transition: .2s; white-space: nowrap; line-height: 1.2; }
 .stage-tabs button.on { background: #fff; color: #0C1A2E; border-color: #fff; }
 .spot-disclaimer { margin-top: 10px; font-size: 11.5px; color: rgba(255,255,255,0.5); font-style: italic; display: flex; align-items: center; gap: 6px; }
 .spot-disclaimer svg { width: 12px; height: 12px; flex-shrink: 0; }
@@ -985,6 +985,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .leaf-logo.wide { width: 64px; }
   #chat-drawer { right: 16px; bottom: 84px; height: 70vh; }
   .spotlight { padding: 18px 16px 16px; border-radius: 20px; }
+  .stage-tabs { gap: 5px; }
+  .stage-tabs button { font-size: 10.5px; padding: 6px 10px; }
   .hero-h1 { font-size: 40px; }
   #chat-fab { right: 16px; bottom: 16px; }
   .int-row { grid-template-columns: 1fr; }
@@ -1072,7 +1074,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
                   <div class="ui">
                     <div class="ui-top">
                       <picture><source type="image/avif" srcset="logos/prism-60.avif" /><source type="image/webp" srcset="logos/prism-60.webp" /><img src="logos/prism-60.png" width="60" height="74" alt="" /></picture><span class="t">Prism</span>
-                      <div class="tabs" id="ui-tabs"><span class="on">Quotes</span><span>Schedule</span><span>Dispatch</span><span>Invoices</span></div>
+                      <div class="tabs" id="ui-tabs"><span class="on">Demand</span><span>Pricing</span><span>Present</span><span>Pay</span><span>Nurture</span></div>
                       <span class="avatar"></span>
                     </div>
                     <div class="ui-body">
@@ -1105,10 +1107,10 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
       </div>
 
       <div class="stage-tabs" id="stage-tabs">
-        <button class="on" data-view="0">Quote</button><button data-view="1">Schedule</button><button data-view="2">Dispatch</button><button data-view="3">Get paid</button>
+        <button class="on" data-view="0">Generate demand</button><button data-view="1">Intelligent pricing</button><button data-view="2">Beautiful presentation</button><button data-view="3">Payment processing</button><button data-view="4">Intelligent nurturing</button>
       </div>
       <div class="spot-foot">
-        <p><strong>Quote, schedule, dispatch, get paid</strong> — one OS, built from the field up.</p>
+        <p><strong>Generate demand, intelligent pricing, beautiful presentation, payment processing, and intelligent nurturing</strong> — one OS, built from the field up.</p>
         <div class="spot-ctas">
           <a class="btn btn-light" href="https://getprismpro.com" target="_blank" rel="noopener">getprismpro.com <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
@@ -1144,7 +1146,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
         </div>
         <div class="pillar-kicker">Software</div>
         <h3>The OS for the trades</h3>
-        <p>The operating system for trade service businesses — quote, schedule, dispatch, and get paid in one place, built from the field up.</p>
+        <p>The operating system for trade service businesses — generate demand, intelligent pricing, beautiful presentation, payment processing, and intelligent nurturing in one place, built from the field up.</p>
         <a class="go" href="https://getprismpro.com" target="_blank" rel="noopener">getprismpro.com <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9.5 9.5 3M4.5 3H9.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </article>
       <article class="pillar-card reveal" data-delay="2">
@@ -1418,19 +1420,23 @@ $$('.tree-node').forEach(n => treeObs.observe(n));
     ['Riverbend Church', 'Steeple + wreaths', '$4,200'],
     ['The Garners', 'Roofline + wrap', '$1,860'],
   ];
-  const pills = ['q', 's', 'd', 'paid'], pillTxt = { q: 'Quoted', s: 'Scheduled', d: 'Dispatched', paid: 'Paid' };
   const views = [
-    () => `<div class="ui-h"><b>Quotes</b><span class="btnx">+ New quote</span></div>
-      <div class="ui-kpis"><div class="ui-kpi"><small>Open</small><b>14</b></div><div class="ui-kpi"><small>Approved</small><b class="g">9</b></div><div class="ui-kpi"><small>Win rate</small><b>68%</b></div></div>
-      ${jobs.map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p">${j[2]}</span><span class="pill ${i % 3 === 0 ? 'q' : 's'}">${i % 3 === 0 ? 'Sent' : 'Approved'}</span></div>`).join('')}`,
-    () => `<div class="ui-h"><b>This week</b><span class="btnx">Auto-fill gaps</span></div>
-      <div class="ui-cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d, i) => `<div class="col"><small>${d}</small>${[...Array(2 + (i % 3))].map((_, k) => `<div class="blk" style="background:${['#1E8BFF', '#2563EB', '#1B4E8C', '#10B981'][(i + k) % 4]};animation-delay:${(i * 3 + k) * 60}ms;height:${18 + ((i * 7 + k * 5) % 16)}px">${jobs[(i + k) % jobs.length][0].split(' ')[0]}</div>`).join('')}</div>`).join('')}</div>`,
-    () => `<div class="ui-h"><b>Dispatch · Live</b><span class="btnx">Optimize routes</span></div>
-      <div class="ui-crews">${[['Crew A · Tyler', ['Whitaker', 'Patel', 'Garners']], ['Crew B · Marcus', ['Oak Hill HOA']], ['Crew C · Dee', ['Riverbend', 'Two Rivers']], ['Crew D · Sam', ['Service calls']]].map(c => `<div class="ui-crew"><b><i></i>${c[0]}</b><div class="st">${c[1].map(s => `<span>${s}</span>`).join('')}</div></div>`).join('')}</div>`,
-    () => `<div class="ui-h"><b>Revenue</b><span class="btnx">Send reminders</span></div>
+    () => `<div class="ui-h"><b>Demand</b><span class="btnx">+ Campaign</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>Leads</small><b>32</b></div><div class="ui-kpi"><small>Booked</small><b class="g">11</b></div><div class="ui-kpi"><small>Conv</small><b>34%</b></div></div>
+      ${[['Whitaker residence', 'Google · estimate form', 'New'], ['Oak Hill HOA', 'Referral · warm', 'Warm'], ['Dr. Patel', 'Retarget · opened 2x', 'Warm'], ['Riverbend Church', 'Direct · missed call', 'New'], ['The Garners', 'Repeat · last year', 'Hot']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${i % 3 === 0 ? 'q' : 's'}">${j[2]}</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Pricing</b><span class="btnx">Suggest price</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>Avg ticket</small><b>$3.7k</b></div><div class="ui-kpi"><small>Margin</small><b class="g">42%</b></div><div class="ui-kpi"><small>Win rate</small><b>68%</b></div></div>
+      ${jobs.map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${['Smart range', 'Crew-cost + 38%', 'Match last win', 'Peak-week lift', 'Bundle save'][i]}</span><span class="p">${j[2]}</span><span class="pill ${i % 2 ? 's' : 'q'}">${i % 2 ? 'Suggested' : 'Locked'}</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Presentation</b><span class="btnx">Send proposal</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>Opened</small><b class="g">18</b></div><div class="ui-kpi"><small>Time on page</small><b>2:14</b></div><div class="ui-kpi"><small>Approved</small><b>9</b></div></div>
+      ${jobs.map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${['Photo story', 'Option A / B', 'Before–after', '3 packages', 'Video walk'][i]}</span><span class="p">${j[2]}</span><span class="pill ${i % 3 === 0 ? 'd' : 's'}">${i % 3 === 0 ? 'Viewed' : 'Sent'}</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Payments</b><span class="btnx">Collect now</span></div>
       <div class="ui-kpis"><div class="ui-kpi"><small>Invoiced</small><b>$48.2k</b></div><div class="ui-kpi"><small>Collected</small><b class="g">$41.7k</b></div><div class="ui-kpi"><small>Overdue</small><b>2</b></div></div>
       <div class="ui-bars">${[.35, .5, .42, .66, .58, .8, .74, .95].map(h => `<i style="height:${h * 100}%"></i>`).join('')}</div>
-      ${jobs.slice(0, 2).map(j => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">Invoice sent</span><span class="p">${j[2]}</span><span class="pill paid">Paid</span></div>`).join('')}`,
+      ${jobs.slice(0, 2).map(j => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">Card on file</span><span class="p">${j[2]}</span><span class="pill paid">Paid</span></div>`).join('')}`,
+    () => `<div class="ui-h"><b>Nurture</b><span class="btnx">+ Sequence</span></div>
+      <div class="ui-kpis"><div class="ui-kpi"><small>In sequence</small><b>24</b></div><div class="ui-kpi"><small>Replied</small><b class="g">7</b></div><div class="ui-kpi"><small>Booked</small><b>4</b></div></div>
+      ${[['Whitaker residence', 'Day 2 · value recap', 'Active'], ['Oak Hill HOA', 'Day 5 · social proof', 'Active'], ['Dr. Patel', 'Day 9 · bump price', 'Paused'], ['Riverbend Church', 'Booked from SMS', 'Won'], ['The Garners', 'Day 14 · last look', 'Active']].map((j, i) => `<div class="ui-row"><span class="n">${j[0]}</span><span class="s">${j[1]}</span><span class="p"></span><span class="pill ${j[2] === 'Won' ? 'paid' : j[2] === 'Paused' ? 'd' : 'n'}">${j[2]}</span></div>`).join('')}`,
   ];
   const main = $('#ui-main'), tabs = $$('#ui-tabs span'), stageTabs = $$('#stage-tabs button');
   let cur = -1, timer;

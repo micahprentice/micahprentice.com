@@ -285,54 +285,48 @@ picture { display: contents; }
   max-width: 42ch; margin-bottom: 20px; text-wrap: pretty;
 }
 
-/* Photo slots: swap in <img> inside .frame; add .is-filled. Layout stays. */
 .media { margin: 0; }
+.story-photo { margin: 0; }
+.story-photo .photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  border: 1px solid rgba(11,18,32,0.08);
+  background: var(--bg-alt);
+  box-shadow: 0 10px 32px rgba(11,18,32,0.08), 0 1px 2px rgba(11,18,32,0.04);
+}
+.story-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.045);
+  transform-origin: center;
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+.chapter.in .story-photo img { transform: scale(1); }
+@media (hover: hover) and (pointer: fine) {
+  .story-photo:hover img { transform: scale(1.03); }
+}
+.story-photo figcaption,
+.media figcaption {
+  margin-top: 10px;
+  font-size: 12.5px; color: var(--muted2); letter-spacing: 0.01em; line-height: 1.45;
+}
 .frame {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
+  border-radius: 16px;
   background: var(--white);
-  border: 1.5px dashed #C9D3DE;
+  border: 1px solid rgba(11,18,32,0.08);
   overflow: hidden;
-}
-.frame.is-filled {
-  border-style: solid;
-  border-color: var(--border-light);
+  box-shadow: 0 10px 32px rgba(11,18,32,0.08), 0 1px 2px rgba(11,18,32,0.04);
 }
 .frame img {
   width: 100%; height: 100%;
   object-fit: cover;
   object-position: center 18%;
-}
-.slot {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 18px 18px 16px;
-  background:
-    linear-gradient(180deg, rgba(250,251,252,0.2) 0%, rgba(244,246,248,0.92) 100%);
-}
-.slot-kicker {
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--primary); margin-bottom: 4px;
-}
-.slot-name {
-  font-size: 16px; font-weight: 750; letter-spacing: -0.3px; color: var(--text);
-}
-.slot-path {
-  font-size: 12px; color: var(--muted2); margin-top: 4px; letter-spacing: 0.01em;
-}
-.mark {
-  position: absolute; width: 12px; height: 12px; z-index: 2; pointer-events: none;
-  opacity: 0.32; color: var(--text);
-}
-.mark.tl { top: 10px; left: 10px; border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; }
-.mark.tr { top: 10px; right: 10px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
-.mark.bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; }
-.mark.br { bottom: 10px; right: 10px; border-bottom: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
-.frame.is-filled .mark { opacity: 0.18; }
-.media figcaption {
-  margin-top: 8px;
-  font-size: 12px; color: var(--muted2); letter-spacing: 0.01em;
 }
 
 /* Now: 4 pillars */
@@ -411,7 +405,7 @@ picture { display: contents; }
   .stat { grid-column: 1; grid-row: 1 / 4; margin: 0; }
   .ch-kicker, .year-slot, .body { grid-column: 2; }
   .ch-kicker { margin-top: 14px; }
-  .media, .now-grid { grid-column: 1 / -1; }
+  .media, .story-photo, .now-grid { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -461,7 +455,6 @@ picture { display: contents; }
 </section>
 
 <section id="timeline" aria-label="Origin story timeline">
-  <!-- Photo drop-in: add img inside .frame, class is-filled, remove .slot. Paths: /photos/story-01-truck.jpg, /photos/story-02-fleet.jpg, /photos/story-03-team.jpg, /photos/story-04-exit.jpg -->
   <div class="wrap">
     <div class="timeline" id="spine-root">
       <div class="spine" aria-hidden="true">
@@ -474,21 +467,24 @@ picture { display: contents; }
         <div class="chapter-inner">
           <span class="stat" data-count="1">0</span>
           <h2 class="ch-kicker">01 · 1 Truck</h2>
-          <p class="year-slot">Year TBD</p>
-          <p class="body">Starting out with a single truck. Doing the work firsthand in the field, learning what wins customers, and seeing where service businesses break down.</p>
-          <figure class="media">
-            <div class="frame">
-              <span class="mark tl" aria-hidden="true"></span>
-              <span class="mark tr" aria-hidden="true"></span>
-              <span class="mark bl" aria-hidden="true"></span>
-              <span class="mark br" aria-hidden="true"></span>
-              <div class="slot" role="img" aria-label="Photo slot 01: First truck. Ready for /photos/story-01-truck.jpg">
-                <span class="slot-kicker">Photo slot 01</span>
-                <span class="slot-name">First truck</span>
-                <span class="slot-path">/photos/story-01-truck.jpg</span>
-              </div>
+          <p class="year-slot is-set">2012 · Oklahoma City</p>
+          <p class="body">Started Ideal Lawn + Landscape at 14 with $350 in birthday cash, a mower, an edger, a weed eater, and one truck. Doing the work firsthand in the field and learning what actually wins customers.</p>
+          <figure class="story-photo">
+            <div class="photo">
+              <picture>
+                <source srcset="/photos/story-01-truck.webp" type="image/webp" />
+                <img
+                  src="/photos/story-01-truck.jpg"
+                  alt="Red Ideal Lawn F-250 on a first tree job in Oklahoma City"
+                  width="1280"
+                  height="800"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
             </div>
-            <figcaption>Photo to drop in.</figcaption>
+            <figcaption>First tree job · Ideal Lawn + Landscape, Oklahoma City</figcaption>
           </figure>
         </div>
       </article>
@@ -498,21 +494,23 @@ picture { display: contents; }
         <div class="chapter-inner">
           <span class="stat" data-count="5">0</span>
           <h2 class="ch-kicker">02 · 5 Trucks</h2>
-          <p class="year-slot">Year TBD</p>
-          <p class="body">Growing from one truck to a five-truck fleet. Building repeatable routing, pricing, and dispatch so the operation runs on systems instead of heroics.</p>
-          <figure class="media">
-            <div class="frame">
-              <span class="mark tl" aria-hidden="true"></span>
-              <span class="mark tr" aria-hidden="true"></span>
-              <span class="mark bl" aria-hidden="true"></span>
-              <span class="mark br" aria-hidden="true"></span>
-              <div class="slot" role="img" aria-label="Photo slot 02: Five-truck fleet. Ready for /photos/story-02-fleet.jpg">
-                <span class="slot-kicker">Photo slot 02</span>
-                <span class="slot-name">Five-truck fleet</span>
-                <span class="slot-path">/photos/story-02-fleet.jpg</span>
-              </div>
+          <p class="year-slot is-set">2014 to 2022</p>
+          <p class="body">Grew from a solo route into a branded fleet across Oklahoma City and Tulsa: 6,000+ jobs completed, 750+ trees planted, and repeatable routing, pricing, and dispatch.</p>
+          <figure class="story-photo">
+            <div class="photo">
+              <picture>
+                <source srcset="/photos/story-02-fleet.webp" type="image/webp" />
+                <img
+                  src="/photos/story-02-fleet.jpg"
+                  alt="Branded Ideal Lawn + Landscape fleet on a residential route"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
-            <figcaption>Photo to drop in.</figcaption>
+            <figcaption>Branded fleet running residential and commercial routes</figcaption>
           </figure>
         </div>
       </article>
@@ -522,21 +520,23 @@ picture { display: contents; }
         <div class="chapter-inner">
           <span class="stat" data-count="15">0</span>
           <h2 class="ch-kicker">03 · 15 Employees</h2>
-          <p class="year-slot">Year TBD</p>
-          <p class="body">Scaling to a 15-person team. Hiring, training, clear roles, and aligned incentives that turn a crew into a real company.</p>
-          <figure class="media">
-            <div class="frame">
-              <span class="mark tl" aria-hidden="true"></span>
-              <span class="mark tr" aria-hidden="true"></span>
-              <span class="mark bl" aria-hidden="true"></span>
-              <span class="mark br" aria-hidden="true"></span>
-              <div class="slot" role="img" aria-label="Photo slot 03: The 15-person team. Ready for /photos/story-03-team.jpg">
-                <span class="slot-kicker">Photo slot 03</span>
-                <span class="slot-name">The 15-person team</span>
-                <span class="slot-path">/photos/story-03-team.jpg</span>
-              </div>
+          <p class="year-slot is-set">OKC &amp; Tulsa</p>
+          <p class="body">Built a real operating team, starting with 7 employees by age 17 and scaling past 15 and 25+ across two branches with clear roles and aligned incentives.</p>
+          <figure class="story-photo">
+            <div class="photo">
+              <picture>
+                <source srcset="/photos/story-03-team.webp" type="image/webp" />
+                <img
+                  src="/photos/story-03-team.jpg"
+                  alt="Field crew planting a landscape bed on an Oklahoma City install"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
-            <figcaption>Photo to drop in.</figcaption>
+            <figcaption>Field crew on an Oklahoma City install</figcaption>
           </figure>
         </div>
       </article>
@@ -546,21 +546,23 @@ picture { display: contents; }
         <div class="chapter-inner">
           <span class="stat is-word" data-word="Exit">Exit</span>
           <h2 class="ch-kicker">04 · The Exit</h2>
-          <p class="year-slot">Year TBD</p>
-          <p class="body">Exiting the business. Walking away with a clean outcome and one clear conviction: home-service companies win when great field work meets great systems.</p>
-          <figure class="media">
-            <div class="frame">
-              <span class="mark tl" aria-hidden="true"></span>
-              <span class="mark tr" aria-hidden="true"></span>
-              <span class="mark bl" aria-hidden="true"></span>
-              <span class="mark br" aria-hidden="true"></span>
-              <div class="slot" role="img" aria-label="Photo slot 04: The exit milestone. Ready for /photos/story-04-exit.jpg">
-                <span class="slot-kicker">Photo slot 04</span>
-                <span class="slot-name">The exit milestone</span>
-                <span class="slot-path">/photos/story-04-exit.jpg</span>
-              </div>
+          <p class="year-slot is-set">Built &amp; Sold</p>
+          <p class="body">Built and exited Roll Luxury Transportation ($150K+ exit) alongside scaling P&amp;L Investments (founded 2021, 50+ income-producing units, 15,000 sq ft built from the ground up). Left with one conviction: great field work wins when paired with great systems.</p>
+          <figure class="story-photo">
+            <div class="photo">
+              <picture>
+                <source srcset="/photos/story-04-exit.webp" type="image/webp" />
+                <img
+                  src="/photos/story-04-exit.jpg"
+                  alt="Interior of a Roll Luxury Transportation van, built from the ground up and sold"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
-            <figcaption>Photo to drop in.</figcaption>
+            <figcaption>Roll Luxury Transportation · built from the ground up and sold</figcaption>
           </figure>
         </div>
       </article>
@@ -573,11 +575,7 @@ picture { display: contents; }
           <p class="year-slot is-set">Today</p>
           <p class="body">Where that playbook goes next. Four lines of work, run together.</p>
           <figure class="media">
-            <div class="frame is-filled" style="aspect-ratio: 4 / 3">
-              <span class="mark tl" aria-hidden="true"></span>
-              <span class="mark tr" aria-hidden="true"></span>
-              <span class="mark bl" aria-hidden="true"></span>
-              <span class="mark br" aria-hidden="true"></span>
+            <div class="frame" style="aspect-ratio: 4 / 3">
               <img
                 src="micah.webp"
                 srcset="micah-240.webp 240w, micah.webp 800w"
@@ -601,18 +599,18 @@ picture { display: contents; }
             </article>
             <article class="pillar">
               <div class="pillar-head"><h3>Real Estate</h3></div>
-              <p>Building long-term property value alongside operating businesses.</p>
+              <p>P&amp;L Investments. 50+ income-producing units.</p>
             </article>
             <article class="pillar">
               <div class="pillar-head">
                 <img class="prism-mark" src="logos/prism-60.webp" width="60" height="74" alt="Prism" />
                 <h3>Software (Prism)</h3>
               </div>
-              <p>Building Prism, the operating system for trade service businesses.</p>
+              <p>Building Prism OS for trades, the operating system for trade service businesses.</p>
             </article>
             <article class="pillar">
               <div class="pillar-head"><h3>AI</h3></div>
-              <p>Running an AI-native stack that multiplies a small team&rsquo;s speed across operations, creative, and demand generation.</p>
+              <p>Running an AI-native operating stack that multiplies a small team&rsquo;s speed across operations, creative, and demand generation.</p>
             </article>
           </div>
         </div>

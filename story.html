@@ -309,6 +309,73 @@ picture { display: contents; }
 @media (hover: hover) and (pointer: fine) {
   .story-photo:hover img { transform: scale(1.03); }
 }
+.reflection-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(11,18,32,0.08);
+  box-shadow: 0 12px 34px rgba(11,18,32,0.06), 0 1px 2px rgba(11,18,32,0.04);
+}
+@media (min-width: 640px) {
+  .reflection-card {
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 26px;
+    padding: 24px;
+  }
+}
+.reflection-portrait {
+  margin: 0;
+}
+.reflection-portrait .photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  max-width: 240px;
+  border-radius: 14px;
+  border: 1px solid rgba(11,18,32,0.08);
+  background: var(--bg-alt);
+}
+.reflection-portrait img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+.reflection-portrait figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted2);
+}
+.reflection-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #2563EB);
+}
+.reflection-quote {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink, #0B1220);
+  text-wrap: pretty;
+}
+.reflection-quote p {
+  margin: 0 0 12px;
+}
+.reflection-quote p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
 .story-photo-pair {
   margin: 16px 0 0;
 }
@@ -574,6 +641,22 @@ picture { display: contents; }
             </div>
             <figcaption>Some of our year-round maintenance jobs in Oklahoma City.</figcaption>
           </figure>
+          <figure class="story-photo" style="margin-top: 16px;">
+            <div class="photo">
+              <picture>
+                <source srcset="/photos/story-02-install.webp" type="image/webp" />
+                <img
+                  src="/photos/story-02-install.jpg"
+                  alt="Finished landscape installation with a Japanese maple, red begonias, chartreuse border shrubs, and fresh dark mulch"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>The after product of one of our installs.</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -631,6 +714,37 @@ picture { display: contents; }
             </div>
             <figcaption>Up 35 feet in the air in an oak tree around Christmas time.</figcaption>
           </figure>
+        </div>
+      </article>
+
+      <article class="chapter" id="ch-reflection" data-ch="3b">
+        <span class="marker" aria-hidden="true"></span>
+        <div class="chapter-inner">
+          <div class="reflection-card">
+            <figure class="reflection-portrait">
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-19-portrait.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-19-portrait.jpg"
+                    alt="Micah Prentice at 19 years old"
+                    width="750"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <figcaption>Me at 19 years old.</figcaption>
+            </figure>
+            <div>
+              <p class="reflection-eyebrow">Age 19 · What I Would Change</p>
+              <blockquote class="reflection-quote">
+                <p>"If I could go back and change anything, I would focus on having good systems in place that simulate a good mentor who has been there before. Standardize the offering, create an easy way for the customer to say yes, and track that same scope so the translation between what you sell and what the field guys actually do is effortless."</p>
+                <p>"Manage that lifecycle and you can make millions. More than the money, you get a business that propels itself and lets you sleep peacefully at night, which is ultimately the goal beyond just the finances, and they can all exist in harmony when you get this right."</p>
+              </blockquote>
+            </div>
+          </div>
         </div>
       </article>
 

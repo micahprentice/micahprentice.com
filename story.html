@@ -134,11 +134,10 @@ picture { display: contents; }
   background: var(--text); color: #fff; border-color: var(--text);
 }
 
-/* Hero: first screen on a 390x844 phone */
+/* Hero sits with Chapter 01 on the first screen. No full-viewport min-height. */
 #hero {
-  min-height: calc(100svh - var(--nav-h));
   display: flex; flex-direction: column; justify-content: flex-start;
-  padding: 28px 0 48px;
+  padding: 22px 0 16px;
   background:
     radial-gradient(720px 380px at 88% -12%, rgba(37,99,235,0.07), transparent 62%),
     linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%);
@@ -184,7 +183,7 @@ picture { display: contents; }
 
 /* Timeline */
 #timeline {
-  padding: 8px 0 72px;
+  padding: 4px 0 72px;
 }
 .timeline {
   position: relative;
@@ -390,7 +389,7 @@ picture { display: contents; }
 @media (min-width: 720px) {
   :root { --nav-h: 56px; --pad: 5vw; }
   .share-btn { height: 36px; padding: 0 14px; }
-  #hero { padding: 40px 0 56px; min-height: calc(100svh - var(--nav-h)); }
+  #hero { padding: 28px 0 20px; }
   .hero-h1 { font-size: 56px; letter-spacing: -2px; }
   .hero-lead { font-size: 17.5px; max-width: 38ch; }
   .jumps { gap: 10px; max-width: 420px; }
@@ -703,6 +702,10 @@ picture { display: contents; }
       if (pivot >= top - 24) next = Number(c.dataset.ch);
     }
     if (next === 0) {
+      const first = chapters[0];
+      if (first && first.getBoundingClientRect().top < window.innerHeight) next = 1;
+    }
+    if (next === 0) {
       pill.textContent = '01 / 05';
       jumps.forEach((j) => j.classList.toggle('is-on', Number(j.dataset.jump) === 1));
       chapters.forEach((c) => c.classList.remove('is-on'));
@@ -732,9 +735,19 @@ picture { display: contents; }
       revealChapter(entry.target, true);
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.22, rootMargin: '0px 0px -12% 0px' });
+  }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
 
   chapters.forEach(function (c) { io.observe(c); });
+
+  function revealVisibleOnLoad() {
+    const vh = window.innerHeight;
+    chapters.forEach(function (c, i) {
+      const rect = c.getBoundingClientRect();
+      const topInView = rect.top < vh && rect.bottom > 0;
+      if (i === 0 || topInView) revealChapter(c, !reduce);
+    });
+  }
+
   if (reduce) {
     chapters.forEach(function (c) { revealChapter(c, false); });
   }
@@ -788,7 +801,12 @@ picture { display: contents; }
   });
 
   measureSpine();
-  onScroll();
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      revealVisibleOnLoad();
+      onScroll();
+    });
+  });
   window.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', function () { measureSpine(); onScroll(); }, { passive: true });
 })();

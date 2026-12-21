@@ -260,6 +260,32 @@
       color: var(--ink);
     }
 
+    .stat-hero {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      line-height: 1;
+    }
+
+    .stat-num {
+      font-size: clamp(2.4rem, 7vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-unit {
+      font-size: clamp(1.1rem, 2.6vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
     .sub {
       font-size: clamp(0.92rem, 1.8vw, 1.05rem);
       line-height: 1.45;
@@ -581,8 +607,11 @@
           </div>
           <div class="copy">
             <span class="eyebrow">06 · Seasonal Flowers</span>
-            <h2 class="headline">$160K to $260K a year in flowers.</h2>
-            <p class="sub">Bulk-ordered and custom-mixed for patterns: $80K to $125K each spring, $80K to $135K each fall.</p>
+            <div class="stat-hero">
+              <span class="stat-num">$225K</span>
+              <span class="stat-unit">a year in flowers</span>
+            </div>
+            <p class="sub">Spring and fall installs, bulk-ordered and custom-mixed for every home.</p>
           </div>
         </div>
       </section>

@@ -309,6 +309,37 @@ picture { display: contents; }
 @media (hover: hover) and (pointer: fine) {
   .story-photo:hover img { transform: scale(1.03); }
 }
+.story-photo-pair {
+  margin: 16px 0 0;
+}
+.story-photo-pair .pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.story-photo-pair .photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  border: 1px solid rgba(11,18,32,0.08);
+  background: var(--bg-alt);
+  box-shadow: 0 8px 24px rgba(11,18,32,0.07), 0 1px 2px rgba(11,18,32,0.04);
+}
+.story-photo-pair img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.045);
+  transform-origin: center;
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+.chapter.in .story-photo-pair img { transform: scale(1); }
+@media (hover: hover) and (pointer: fine) {
+  .story-photo-pair .photo:hover img { transform: scale(1.03); }
+}
+.story-photo-pair figcaption,
 .story-photo figcaption,
 .media figcaption {
   margin-top: 10px;
@@ -512,6 +543,37 @@ picture { display: contents; }
             </div>
             <figcaption>Ideal Lawn + Landscape OKC dump truck, trailer, and crew loading up at the shop bay door</figcaption>
           </figure>
+          <figure class="story-photo-pair">
+            <div class="pair-grid">
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-02-estate.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-02-estate.jpg"
+                    alt="Stone retaining-wall flower bed with purple and white pansies on an Oklahoma City estate"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-02-estate-2.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-02-estate-2.jpg"
+                    alt="Golden-hour estate front lawn with an edged circular pansy tree ring and trimmed boxwoods"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Some of our year-round maintenance jobs in Oklahoma City.</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -537,6 +599,37 @@ picture { display: contents; }
               </picture>
             </div>
             <figcaption>Field crew on an Oklahoma City install</figcaption>
+          </figure>
+          <figure class="story-photo-pair">
+            <div class="pair-grid">
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-03-oaktree.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-03-oaktree.jpg"
+                    alt="Micah Prentice 35 feet up in an oak tree during holiday lighting season"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-03-boomlift.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-03-boomlift.jpg"
+                    alt="Blue articulating boom lift extended into a massive oak tree at dusk for holiday lighting installation"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Up 35 feet in the air in an oak tree around Christmas time.</figcaption>
           </figure>
         </div>
       </article>

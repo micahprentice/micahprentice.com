@@ -7,7 +7,10 @@
 <meta name="robots" content="noindex" />
 <meta name="description" content="That page doesn’t exist on micahprentice.com. Head back to the homepage." />
 <meta name="theme-color" content="#FAFBFC" />
-<link rel="icon" href="/logos/prism-icon-96.png" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
 @font-face {
@@ -42,8 +45,8 @@ a { color: inherit; }
 header { border-bottom: 1px solid #E6EBF1; background: rgba(255,255,255,0.86); backdrop-filter: blur(14px); }
 .wrap { width: min(40.5rem, calc(100% - 10vw)); margin-inline: auto; }
 header .wrap { display: flex; align-items: center; min-height: 64px; }
-.wordmark { font-size: 18px; font-weight: 800; letter-spacing: -0.6px; text-decoration: none; }
-.wordmark span { color: #1B4E8C; }
+.wordmark { display: inline-flex; align-items: center; text-decoration: none; line-height: 0; }
+.wordmark img { display: block; height: 22px; width: auto; }
 main { flex: 1; display: flex; align-items: center; padding: 4rem 0 5rem; }
 h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 800; letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 14px; }
 p { color: var(--muted); max-width: 32em; margin-bottom: 28px; }
@@ -59,7 +62,7 @@ p { color: var(--muted); max-width: 32em; margin-bottom: 28px; }
 <body>
 <header>
   <div class="wrap">
-    <a class="wordmark" href="/">Micah<span>.</span></a>
+    <a class="wordmark" href="/" aria-label="Micah"><img src="/logos/micah-wordmark.svg" alt="Micah" width="81" height="22" /></a>
   </div>
 </header>
 <main>

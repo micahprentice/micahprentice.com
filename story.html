@@ -395,6 +395,23 @@ picture { display: contents; }
   object-fit: cover;
   display: block;
 }
+.evolution-card .evo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: rgba(11,18,32,0.08);
+}
+.evolution-card .evo-pair .photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-alt);
+}
+.evolution-card .evo-pair img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .evolution-card .evo-copy {
   padding: 18px 20px 20px;
 }
@@ -707,22 +724,72 @@ picture { display: contents; }
             </div>
             <figcaption>Some of our year-round maintenance jobs in Oklahoma City.</figcaption>
           </figure>
-          <figure class="story-photo" style="margin-top: 16px;">
-            <div class="photo">
-              <picture>
-                <source srcset="/photos/story-02-install.webp" type="image/webp" />
-                <img
-                  src="/photos/story-02-install.jpg"
-                  alt="Finished landscape installation with a Japanese maple, red begonias, chartreuse border shrubs, and fresh dark mulch"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+          <figure class="story-photo-pair">
+            <div class="pair-grid">
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-02-install.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-02-install.jpg"
+                    alt="Finished landscape installation with a Japanese maple, red begonias, chartreuse border shrubs, and fresh dark mulch"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-02-turf.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-02-turf.jpg"
+                    alt="Modern poolside synthetic turf backyard installation with clean stone coping and cypress border"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
             </div>
-            <figcaption>The after product of one of our installs.</figcaption>
+            <figcaption>Finished installs: custom beds and poolside turf backyards so grass clippings never get in the water.</figcaption>
           </figure>
+          <div class="evolution-card">
+            <div class="evo-pair">
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-02-flowers-shop.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-02-flowers-shop.jpg"
+                    alt="Bulk spring flower flats staged across the Ideal Lawn + Landscape shop floor before installation"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="photo">
+                <picture>
+                  <source srcset="/photos/story-02-flowers-install.webp" type="image/webp" />
+                  <img
+                    src="/photos/story-02-flowers-install.jpg"
+                    alt="Finished spring flower border installation on a limestone estate with manicured turf and boxwoods"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="evo-copy">
+              <p class="evo-eyebrow">Seasonal Flowers · Spring &amp; Fall</p>
+              <p class="evo-lead">$80K to $125K in spring flowers and another $80K to $135K every fall, ordered in bulk and custom-mixed for each property.</p>
+              <p class="evo-quote">"One of my favorite parts was coordinating the spring flower installs. We would order in bulk and custom mix the flowers to create special patterns for customers. It was fun because everything is living and has purpose. You have to be careful with the plants to maintain their beauty and shape, and logistically we enjoyed the challenge of making sure everything was transported safely, installed properly, and the end result was something beautiful."</p>
+            </div>
+          </div>
         </div>
       </article>
 

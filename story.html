@@ -376,6 +376,52 @@ picture { display: contents; }
   color: var(--muted);
 }
 
+.evolution-card {
+  margin: 18px 0 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(11,18,32,0.08);
+  box-shadow: 0 12px 34px rgba(11,18,32,0.06), 0 1px 2px rgba(11,18,32,0.04);
+}
+.evolution-card .evo-photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--bg-alt);
+}
+.evolution-card .evo-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.evolution-card .evo-copy {
+  padding: 18px 20px 20px;
+}
+.evolution-card .evo-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #2563EB);
+}
+.evolution-card .evo-lead {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink, #0B1220);
+  text-wrap: pretty;
+}
+.evolution-card .evo-quote {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
 .story-photo-pair {
   margin: 16px 0 0;
 }
@@ -610,6 +656,26 @@ picture { display: contents; }
             </div>
             <figcaption>Ideal Lawn + Landscape OKC dump truck, trailer, and crew loading up at the shop bay door</figcaption>
           </figure>
+          <div class="evolution-card">
+            <div class="evo-photo">
+              <picture>
+                <source srcset="/photos/story-02-evolution.webp" type="image/webp" />
+                <img
+                  src="/photos/story-02-evolution.jpg"
+                  alt="Before and after 2.5 years apart: early burgundy F-250 with magnetic door sign versus branded Super Duty dump truck on a $58,000 luxury estate install"
+                  width="1200"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <div class="evo-copy">
+              <p class="evo-eyebrow">2.5 Years Apart · $750 to $58,000</p>
+              <p class="evo-lead">Just 2 1/2 years between photos: hoping to land a $750 landscape job to installing a complete backyard for $58,000.</p>
+              <p class="evo-quote">"The power of aligning with like-minded individuals, putting the right technology in place that measures what matters, and ultimately the secret sauce is taking what you know how to do and actually putting pencil to paper and getting it done. Execution is everything, but like the golf swing, there is not just one variable. There are multiple, and they are all important."</p>
+            </div>
+          </div>
           <figure class="story-photo-pair">
             <div class="pair-grid">
               <div class="photo">

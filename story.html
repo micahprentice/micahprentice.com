@@ -1,1153 +1,811 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Origin story: one truck to an operating engine. | Micah Prentice</title>
-<meta name="robots" content="noindex, nofollow" />
-<meta name="description" content="Micah Prentice origin story. From one truck in the field to a company that runs on systems, then a clean exit, and the playbook that followed." />
-<meta name="theme-color" content="#FAFBFC" />
-<link rel="icon" href="logos/prism-icon-96.png" type="image/png" sizes="96x96" />
-<meta property="og:title" content="One truck to an operating engine." />
-<meta property="og:description" content="Micah Prentice origin story. Unlisted. From one truck to a company that runs on systems." />
-<meta property="og:image" content="https://micahprentice.com/og-micah.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Micah Prentice" />
-<meta property="og:url" content="https://micahprentice.com/story" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Micah Prentice" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="One truck to an operating engine." />
-<meta name="twitter:description" content="Micah Prentice origin story. Unlisted. From one truck to a company that runs on systems." />
-<meta name="twitter:image" content="https://micahprentice.com/og-micah.jpg" />
-<meta name="twitter:image:alt" content="Micah Prentice" />
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-<style>
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(/fonts/inter-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
-<noscript><style>.reveal, .chapter, .stat { opacity: 1 !important; transform: none !important; }</style></noscript>
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #FAFBFC;
-  --bg-alt: #F4F6F8;
-  --primary: #1B4E8C;
-  --primary-xlight: #EEF3F8;
-  --blue: #2563EB;
-  --text: #0B1220;
-  --muted: #5C6778;
-  --muted2: #8B95A5;
-  --border: #D5DCE6;
-  --border-light: #E6EBF1;
-  --white: #FFFFFF;
-  --radius: 18px;
-  --shadow: 0 4px 24px rgba(11,18,32,0.06);
-  --nav-h: 52px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --pad: max(20px, env(safe-area-inset-left, 0px));
-}
-html { scroll-behavior: smooth; overflow-x: hidden; }
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-::selection { background: rgba(27,78,140,0.16); }
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-alt); }
-::-webkit-scrollbar-thumb { background: #C5D7EE; border-radius: 3px; }
-a { color: inherit; }
-button { font-family: inherit; color: inherit; }
-img { max-width: 100%; display: block; }
-picture { display: contents; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-}
-.wrap {
-  width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 var(--pad);
-  min-width: 0;
-}
-
-/* Sticky bar */
-#bar {
-  position: sticky; top: 0; z-index: 50; height: var(--nav-h);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 var(--pad);
-  background: rgba(255,255,255,0.78);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid transparent;
-  transition: border-color .25s, box-shadow .25s, background .25s;
-}
-#bar.scrolled {
-  border-color: var(--border-light);
-  box-shadow: 0 6px 24px rgba(12,26,46,0.06);
-  background: rgba(255,255,255,0.90);
-}
-.brand {
-  font-size: 18px; font-weight: 800; letter-spacing: -0.6px;
-  text-decoration: none; flex-shrink: 0; line-height: 1;
-}
-.brand span { color: var(--primary); }
-.bar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.progress-pill {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  padding: 6px 10px; border-radius: 99px;
-  background: var(--white);
-  border: 1px solid var(--border-light);
-  color: var(--text);
-  min-width: 62px; text-align: center;
-}
-.share-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 34px; padding: 0 12px;
-  border-radius: 99px; border: 1px solid var(--border);
-  background: var(--white); cursor: pointer;
-  font-size: 13px; font-weight: 650;
-  transition: transform .18s var(--ease), border-color .18s, background .18s, color .18s;
-  touch-action: manipulation;
-  white-space: nowrap;
-}
-.share-btn svg { width: 14px; height: 14px; }
-.share-btn:hover { border-color: var(--text); }
-.share-btn:active { transform: scale(.97); }
-.share-btn.is-copied {
-  background: var(--text); color: #fff; border-color: var(--text);
-}
-
-/* Hero sits with Chapter 01 on the first screen. No full-viewport min-height. */
-#hero {
-  display: flex; flex-direction: column; justify-content: flex-start;
-  padding: 22px 0 16px;
-  background:
-    radial-gradient(720px 380px at 88% -12%, rgba(37,99,235,0.07), transparent 62%),
-    linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%);
-}
-.eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--primary); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
-}
-.eyebrow::before { content: ''; width: 16px; height: 2px; background: var(--primary); border-radius: 2px; }
-.hero-h1 {
-  font-size: clamp(32px, 8.4vw, 52px);
-  font-weight: 800; line-height: 1.04; letter-spacing: -1.6px;
-  text-wrap: balance;
-  margin-bottom: 14px;
-}
-.hero-h1 .line { display: block; }
-.hero-lead {
-  font-size: 16px; color: var(--muted); line-height: 1.55;
-  max-width: 34ch; margin-bottom: 22px; text-wrap: pretty;
-}
-.jumps {
-  display: flex; gap: 8px; flex-wrap: nowrap;
-}
-.jump {
-  flex: 1 1 0; min-width: 0;
-  height: 44px;
-  display: grid; place-items: center;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--white);
-  text-decoration: none;
-  font-size: 13px; font-weight: 750; letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  transition: background .18s, border-color .18s, color .18s, transform .18s var(--ease);
-  touch-action: manipulation;
-}
-.jump:hover { border-color: var(--text); }
-.jump:active { transform: scale(.97); }
-.jump.is-on {
-  background: var(--text); color: #fff; border-color: var(--text);
-}
-
-/* Timeline */
-#timeline {
-  padding: 4px 0 72px;
-}
-.timeline {
-  position: relative;
-}
-.spine {
-  position: absolute;
-  left: 7px;
-  top: 8px;
-  bottom: 28px;
-  width: 2px;
-  pointer-events: none;
-  z-index: 0;
-}
-.spine-track {
-  position: absolute; inset: 0;
-  background: var(--border-light);
-  border-radius: 2px;
-}
-.spine-fill {
-  position: absolute; inset: 0;
-  background: var(--blue);
-  border-radius: 2px;
-  transform: scaleY(0);
-  transform-origin: top center;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-.chapter {
-  position: relative;
-  padding: 0 0 64px 36px;
-  scroll-margin-top: calc(var(--nav-h) + 14px);
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity .55s var(--ease), transform .55s var(--ease);
-}
-.chapter.in { opacity: 1; transform: none; }
-.chapter:nth-child(2) { transition-delay: .04s; }
-.chapter:nth-child(3) { transition-delay: .08s; }
-.chapter:nth-child(4) { transition-delay: .12s; }
-.chapter:nth-child(5) { transition-delay: .16s; }
-.chapter:last-of-type { padding-bottom: 8px; }
-.marker {
-  position: absolute;
-  left: 0; top: 18px;
-  width: 16px; height: 16px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 2px solid var(--border);
-  z-index: 2;
-  transition: border-color .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
-}
-.chapter.is-on .marker {
-  background: var(--blue);
-  border-color: var(--blue);
-  box-shadow: 0 0 0 4px rgba(37,99,235,0.16);
-  transform: scale(1.08);
-}
-.stat {
-  display: block;
-  font-size: clamp(72px, 22vw, 128px);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.88;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  margin: 0 0 10px;
-}
-.stat.is-word {
-  letter-spacing: -0.05em;
-  font-size: clamp(56px, 16vw, 96px);
-}
-.ch-kicker {
-  font-size: 13px; font-weight: 750; letter-spacing: -0.01em;
-  margin-bottom: 8px;
-}
-.year-slot {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
-  color: var(--muted);
-  border: 1.5px dashed var(--border);
-  background: var(--white);
-  padding: 5px 10px; border-radius: 99px;
-  margin-bottom: 16px;
-  justify-self: start;
-  width: max-content;
-}
-.year-slot.is-set {
-  border-style: solid;
-  border-color: var(--border-light);
-  color: var(--primary);
-}
-.year-slot::before {
-  content: '';
-  width: 6px; height: 6px; border-radius: 50%;
-  background: currentColor; opacity: 0.55;
-}
-.body {
-  font-size: 16.5px; color: var(--muted); line-height: 1.65;
-  max-width: 42ch; margin-bottom: 20px; text-wrap: pretty;
-}
-
-.media { margin: 0; }
-.story-photo { margin: 0; }
-.story-photo .photo {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  border: 1px solid rgba(11,18,32,0.08);
-  background: var(--bg-alt);
-  box-shadow: 0 10px 32px rgba(11,18,32,0.08), 0 1px 2px rgba(11,18,32,0.04);
-}
-.story-photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.045);
-  transform-origin: center;
-  transition: transform 0.9s var(--ease);
-  will-change: transform;
-}
-.chapter.in .story-photo img { transform: scale(1); }
-@media (hover: hover) and (pointer: fine) {
-  .story-photo:hover img { transform: scale(1.03); }
-}
-.reflection-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  padding: 20px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(11,18,32,0.08);
-  box-shadow: 0 12px 34px rgba(11,18,32,0.06), 0 1px 2px rgba(11,18,32,0.04);
-}
-@media (min-width: 640px) {
-  .reflection-card {
-    grid-template-columns: 200px 1fr;
-    align-items: center;
-    gap: 26px;
-    padding: 24px;
-  }
-}
-.reflection-portrait {
-  margin: 0;
-}
-.reflection-portrait .photo {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
-  max-width: 240px;
-  border-radius: 14px;
-  border: 1px solid rgba(11,18,32,0.08);
-  background: var(--bg-alt);
-}
-.reflection-portrait img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  display: block;
-}
-.reflection-portrait figcaption {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--muted2);
-}
-.reflection-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 0 12px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent, #2563EB);
-}
-.reflection-quote {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: var(--ink, #0B1220);
-  text-wrap: pretty;
-}
-.reflection-quote p {
-  margin: 0 0 12px;
-}
-.reflection-quote p:last-child {
-  margin-bottom: 0;
-  color: var(--muted);
-}
-
-.evolution-card {
-  margin: 18px 0 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(11,18,32,0.08);
-  box-shadow: 0 12px 34px rgba(11,18,32,0.06), 0 1px 2px rgba(11,18,32,0.04);
-}
-.evolution-card .evo-photo {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-  background: var(--bg-alt);
-}
-.evolution-card .evo-photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.evolution-card .evo-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px;
-  background: rgba(11,18,32,0.08);
-}
-.evolution-card .evo-pair .photo {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-alt);
-}
-.evolution-card .evo-pair img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.evolution-card .evo-copy {
-  padding: 18px 20px 20px;
-}
-.evolution-card .evo-eyebrow {
-  margin: 0 0 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent, #2563EB);
-}
-.evolution-card .evo-lead {
-  margin: 0 0 10px;
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--ink, #0B1220);
-  text-wrap: pretty;
-}
-.evolution-card .evo-quote {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.68;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-.story-photo-pair {
-  margin: 16px 0 0;
-}
-.story-photo-pair .pair-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.story-photo-pair .photo {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: 14px;
-  border: 1px solid rgba(11,18,32,0.08);
-  background: var(--bg-alt);
-  box-shadow: 0 8px 24px rgba(11,18,32,0.07), 0 1px 2px rgba(11,18,32,0.04);
-}
-.story-photo-pair img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.045);
-  transform-origin: center;
-  transition: transform 0.9s var(--ease);
-  will-change: transform;
-}
-.chapter.in .story-photo-pair img { transform: scale(1); }
-@media (hover: hover) and (pointer: fine) {
-  .story-photo-pair .photo:hover img { transform: scale(1.03); }
-}
-.story-photo-pair figcaption,
-.story-photo figcaption,
-.media figcaption {
-  margin-top: 10px;
-  font-size: 12.5px; color: var(--muted2); letter-spacing: 0.01em; line-height: 1.45;
-}
-.frame {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  background: var(--white);
-  border: 1px solid rgba(11,18,32,0.08);
-  overflow: hidden;
-  box-shadow: 0 10px 32px rgba(11,18,32,0.08), 0 1px 2px rgba(11,18,32,0.04);
-}
-.frame img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-}
-
-/* Now: 4 pillars */
-.now-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--white);
-  overflow: hidden;
-  margin-top: 4px;
-}
-.pillar {
-  padding: 18px 18px 16px;
-  border-top: 1px solid var(--border-light);
-  min-width: 0;
-}
-.pillar:first-child { border-top: 0; }
-.pillar-head {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
-}
-.pillar-head img {
-  width: auto; height: 26px; max-width: 64px; object-fit: contain;
-}
-.pillar-head .prism-mark { height: 32px; width: 26px; }
-.pillar h3 {
-  font-size: 14.5px; font-weight: 750; letter-spacing: -0.2px; line-height: 1.25;
-}
-.pillar p { font-size: 14px; color: var(--muted); line-height: 1.55; }
-
-/* Footer */
-.story-foot {
-  padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--border-light);
-  background: var(--white);
-}
-.story-foot a {
-  font-size: 13.5px; font-weight: 650; text-decoration: none; color: var(--muted);
-}
-.story-foot a:hover { color: var(--text); }
-
-#toast {
-  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-  transform: translate(-50%, 16px);
-  background: var(--text); color: #fff;
-  padding: 10px 16px; border-radius: 99px;
-  font-size: 13px; font-weight: 600;
-  opacity: 0; pointer-events: none;
-  transition: opacity .28s var(--ease), transform .28s var(--ease);
-  z-index: 90; white-space: nowrap;
-}
-#toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-@media (min-width: 720px) {
-  :root { --nav-h: 56px; --pad: 5vw; }
-  .share-btn { height: 36px; padding: 0 14px; }
-  #hero { padding: 28px 0 20px; }
-  .hero-h1 { font-size: 56px; letter-spacing: -2px; }
-  .hero-lead { font-size: 17.5px; max-width: 38ch; }
-  .jumps { gap: 10px; max-width: 420px; }
-  .chapter { padding: 0 0 88px 48px; }
-  .spine { left: 7px; }
-  .now-grid { grid-template-columns: 1fr 1fr; }
-  .pillar { border-top: 0; }
-  .pillar:nth-child(1), .pillar:nth-child(2) { border-bottom: 1px solid var(--border-light); }
-  .pillar:nth-child(odd) { border-right: 1px solid var(--border-light); }
-}
-@media (min-width: 980px) {
-  .wrap { max-width: 860px; }
-  .chapter-inner {
-    display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
-    gap: 6px 32px;
-    align-items: start;
-  }
-  .stat { grid-column: 1; grid-row: 1 / 4; margin: 0; }
-  .ch-kicker, .year-slot, .body { grid-column: 2; }
-  .ch-kicker { margin-top: 14px; }
-  .media, .story-photo, .now-grid { grid-column: 1 / -1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .reveal, .chapter, .stat { opacity: 1 !important; transform: none !important; }
-  .spine-fill { transition: none !important; }
-}
-</style>
-</head>
-<body>
-<a class="sr-only" href="#hero">Skip to origin story</a>
-
-<header id="bar">
-  <a class="brand" href="/">Micah<span>.</span></a>
-  <div class="bar-right">
-    <div class="progress-pill" id="progress-pill" aria-live="polite">01 / 05</div>
-    <button type="button" class="share-btn" id="share-btn" aria-label="Share this origin story">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="18" cy="5" r="3"></circle>
-        <circle cx="6" cy="12" r="3"></circle>
-        <circle cx="18" cy="19" r="3"></circle>
-        <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>
-      </svg>
-      <span id="share-label">Share</span>
-    </button>
-  </div>
-</header>
-
-<section id="hero">
-  <div class="wrap">
-    <p class="eyebrow">Origin story</p>
-    <h1 class="hero-h1"><span class="line">One truck to an</span> <span class="line">operating engine.</span></h1>
-    <p class="hero-lead">From one truck in the field to a company that runs on systems. Then a clean exit, and the playbook that followed.</p>
-    <nav class="jumps" aria-label="Jump to chapter">
-      <a class="jump is-on" href="#ch-01" data-jump="1">01</a>
-      <a class="jump" href="#ch-02" data-jump="2">02</a>
-      <a class="jump" href="#ch-03" data-jump="3">03</a>
-      <a class="jump" href="#ch-04" data-jump="4">04</a>
-      <a class="jump" href="#ch-05" data-jump="5">05</a>
-    </nav>
-  </div>
-</section>
-
-<section id="timeline" aria-label="Origin story timeline">
-  <div class="wrap">
-    <div class="timeline" id="spine-root">
-      <div class="spine" aria-hidden="true">
-        <div class="spine-track"></div>
-        <div class="spine-fill" id="spine-fill"></div>
-      </div>
-
-      <article class="chapter" id="ch-01" data-ch="1">
-        <span class="marker" aria-hidden="true"></span>
-        <div class="chapter-inner">
-          <span class="stat" data-count="1">0</span>
-          <h2 class="ch-kicker">01 · 1 Truck</h2>
-          <p class="year-slot is-set">2012 · Oklahoma City</p>
-          <p class="body">Started Ideal Lawn + Landscape at 14 with $350 in birthday cash, a mower, an edger, a weed eater, and one truck. Doing the work firsthand in the field and learning what actually wins customers.</p>
-          <figure class="story-photo">
-            <div class="photo">
-              <picture>
-                <source srcset="/photos/story-01-truck.webp" type="image/webp" />
-                <img
-                  src="/photos/story-01-truck.jpg"
-                  alt="Ideal dump truck and trailer parked in front of the American flag inside the OKC shop bay"
-                  width="1280"
-                  height="800"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <figcaption>My version of the American dream. 17 years old, running lawn and landscape.</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="chapter" id="ch-02" data-ch="2">
-        <span class="marker" aria-hidden="true"></span>
-        <div class="chapter-inner">
-          <span class="stat" data-count="5">0</span>
-          <h2 class="ch-kicker">02 · 5 Trucks</h2>
-          <p class="year-slot is-set">2014 to 2022</p>
-          <p class="body">Grew from a solo route into a branded fleet across Oklahoma City and Tulsa: 6,000+ jobs completed, 750+ trees planted, and repeatable routing, pricing, and dispatch.</p>
-          <figure class="story-photo">
-            <div class="photo">
-              <picture>
-                <source srcset="/photos/story-02-fleet.webp" type="image/webp" />
-                <img
-                  src="/photos/story-02-fleet.jpg"
-                  alt="Ideal Lawn + Landscape OKC dump truck at the shop bay door, with the trailer and crew loading up inside"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <figcaption>Ideal Lawn + Landscape OKC dump truck, trailer, and crew loading up at the shop bay door</figcaption>
-          </figure>
-          <div class="evolution-card">
-            <div class="evo-photo">
-              <picture>
-                <source srcset="/photos/story-02-evolution.webp" type="image/webp" />
-                <img
-                  src="/photos/story-02-evolution.jpg"
-                  alt="Before and after 2.5 years apart: early burgundy F-250 with magnetic door sign versus branded Super Duty dump truck on a $58,000 luxury estate install"
-                  width="1200"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <div class="evo-copy">
-              <p class="evo-eyebrow">2.5 Years Apart · $750 to $58,000</p>
-              <p class="evo-lead">Just 2 1/2 years between photos: hoping to land a $750 landscape job to installing a complete backyard for $58,000.</p>
-              <p class="evo-quote">"The power of aligning with like-minded individuals, putting the right technology in place that measures what matters, and ultimately the secret sauce is taking what you know how to do and actually putting pencil to paper and getting it done. Execution is everything, but like the golf swing, there is not just one variable. There are multiple, and they are all important."</p>
-            </div>
-          </div>
-          <figure class="story-photo-pair">
-            <div class="pair-grid">
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-02-estate.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-02-estate.jpg"
-                    alt="Stone retaining-wall flower bed with purple and white pansies on an Oklahoma City estate"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-02-estate-2.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-02-estate-2.jpg"
-                    alt="Golden-hour estate front lawn with an edged circular pansy tree ring and trimmed boxwoods"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-            </div>
-            <figcaption>Some of our year-round maintenance jobs in Oklahoma City.</figcaption>
-          </figure>
-          <figure class="story-photo-pair">
-            <div class="pair-grid">
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-02-install.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-02-install.jpg"
-                    alt="Finished landscape installation with a Japanese maple, red begonias, chartreuse border shrubs, and fresh dark mulch"
-                    width="1280"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-02-turf.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-02-turf.jpg"
-                    alt="Modern poolside synthetic turf backyard installation with clean stone coping and cypress border"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-            </div>
-            <figcaption>Finished installs: custom beds and poolside turf backyards so grass clippings never get in the water.</figcaption>
-          </figure>
-          <div class="evolution-card">
-            <div class="evo-pair">
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-02-flowers-shop.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-02-flowers-shop.jpg"
-                    alt="Bulk spring flower flats staged across the Ideal Lawn + Landscape shop floor before installation"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-02-flowers-install.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-02-flowers-install.jpg"
-                    alt="Finished spring flower border installation on a limestone estate with manicured turf and boxwoods"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-            </div>
-            <div class="evo-copy">
-              <p class="evo-eyebrow">Seasonal Flowers · Spring &amp; Fall</p>
-              <p class="evo-lead">$80K to $125K in spring flowers and another $80K to $135K every fall, ordered in bulk and custom-mixed for each property.</p>
-              <p class="evo-quote">"One of my favorite parts was coordinating the spring flower installs. We would order in bulk and custom mix the flowers to create special patterns for customers. It was fun because everything is living and has purpose. You have to be careful with the plants to maintain their beauty and shape, and logistically we enjoyed the challenge of making sure everything was transported safely, installed properly, and the end result was something beautiful."</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="chapter" id="ch-03" data-ch="3">
-        <span class="marker" aria-hidden="true"></span>
-        <div class="chapter-inner">
-          <span class="stat" data-count="15">0</span>
-          <h2 class="ch-kicker">03 · 15 Employees</h2>
-          <p class="year-slot is-set">OKC &amp; Tulsa</p>
-          <p class="body">Built a real operating team, starting with 7 employees by age 17 and scaling past 15 and 25+ across two branches with clear roles and aligned incentives.</p>
-          <figure class="story-photo">
-            <div class="photo">
-              <picture>
-                <source srcset="/photos/story-03-team.webp" type="image/webp" />
-                <img
-                  src="/photos/story-03-team.jpg"
-                  alt="Sunrise morning loadout of mulch pallets and flower flats into an Ideal Lawn + Landscape trailer"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <figcaption>Morning loadouts, getting the guys to their jobs before 8 a.m.</figcaption>
-          </figure>
-          <figure class="story-photo-pair">
-            <div class="pair-grid">
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-03-oaktree.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-03-oaktree.jpg"
-                    alt="Micah Prentice 35 feet up in an oak tree during holiday lighting season"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-03-boomlift.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-03-boomlift.jpg"
-                    alt="Blue articulating boom lift extended into a massive oak tree at dusk for holiday lighting installation"
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-            </div>
-            <figcaption>Up 35 feet in the air in an oak tree around Christmas time.</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="chapter" id="ch-reflection" data-ch="3b">
-        <span class="marker" aria-hidden="true"></span>
-        <div class="chapter-inner">
-          <div class="reflection-card">
-            <figure class="reflection-portrait">
-              <div class="photo">
-                <picture>
-                  <source srcset="/photos/story-19-portrait.webp" type="image/webp" />
-                  <img
-                    src="/photos/story-19-portrait.jpg"
-                    alt="Micah Prentice at 19 years old"
-                    width="750"
-                    height="1000"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </div>
-              <figcaption>Me at 19 years old.</figcaption>
-            </figure>
-            <div>
-              <p class="reflection-eyebrow">Age 19 · What I Would Change</p>
-              <blockquote class="reflection-quote">
-                <p>"If I could go back and change anything, I would focus on having good systems in place that simulate a good mentor who has been there before. Standardize the offering, create an easy way for the customer to say yes, and track that same scope so the translation between what you sell and what the field guys actually do is effortless."</p>
-                <p>"Manage that lifecycle and you can make millions. More than the money, you get a business that propels itself and lets you sleep peacefully at night, which is ultimately the goal beyond just the finances, and they can all exist in harmony when you get this right."</p>
-              </blockquote>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="chapter" id="ch-04" data-ch="4">
-        <span class="marker" aria-hidden="true"></span>
-        <div class="chapter-inner">
-          <span class="stat is-word" data-word="Exit">Exit</span>
-          <h2 class="ch-kicker">04 · The Exit</h2>
-          <p class="year-slot is-set">Built &amp; Sold</p>
-          <p class="body">Built and exited Roll Luxury Transportation ($150K+ exit) alongside scaling P&amp;L Investments (founded 2021, 50+ income-producing units, 15,000 sq ft built from the ground up). Left with one conviction: great field work wins when paired with great systems.</p>
-          <figure class="story-photo">
-            <div class="photo">
-              <picture>
-                <source srcset="/photos/story-04-exit.webp" type="image/webp" />
-                <img
-                  src="/photos/story-04-exit.jpg"
-                  alt="Interior of a Roll Luxury Transportation van, built from the ground up and sold"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <figcaption>Roll Luxury Transportation · built from the ground up and sold</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="chapter" id="ch-05" data-ch="5">
-        <span class="marker" aria-hidden="true"></span>
-        <div class="chapter-inner">
-          <span class="stat is-word" data-word="Now">Now</span>
-          <h2 class="ch-kicker">05 · Now</h2>
-          <p class="year-slot is-set">Today</p>
-          <p class="body">Where that playbook goes next. Four lines of work, run together.</p>
-          <figure class="media">
-            <div class="frame" style="aspect-ratio: 4 / 3">
-              <img
-                src="micah.webp"
-                srcset="micah-240.webp 240w, micah.webp 800w"
-                sizes="(max-width: 820px) 86vw, 520px"
-                width="800"
-                height="800"
-                alt="Micah Prentice"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figcaption>Micah Prentice. Today.</figcaption>
-          </figure>
-          <div class="now-grid">
-            <article class="pillar">
-              <div class="pillar-head">
-                <img src="logos/ugly-sweater-lighting-164.webp" width="164" height="108" alt="Ugly Sweater Lights" />
-                <h3>Home-Service Businesses</h3>
-              </div>
-              <p>Operating Roxy&rsquo;s Plumbing &amp; Drain in Tampa alongside proven seasonal playbooks like Ugly Sweater Lights.</p>
-            </article>
-            <article class="pillar">
-              <div class="pillar-head"><h3>Real Estate</h3></div>
-              <p>P&amp;L Investments. 50+ income-producing units.</p>
-            </article>
-            <article class="pillar">
-              <div class="pillar-head">
-                <img class="prism-mark" src="logos/prism-60.webp" width="60" height="74" alt="Prism" />
-                <h3>Software (Prism)</h3>
-              </div>
-              <p>Building Prism OS for trades, the operating system for trade service businesses.</p>
-            </article>
-            <article class="pillar">
-              <div class="pillar-head"><h3>AI</h3></div>
-              <p>Running an AI-native operating stack that multiplies a small team&rsquo;s speed across operations, creative, and demand generation.</p>
-            </article>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<footer class="story-foot">
-  <div class="wrap">
-    <a href="/">micahprentice.com</a>
-  </div>
-</footer>
-
-<div id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar = document.getElementById('bar');
-  const pill = document.getElementById('progress-pill');
-  const fill = document.getElementById('spine-fill');
-  const root = document.getElementById('spine-root');
-  const chapters = Array.from(document.querySelectorAll('.chapter'));
-  const jumps = Array.from(document.querySelectorAll('.jump'));
-  const shareBtn = document.getElementById('share-btn');
-  const shareLabel = document.getElementById('share-label');
-  const toast = document.getElementById('toast');
-  const pad = (n) => String(n).padStart(2, '0');
-
-  let spineTop = 0;
-  let spineH = 1;
-  let ticking = false;
-  let active = 0;
-
-  function measureSpine() {
-    const rect = root.getBoundingClientRect();
-    spineTop = window.scrollY + rect.top;
-    spineH = Math.max(1, root.offsetHeight);
-  }
-
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-
-  function countUp(el, to) {
-    if (reduce) { el.textContent = String(to); return; }
-    const start = performance.now();
-    const dur = 720;
-    function frame(now) {
-      const t = Math.min(1, (now - start) / dur);
-      el.textContent = String(Math.round(easeOut(t) * to));
-      if (t < 1) requestAnimationFrame(frame);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>The Story | Micah Prentice</title>
+  <meta name="description" content="From one truck at 14 to 25+ employees, exits, real estate, and home service brands powered by Prism." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    requestAnimationFrame(frame);
-  }
 
-  const seen = new Set();
-  function revealChapter(chapter, animateCount) {
-    chapter.classList.add('in');
-    const stat = chapter.querySelector('.stat');
-    if (!stat || seen.has(stat)) return;
-    seen.add(stat);
-    if (stat.dataset.count) {
-      if (animateCount && !reduce) countUp(stat, Number(stat.dataset.count));
-      else stat.textContent = stat.dataset.count;
+    :root {
+      --bg: #FAFBFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --subtle: #94A3B8;
+      --border: #E2E8F0;
+      --accent: #0F172A;
+      --blue: #2563EB;
+      --radius: 18px;
+      --pad-x: clamp(16px, 4vw, 40px);
     }
-  }
 
-  function setActive(n) {
-    if (n === active) return;
-    active = n;
-    pill.textContent = pad(n) + ' / 05';
-    jumps.forEach((j) => j.classList.toggle('is-on', Number(j.dataset.jump) === n));
-    chapters.forEach((c) => c.classList.toggle('is-on', Number(c.dataset.ch) === n));
-  }
-
-  function onScroll() {
-    const y = window.scrollY;
-    bar.classList.toggle('scrolled', y > 8);
-
-    const pivot = y + window.innerHeight * 0.38;
-    const p = Math.min(1, Math.max(0, (pivot - spineTop) / spineH));
-    fill.style.transform = 'scaleY(' + p + ')';
-
-    let next = 0;
-    for (const c of chapters) {
-      const top = window.scrollY + c.getBoundingClientRect().top;
-      if (pivot >= top - 24) next = Number(c.dataset.ch);
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: pan-x;
     }
-    if (next === 0) {
-      const first = chapters[0];
-      if (first && first.getBoundingClientRect().top < window.innerHeight) next = 1;
+
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
     }
-    if (next === 0) {
-      pill.textContent = '01 / 05';
-      jumps.forEach((j) => j.classList.toggle('is-on', Number(j.dataset.jump) === 1));
-      chapters.forEach((c) => c.classList.remove('is-on'));
-      active = 1;
-      return;
+
+    /* Top chrome: wordmark, segmented progress bar, counter */
+    .deck-header {
+      padding: max(12px, env(safe-area-inset-top)) var(--pad-x) 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+      z-index: 10;
     }
-    chapters.forEach(function (c) {
-      const n = Number(c.dataset.ch);
-      if (n < next) revealChapter(c, false);
-      if (n === next) revealChapter(c, true);
-    });
-    setActive(next);
-  }
 
-  function requestTick() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      onScroll();
-    });
-  }
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 5px;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
 
-  const io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      revealChapter(entry.target, true);
-      io.unobserve(entry.target);
-    });
-  }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+    .seg {
+      height: 3px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s ease;
+    }
 
-  chapters.forEach(function (c) { io.observe(c); });
+    .seg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  function revealVisibleOnLoad() {
-    const vh = window.innerHeight;
-    chapters.forEach(function (c, i) {
-      const rect = c.getBoundingClientRect();
-      const topInView = rect.top < vh && rect.bottom > 0;
-      if (i === 0 || topInView) revealChapter(c, !reduce);
-    });
-  }
+    .seg.is-past::after,
+    .seg.is-active::after {
+      transform: scaleX(1);
+    }
 
-  if (reduce) {
-    chapters.forEach(function (c) { revealChapter(c, false); });
-  }
+    .seg.is-past::after {
+      background: #94A3B8;
+    }
 
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 1800);
-  }
+    .header-row {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  function isPhoneShare() {
-    return typeof navigator.share === 'function' && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-  }
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
 
-  shareBtn.addEventListener('click', async function () {
-    const url = window.location.origin + window.location.pathname;
-    if (isPhoneShare()) {
-      try {
-        await navigator.share({ title: document.title, url: url });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+    .counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Horizontal swipe/snap track */
+    .track {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      height: 100%;
+      width: 100%;
+    }
+
+    .track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      padding: 4px var(--pad-x) 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 920px;
+      height: 100%;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 2vh, 22px);
+      opacity: 0.35;
+      transform: scale(0.97);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-active .slide-card {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Visual stage */
+    .stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .frame {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #E2E8F0;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frame.is-contain {
+      background: #0F172A;
+    }
+
+    .frame.is-contain img {
+      object-fit: contain;
+    }
+
+    .frame.is-portrait {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .frame.is-portrait img {
+      object-position: center top;
+    }
+
+    /* Two-photo split stage */
+    .pair {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .pair {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 8px;
       }
     }
-    try {
-      await navigator.clipboard.writeText(url);
-      shareBtn.classList.add('is-copied');
-      shareLabel.textContent = 'Copied';
-      showToast('Link copied');
-      setTimeout(function () {
-        shareBtn.classList.remove('is-copied');
-        shareLabel.textContent = 'Share';
-      }, 1600);
-    } catch (e) {
-      showToast('Copy this page URL from the address bar');
+
+    /* Copy block: ultra short */
+    .copy {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 2px;
     }
-  });
 
-  jumps.forEach(function (j) {
-    j.addEventListener('click', function (e) {
-      const target = document.querySelector(j.getAttribute('href'));
-      if (!target) return;
-      e.preventDefault();
-      const n = Number(j.dataset.jump);
-      chapters.forEach(function (c) {
-        if (Number(c.dataset.ch) < n) revealChapter(c, false);
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .headline {
+      font-size: clamp(1.35rem, 3.6vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .sub {
+      font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    /* Final slide: clean typographic credibility card */
+    .now-card {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      padding: clamp(24px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .now-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .now-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .now-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .now-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .now-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Bottom nav controls */
+    .deck-footer {
+      padding: 8px var(--pad-x) max(14px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .footer-row {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #F1F5F9;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .track { scroll-behavior: auto; }
+      .slide-card, .seg::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <header class="deck-header">
+      <div class="progress-segments" id="progress" role="tablist" aria-label="Slide progress"></div>
+      <div class="header-row">
+        <a class="brand" href="/">Micah.</a>
+        <div class="counter" id="counter">01 / 11</div>
+      </div>
+    </header>
+
+    <main class="track" id="track" aria-label="Micah Prentice background slideshow">
+      <!-- 01 -->
+      <section class="slide is-active" data-index="0">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-01-truck.webp" type="image/webp" />
+                <img src="/photos/story-01-truck.jpg" alt="Truck and trailer parked inside the shop in front of a large American flag" width="1280" height="800" loading="eager" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">01 · Age 14 to 17</span>
+            <h1 class="headline">1 truck to 25+ employees.</h1>
+            <p class="sub">Started at 14 with $350. My version of the American dream at 17, running lawn and landscape.</p>
+            <div class="pills">
+              <span class="pill">$350 start</span>
+              <span class="pill">7 employees by 17</span>
+              <span class="pill">120 homes / week</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="slide" data-index="1">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-02-fleet.webp" type="image/webp" />
+                <img src="/photos/story-02-fleet.jpg" alt="Ideal Lawn + Landscape white Ford dump truck backed into the shop bay" width="1280" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">02 · Ideal Lawn + Landscape</span>
+            <h2 class="headline">5 trucks across OKC and Tulsa.</h2>
+            <p class="sub">6,000+ jobs completed, 750+ trees planted, and 3,000+ tons of material installed.</p>
+            <div class="pills">
+              <span class="pill">6,000+ jobs</span>
+              <span class="pill">50+ football fields of sod</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="slide" data-index="2">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame is-contain">
+              <picture>
+                <source srcset="/photos/story-02-evolution.webp" type="image/webp" />
+                <img src="/photos/story-02-evolution.jpg" alt="Split comparison showing burgundy F-250 on early job and white Super Duty on a $58,000 estate install" width="1080" height="1080" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">03 · 2.5 Years Apart</span>
+            <h2 class="headline">$750 job to a $58,000 backyard.</h2>
+            <p class="sub">Right people, tech that measures what matters, and putting pencil to paper on execution.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="slide" data-index="3">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-estate.webp" type="image/webp" />
+                  <img src="/photos/story-02-estate.jpg" alt="Stone retaining wall landscaped with purple and white pansies" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-estate-2.webp" type="image/webp" />
+                  <img src="/photos/story-02-estate-2.jpg" alt="Luxury estate front lawn with edged circular pansy tree ring at golden hour" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">04 · Recurring Revenue</span>
+            <h2 class="headline">Year-round estate maintenance.</h2>
+            <p class="sub">Weekly residential routes and full-property upkeep across Oklahoma City.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="slide" data-index="4">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-install.webp" type="image/webp" />
+                  <img src="/photos/story-02-install.jpg" alt="Finished landscape bed with Japanese maple, red begonias, and chartreuse border" width="1280" height="800" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-turf.webp" type="image/webp" />
+                  <img src="/photos/story-02-turf.jpg" alt="Modern poolside synthetic turf backyard installation with clean stone coping" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">05 · Custom Installs</span>
+            <h2 class="headline">Custom beds and poolside turf.</h2>
+            <p class="sub">Turf backyards around pools so grass clippings never end up in the water.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="slide" data-index="5">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-flowers-shop.webp" type="image/webp" />
+                  <img src="/photos/story-02-flowers-shop.jpg" alt="Bulk spring flowers staged across the shop floor before custom mixing" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-flowers-install.webp" type="image/webp" />
+                  <img src="/photos/story-02-flowers-install.jpg" alt="Finished spring flower install bordering a white limestone estate lawn" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">06 · Seasonal Flowers</span>
+            <h2 class="headline">$160K to $260K a year in flowers.</h2>
+            <p class="sub">Bulk-ordered and custom-mixed for patterns: $80K to $125K each spring, $80K to $135K each fall.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="slide" data-index="6">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-03-team.webp" type="image/webp" />
+                <img src="/photos/story-03-team.jpg" alt="Sunrise trailer loadouts with mulch pallets and flower flats ready to roll" width="1280" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">07 · Field Operations</span>
+            <h2 class="headline">Morning loadouts. On site by 8 a.m.</h2>
+            <p class="sub">25+ employees dispatched at sunrise across two markets.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="slide" data-index="7">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-03-oaktree.webp" type="image/webp" />
+                  <img src="/photos/story-03-oaktree.jpg" alt="Micah 35 feet up in an oak tree during Christmas lighting season" width="840" height="1050" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-03-boomlift.webp" type="image/webp" />
+                  <img src="/photos/story-03-boomlift.jpg" alt="Articulating boom lift extended into an oak tree at dusk" width="840" height="1050" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">08 · Holiday Lighting</span>
+            <h2 class="headline">35 feet up in an oak tree.</h2>
+            <p class="sub">Built a $300K+/yr seasonal lighting division inside a 4-month window.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="slide" data-index="8">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame is-portrait">
+              <picture>
+                <source srcset="/photos/story-19-portrait.webp" type="image/webp" />
+                <img src="/photos/story-19-portrait.jpg" alt="Micah Prentice at 19 years old" width="900" height="1200" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">09 · Age 19</span>
+            <h2 class="headline">Systems beat hustle.</h2>
+            <p class="sub">Standardize the offer, make it easy to say yes, and connect what you sell to what the field builds.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="slide" data-index="9">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-04-exit.webp" type="image/webp" />
+                <img src="/photos/story-04-exit.jpg" alt="Roll Luxury Transportation custom interior" width="1280" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">10 · Exits &amp; Real Estate</span>
+            <h2 class="headline">Built, scaled, and exited.</h2>
+            <p class="sub">Sold Roll Luxury Transportation ($150K+ exit) and grew P&amp;L Investments to 50+ units.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="slide" data-index="10">
+        <div class="slide-card">
+          <div class="now-card">
+            <span class="eyebrow">11 · Today</span>
+            <h2 class="headline">Building the system I wished I had at 19.</h2>
+            <p class="sub">Operating home service brands in Tampa and Louisville, powered by software built for the field.</p>
+            <div class="now-grid">
+              <div class="now-item">
+                <strong>Prism</strong>
+                <span>Sales-to-field software for home services.</span>
+              </div>
+              <div class="now-item">
+                <strong>Roxy's Plumbing</strong>
+                <span>Operating plumbing in Tampa, FL.</span>
+              </div>
+              <div class="now-item">
+                <strong>Ugly Sweater Lights</strong>
+                <span>$0 to $250K in year one using our system.</span>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/">micahprentice.com</a>
+              <a class="btn btn-secondary" href="/ugly-sweater-case-study">Ugly Sweater case study</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="deck-footer">
+      <div class="footer-row">
+        <span class="hint" id="hint">Swipe or scroll to advance</span>
+        <div class="nav-btns">
+          <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous slide" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="nav-btn" id="nextBtn" type="button" aria-label="Next slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const track = document.getElementById('track');
+      const slides = Array.from(track.querySelectorAll('.slide'));
+      const total = slides.length;
+      const progress = document.getElementById('progress');
+      const counter = document.getElementById('counter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const hint = document.getElementById('hint');
+      let current = 0;
+      let wheelLock = false;
+
+      // Build clickable progress segments
+      const segs = slides.map((_, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'seg' + (i === 0 ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        btn.addEventListener('click', () => goTo(i));
+        progress.appendChild(btn);
+        return btn;
       });
-      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    });
-  });
 
-  measureSpine();
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      revealVisibleOnLoad();
-      onScroll();
-    });
-  });
-  window.addEventListener('scroll', requestTick, { passive: true });
-  window.addEventListener('resize', function () { measureSpine(); onScroll(); }, { passive: true });
-})();
-</script>
+      function updateUI(idx) {
+        current = idx;
+        counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+        if (idx > 0 && hint) hint.style.opacity = '0';
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        segs.forEach((s, i) => {
+          s.classList.toggle('is-active', i === idx);
+          s.classList.toggle('is-past', i < idx);
+        });
+      }
+
+      function goTo(idx) {
+        const clamped = Math.max(0, Math.min(total - 1, idx));
+        track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+        updateUI(clamped);
+      }
+
+      // Sync active slide on swipe/scroll
+      let scrollTimer = null;
+      track.addEventListener('scroll', () => {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          if (idx !== current) updateUI(idx);
+        }, 40);
+      }, { passive: true });
+
+      // Buttons
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        }
+      });
+
+      // Vertical mouse wheel / trackpad advances slides smoothly
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && Math.abs(e.deltaY) > 18) {
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          goTo(current + (e.deltaY > 0 ? 1 : -1));
+          setTimeout(() => { wheelLock = false; }, 380);
+        }
+      }, { passive: false });
+
+      // Keep aligned on resize
+      window.addEventListener('resize', () => {
+        track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' });
+      });
+    })();
+  </script>
 </body>
 </html>

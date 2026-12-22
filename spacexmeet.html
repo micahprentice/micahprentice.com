@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>SpaceXMeet | Micah Prentice</title>
+<meta name="description" content="Notes on exposure, operational discipline, and where leverage actually comes from. Field briefing from the Dec 21, 2026 Grok Bot Meetup in Noblesville, IN." />
+<meta name="theme-color" content="#FAFBFC" />
+<link rel="canonical" href="https://micahprentice.com/spacexmeet" />
+<meta property="og:title" content="SpaceXMeet" />
+<meta property="og:description" content="Notes on exposure, operational discipline, and where leverage actually comes from." />
+<meta property="og:image" content="https://micahprentice.com/photos/rundown-meetup.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta property="og:image:alt" content="Grok Bot Meetup Indiana, Dec 21, 2026, Noblesville, IN" />
+<meta property="og:url" content="https://micahprentice.com/spacexmeet" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Micah Prentice" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SpaceXMeet" />
+<meta name="twitter:description" content="Notes on exposure, operational discipline, and where leverage actually comes from." />
+<meta name="twitter:image" content="https://micahprentice.com/photos/rundown-meetup.jpg" />
+<meta name="twitter:image:alt" content="Grok Bot Meetup Indiana, Dec 21, 2026, Noblesville, IN" />
+<link rel="icon" href="/logos/prism-icon-96.png" type="image/png" sizes="96x96" />
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/photos/rundown-meetup.webp" as="image" type="image/webp" />
+<style>
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FAFBFC;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --slate: #475569;
+  --muted: #64748B;
+  --line: #E2E8F0;
+  --cobalt: #2563EB;
+  --cobalt-soft: #EFF4FF;
+  --chaos: #9F1239;
+  --chaos-soft: #FFF1F2;
+  --good: #047857;
+  --good-soft: #ECFDF5;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --radius: 20px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(16px, 4.4vw, 28px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+html { background: var(--bg); scroll-behavior: smooth; }
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+button, input, textarea { font-family: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+::selection { background: rgba(37, 99, 235, 0.16); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  padding: calc(10px + var(--safe-top)) var(--pad) 10px;
+  background: rgba(250, 251, 252, 0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-row {
+  max-width: 760px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.wordmark {
+  font-size: 17px; font-weight: 750; letter-spacing: -0.04em;
+  text-decoration: none; color: var(--ink);
+}
+.wordmark span { color: var(--cobalt); }
+.top-meta {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--slate); text-transform: uppercase;
+}
+
+.wrap {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 20px var(--pad) calc(48px + var(--safe-bot));
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.hero-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #E2E8F0;
+}
+.hero-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.hero-caption {
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--line);
+}
+.hero-kicker {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--cobalt); margin-bottom: 6px;
+}
+.hero-title {
+  font-size: clamp(18px, 3.4vw, 22px);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.25;
+  color: var(--ink);
+}
+.hero-sub {
+  margin-top: 4px; font-size: 14px; color: var(--slate);
+}
+
+.eyebrow {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--cobalt); margin-bottom: 10px;
+}
+h1 {
+  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 750; letter-spacing: -0.045em; line-height: 1.08;
+  margin-bottom: 12px;
+}
+.lede {
+  font-size: 17px; color: var(--slate); max-width: 38em; line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.snapshot {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px; margin-bottom: 28px;
+}
+.snap {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 14px 14px 13px;
+}
+.snap small {
+  display: block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 4px;
+}
+.snap b { display: block; font-size: 14px; letter-spacing: -0.02em; font-weight: 650; }
+.snap a { color: inherit; text-decoration: none; }
+
+.thesis {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  scroll-margin-top: 84px;
+}
+.thesis h2 {
+  font-size: clamp(24px, 4.4vw, 30px);
+  font-weight: 750; letter-spacing: -0.04em; line-height: 1.15;
+  margin-bottom: 14px;
+}
+.thesis .lead {
+  font-size: 18px; line-height: 1.45; letter-spacing: -0.02em;
+  color: var(--ink); font-weight: 650; margin-bottom: 14px;
+}
+.thesis p { color: var(--slate); font-size: 15.5px; line-height: 1.6; margin-bottom: 12px; }
+.thesis p:last-child { margin-bottom: 0; }
+.thesis cite {
+  display: block; margin-top: 14px; font-style: normal;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.card h2 {
+  font-size: 22px; font-weight: 720; letter-spacing: -0.03em;
+  line-height: 1.2; margin-bottom: 6px;
+}
+.card .intro { color: var(--slate); font-size: 15px; margin-bottom: 18px; }
+
+.readout {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px; margin-bottom: 10px;
+}
+.readout .score {
+  font-size: clamp(36px, 8vw, 48px);
+  font-weight: 750; letter-spacing: -0.05em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.readout .score span { font-size: 0.42em; color: var(--slate); font-weight: 600; letter-spacing: -0.02em; }
+.readout .label {
+  text-align: right; font-size: 14px; font-weight: 650; color: var(--ink);
+  max-width: 16em;
+}
+.readout .label small { display: block; font-weight: 500; color: var(--slate); margin-top: 2px; }
+
+.slider-block { margin: 8px 0 18px; }
+.slider-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 10px; margin-bottom: 10px;
+}
+.slider-head b { font-size: 14px; font-weight: 650; }
+.slider-head span { font-size: 13px; color: var(--slate); font-variant-numeric: tabular-nums; }
+.slider-wrap { width: 100%; padding: 6px 2px 0; }
+.slider-wrap input[type="range"] {
+  width: 100%; appearance: none; height: 8px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--cobalt) 0 var(--fill, 75%), #E2E8F0 var(--fill, 75%) 100%);
+  outline: none;
+}
+.slider-wrap input[type="range"]::-webkit-slider-thumb {
+  appearance: none; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--cobalt);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+.slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--cobalt);
+}
+.ticks {
+  display: flex; justify-content: space-between;
+  margin-top: 8px; color: var(--muted); font-size: 11px; font-weight: 600;
+}
+.split-bar {
+  height: 10px; border-radius: 99px; overflow: hidden;
+  display: flex; background: #E2E8F0; margin: 4px 0 8px;
+}
+.split-bar i { display: block; height: 100%; }
+.split-bar .exp { background: var(--cobalt); }
+.split-bar .con { background: #94A3B8; }
+.split-legend {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-size: 13px; font-weight: 650; margin-bottom: 8px;
+}
+.split-legend span:last-child { color: var(--slate); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+.pill, .reset, .who {
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink); border-radius: 99px;
+  min-height: 36px; padding: 0 14px;
+  font-size: 13px; font-weight: 650;
+}
+.reset { background: var(--cobalt-soft); border-color: #D6E4FF; color: var(--cobalt); }
+.who[aria-pressed="true"], .pill.is-on {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+}
+
+.quote {
+  border-left: 3px solid var(--cobalt);
+  padding: 4px 0 4px 14px;
+  color: var(--ink); font-size: 15.5px; line-height: 1.55;
+  margin: 8px 0 16px;
+}
+.quote cite {
+  display: block; margin-top: 8px; font-style: normal;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-size: 14px; font-weight: 650;
+  text-decoration: none;
+}
+.btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn svg { width: 16px; height: 16px; }
+.btn.is-copied { background: var(--good-soft); border-color: #A7F3D0; color: var(--good); }
+
+.score-panel {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 14px; margin: 6px 0 16px;
+}
+.score-box {
+  border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+  background: var(--bg);
+}
+.score-box.chaos { background: var(--chaos-soft); border-color: #FECDD3; }
+.score-box.leverage { background: var(--good-soft); border-color: #A7F3D0; }
+.score-box.neutral { background: var(--cobalt-soft); border-color: #D6E4FF; }
+.score-box .kicker {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.score-box .big {
+  font-size: 34px; font-weight: 750; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.verdict h3 { font-size: 18px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.verdict p { color: var(--slate); font-size: 14.5px; }
+
+.nongo {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin-top: 8px;
+}
+.nongo div {
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 12px 11px; background: var(--bg);
+}
+.nongo small {
+  display: block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt);
+  margin-bottom: 4px;
+}
+.nongo b { display: block; font-size: 13.5px; line-height: 1.35; font-weight: 650; }
+
+.vehicle-copy {
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; background: var(--bg); margin: 8px 0 14px;
+}
+.vehicle-copy b { display: block; font-size: 14px; margin-bottom: 4px; }
+.vehicle-copy p { color: var(--slate); font-size: 14.5px; }
+.anchor {
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; background: var(--surface);
+}
+.anchor h3 { font-size: 16px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.anchor p { color: var(--slate); font-size: 14.5px; }
+
+.notes { display: grid; gap: 8px; }
+details {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+  padding: 0 14px;
+}
+details summary {
+  cursor: pointer; list-style: none; min-height: 48px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-weight: 650; font-size: 14.5px;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "+"; color: var(--muted); font-weight: 500; font-size: 18px;
+}
+details[open] summary::after { content: "-"; }
+details p { color: var(--slate); font-size: 14.5px; padding: 0 0 14px; }
+
+.field { margin-bottom: 16px; }
+.field label, .prompt {
+  display: block; font-size: 14px; font-weight: 650; margin-bottom: 8px;
+}
+.field input[type="text"], .field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--bg); color: var(--ink); padding: 12px 14px;
+  font-size: 15px; line-height: 1.45;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.guest-name { display: none; margin-top: 10px; }
+.guest-name.is-on { display: block; }
+.compare {
+  font-size: 13px; color: var(--slate); margin: -6px 0 14px;
+}
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+.foot {
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px;
+}
+.foot a { color: var(--slate); }
+
+@media (max-width: 640px) {
+  .snapshot, .nongo, .score-panel { grid-template-columns: 1fr; }
+  .readout { align-items: flex-start; flex-direction: column; }
+  .readout .label { text-align: left; }
+  .hero-caption { padding: 14px 16px 16px; }
+  .card, .thesis { padding: 18px 16px 16px; }
+  .thesis .lead { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="wordmark" href="/">Micah<span>.</span></a>
+    <div class="top-meta">Unlisted briefing</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <figure class="hero-card">
+    <div class="hero-frame">
+      <picture>
+        <source srcset="/photos/rundown-meetup.webp" type="image/webp" />
+        <img src="/photos/rundown-meetup.jpg" width="1280" height="800" alt="Grok Bot Meetup Indiana setup at Rally Point HQ in Noblesville" fetchpriority="high" />
+      </picture>
+    </div>
+    <figcaption class="hero-caption">
+      <div class="hero-kicker">Tonight in the room</div>
+      <div class="hero-title">Grok Bot Meetup Indiana · Dec 21, 2026 · Noblesville, IN</div>
+      <div class="hero-sub">Rally Point HQ. Live demos, Q&amp;A, and build time.</div>
+    </figcaption>
+  </figure>
+
+  <p class="eyebrow">FIELD BRIEFING · DEC 21, 2026</p>
+  <h1>SpaceXMeet</h1>
+  <p class="lede">Notes on exposure, operational discipline, and where leverage actually comes from.</p>
+
+  <div class="snapshot" aria-label="Session snapshot">
+    <div class="snap"><small>Micah rating</small><b>7.5 / 10</b></div>
+    <div class="snap"><small>Value split</small><b>75% exposure</b></div>
+    <div class="snap"><small>Core Thesis</small><b><a href="#thesis">Non-scalable first</a></b></div>
+  </div>
+
+  <section class="thesis" id="thesis" aria-labelledby="thesis-title">
+    <p class="eyebrow">Micah's Core Thesis</p>
+    <h2 id="thesis-title">Do the non-scalable work first.</h2>
+    <p class="lead">Most of the things that get a business off the ground and create real success are non-scalable.</p>
+    <p>If it were as simple as a prompt, everyone would tell their Grok Bot to make them wildly successful and it would happen. There is no single prompt.</p>
+    <p>Grok Bot can empower you and help you build the product fast, but the MVP of the initiative still has to work first. Make the calls, get in front of the right people, and master the interpersonal work before you hand it off to technology and say "automate it."</p>
+    <p>Figure out the non-scalable stuff first and get a real working flow. Otherwise automation just duplicates something that isn't truly working yet. Once the flow works, technology and automation multiply it.</p>
+    <cite>Micah Prentice</cite>
+  </section>
+
+  <section class="card" id="value" aria-labelledby="value-title">
+    <p class="eyebrow">Module 1</p>
+    <h2 id="value-title">Interaction Value</h2>
+    <p class="intro">Micah's baseline is 7.5 / 10. Drag the scale, then split exposure against content.</p>
+
+    <div class="readout">
+      <div class="score" id="valueScore">7.5 <span>/ 10</span></div>
+      <div class="label" id="valueLabel">High value<small>Worth the room, mostly for exposure.</small></div>
+    </div>
+    <div class="slider-block">
+      <div class="slider-head"><b>How valuable was the interaction?</b><span id="valueTick">7.5</span></div>
+      <div class="slider-wrap">
+        <input id="valueSlider" type="range" min="0" max="10" step="0.5" value="7.5" aria-label="Interaction value from 0 to 10" />
+      </div>
+      <div class="ticks"><span>0</span><span>5</span><span>10</span></div>
+    </div>
+    <div class="pill-row">
+      <button class="reset" type="button" id="resetValue">Reset to Micah's rating</button>
+    </div>
+
+    <div class="split-legend">
+      <span id="expLabel">75% Exposure</span>
+      <span id="conLabel">25% Content</span>
+    </div>
+    <div class="split-bar" aria-hidden="true"><i class="exp" id="expBar" style="width:75%"></i><i class="con" id="conBar" style="width:25%"></i></div>
+    <div class="slider-block">
+      <div class="slider-head"><b>Exposure Value vs. Content Value</b><span id="splitTick">75 / 25</span></div>
+      <div class="slider-wrap">
+        <input id="splitSlider" type="range" min="0" max="100" step="1" value="75" aria-label="Exposure versus content split" />
+      </div>
+      <div class="ticks"><span>Content</span><span>Balanced</span><span>Exposure</span></div>
+    </div>
+
+    <blockquote class="quote">
+      Valuable more for exposure than content. You can always learn from anything, and Josh probably had a tighter grip on Grok Bot than most of the people in the room.
+      <cite>Micah Prentice</cite>
+    </blockquote>
+
+    <div class="actions">
+      <button class="btn" type="button" id="copyRating">Copy my 3-line rating</button>
+    </div>
+  </section>
+
+  <section class="card" id="multiplier" aria-labelledby="mult-title">
+    <p class="eyebrow">Module 2</p>
+    <h2 id="mult-title">The Automation Multiplier</h2>
+    <p class="intro">Once the flow works, automation multiplies it. If the flow is still messy, automation just copies the mess faster.</p>
+
+    <div class="slider-block">
+      <div class="slider-head"><b>Operation Quality</b><span id="qualTick">+3</span></div>
+      <div class="slider-wrap">
+        <input id="qualSlider" type="range" min="-5" max="5" step="1" value="3" aria-label="Operation quality from broken to clean" />
+      </div>
+      <div class="ticks"><span>-5 Broken / messy</span><span>+5 Clean / measurable</span></div>
+    </div>
+    <div class="slider-block">
+      <div class="slider-head"><b>Automation / AI Leverage</b><span id="levTick">6x</span></div>
+      <div class="slider-wrap">
+        <input id="levSlider" type="range" min="1" max="10" step="1" value="6" aria-label="Automation leverage from 1x to 10x" />
+      </div>
+      <div class="ticks"><span>1x Manual</span><span>10x Full bot fleet</span></div>
+    </div>
+
+    <div class="score-panel">
+      <div class="score-box leverage" id="scoreBox">
+        <div class="kicker">Live score</div>
+        <div class="big" id="multScore">+18</div>
+      </div>
+      <div class="verdict">
+        <h3 id="verdictTitle">Compounding Leverage</h3>
+        <p id="verdictCopy">If you have something good going on and automate it, it makes it better.</p>
+      </div>
+    </div>
+
+    <p class="intro" style="margin-bottom:10px">Micah's non-negotiables</p>
+    <div class="nongo">
+      <div><small>01</small><b>Structured, detailed thinking</b></div>
+      <div><small>02</small><b>Something genuinely worth pursuing</b></div>
+      <div><small>03</small><b>Measurable execution you actively track</b></div>
+    </div>
+  </section>
+
+  <section class="card" id="vehicle" aria-labelledby="vehicle-title">
+    <p class="eyebrow">Module 3</p>
+    <h2 id="vehicle-title">Your Vehicle vs. Someone Else's Infrastructure</h2>
+    <p class="intro">There is no universal answer. Drag the spectrum and read the tradeoff.</p>
+
+    <div class="slider-block">
+      <div class="slider-head"><b>Where you sit</b><span id="vehTick">35%</span></div>
+      <div class="slider-wrap">
+        <input id="vehSlider" type="range" min="0" max="100" step="1" value="35" aria-label="Vehicle spectrum from someone else's infrastructure to owning the full vehicle" />
+      </div>
+      <div class="ticks"><span>Tee off someone else's infrastructure</span><span>Own the entire vehicle</span></div>
+    </div>
+    <div class="vehicle-copy">
+      <b id="vehTitle">Use existing platforms, then test</b>
+      <p id="vehCopy">Use existing platforms for cash flow and distribution while testing what deserves its own vehicle.</p>
+    </div>
+    <div class="anchor">
+      <h3>No Shortcuts. Only A/B Testing.</h3>
+      <p>There are a ton of variables depending on your personality and goals. Figure out what fits you, measure what matters, and A/B test your way to the answer.</p>
+    </div>
+  </section>
+
+  <section class="card" id="notes" aria-labelledby="notes-title">
+    <p class="eyebrow">Field notes</p>
+    <h2 id="notes-title">Micah's Raw Field Notes</h2>
+    <p class="intro">Short takeaways from the night, in Micah's words.</p>
+    <div class="notes">
+      <details open>
+        <summary>Micah's Core Thesis</summary>
+        <p>Most of the things that get a business off the ground and create real success are non-scalable. There is no single prompt. Grok Bot can help you build the product fast, but the MVP still has to work first. Make the calls, get in front of the right people, and master the interpersonal work before you hand it off to technology and say "automate it." Once the flow works, technology and automation multiply it.</p>
+      </details>
+      <details>
+        <summary>The night was worth 7.5 / 10</summary>
+        <p>Valuable more for exposure than content. You can always learn from anything.</p>
+      </details>
+      <details>
+        <summary>Josh had a tighter grip on Grok Bot</summary>
+        <p>Josh probably had a tighter grip on Grok Bot than most of the people in the room.</p>
+      </details>
+      <details>
+        <summary>Messy plus automation gets worse faster</summary>
+        <p>If you have a messy operation and automate it, it just makes it worse faster.</p>
+      </details>
+      <details>
+        <summary>Good plus automation gets better</summary>
+        <p>If you have something good going on and automate it, it makes it better.</p>
+      </details>
+      <details>
+        <summary>Three non-negotiables</summary>
+        <p>Structured, detailed thinking. Something genuinely worth pursuing. Measurable execution you actively track.</p>
+      </details>
+      <details>
+        <summary>Pick a vehicle that fits you</summary>
+        <p>Align with a thriving industry and make money inside someone else's infrastructure while the getting is good. Or own the full stack when you have a specific itch that has to be scratched your way. Figure out what fits you, measure what matters, and A/B test your way to the answer.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="card" id="feedback" aria-labelledby="feedback-title">
+    <p class="eyebrow">For Trevor and Josh</p>
+    <h2 id="feedback-title">Send your take back</h2>
+    <p class="intro">Rate the night, compare it to Micah's 7.5, and send a clean summary back.</p>
+
+    <div class="field">
+      <span class="prompt" id="whoLabel">Who are you?</span>
+      <div class="pill-row" role="group" aria-labelledby="whoLabel">
+        <button class="who" type="button" data-who="Trevor" aria-pressed="false">Trevor</button>
+        <button class="who" type="button" data-who="Josh" aria-pressed="false">Josh</button>
+        <button class="who" type="button" data-who="Guest" aria-pressed="false">Guest</button>
+      </div>
+      <div class="guest-name" id="guestWrap">
+        <label for="guestName">Your name</label>
+        <input id="guestName" type="text" maxlength="60" autocomplete="name" placeholder="Optional" />
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="score" id="fbScore">7.5 <span>/ 10</span></div>
+      <div class="label" id="fbLabel">Your interaction value<small>Micah rated 7.5 / 10</small></div>
+    </div>
+    <div class="slider-block">
+      <div class="slider-head"><b>Interaction Value</b><span id="fbValueTick">7.5</span></div>
+      <div class="slider-wrap">
+        <input id="fbValue" type="range" min="0" max="10" step="0.5" value="7.5" aria-label="Your interaction value from 0 to 10" />
+      </div>
+      <div class="ticks"><span>0</span><span>5</span><span>10</span></div>
+    </div>
+    <p class="compare" id="fbCompare">Same as Micah on value. Same split: 75% Exposure / 25% Content.</p>
+
+    <div class="split-legend">
+      <span id="fbExpLabel">75% Exposure</span>
+      <span id="fbConLabel">25% Content</span>
+    </div>
+    <div class="split-bar" aria-hidden="true"><i class="exp" id="fbExpBar" style="width:75%"></i><i class="con" id="fbConBar" style="width:25%"></i></div>
+    <div class="slider-block">
+      <div class="slider-head"><b>Exposure vs. Content</b><span id="fbSplitTick">75 / 25</span></div>
+      <div class="slider-wrap">
+        <input id="fbSplit" type="range" min="0" max="100" step="1" value="75" aria-label="Your exposure versus content split" />
+      </div>
+      <div class="ticks"><span>Content</span><span>Balanced</span><span>Exposure</span></div>
+    </div>
+
+    <div class="field">
+      <label for="learned">Was there anything that you learned tonight, or that you already knew that you wish would've been said?</label>
+      <textarea id="learned" maxlength="1200" placeholder="Write it the way you would text it."></textarea>
+    </div>
+    <div class="field">
+      <label for="nextThing">One thing you're testing or applying next</label>
+      <input id="nextThing" type="text" maxlength="180" placeholder="One concrete next move" />
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="button" id="sendBack">Send Back to Micah</button>
+      <button class="btn" type="button" id="copySummary">Copy Summary</button>
+    </div>
+    <p class="hint" id="saveHint">Draft stays on this device if you refresh.</p>
+  </section>
+
+  <p class="foot">Unlisted field briefing. <a href="/">Back to micahprentice.com</a></p>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const STORE = "micah-rundown-feedback-v1";
+
+  function fillRange(el) {
+    const min = Number(el.min), max = Number(el.max), val = Number(el.value);
+    const pct = ((val - min) / (max - min)) * 100;
+    el.style.setProperty("--fill", pct + "%");
+  }
+
+  function valueCopy(n) {
+    if (n <= 2) return ["Low signal", "Not much landed."];
+    if (n <= 4) return ["Lightly useful", "A few usable pieces."];
+    if (n <= 6) return ["Solid", "Worth the time."];
+    if (n <= 8) return ["High value", "Worth the room, mostly for exposure."];
+    return ["Exceptional", "Rare night. Keep the notes."];
+  }
+
+  function fmtScore(n) {
+    return (Math.round(n * 10) / 10).toFixed(n % 1 ? 1 : 0).replace(/\.0$/, "");
+  }
+
+  function renderValue() {
+    const n = Number($("valueSlider").value);
+    fillRange($("valueSlider"));
+    $("valueScore").innerHTML = fmtScore(n) + ' <span>/ 10</span>';
+    $("valueTick").textContent = fmtScore(n);
+    const copy = valueCopy(n);
+    $("valueLabel").innerHTML = copy[0] + "<small>" + copy[1] + "</small>";
+  }
+
+  function renderSplit() {
+    const exp = Number($("splitSlider").value);
+    const con = 100 - exp;
+    fillRange($("splitSlider"));
+    $("expLabel").textContent = exp + "% Exposure";
+    $("conLabel").textContent = con + "% Content";
+    $("splitTick").textContent = exp + " / " + con;
+    $("expBar").style.width = exp + "%";
+    $("conBar").style.width = con + "%";
+  }
+
+  function signed(n) {
+    return (n > 0 ? "+" : "") + n;
+  }
+
+  function renderMult() {
+    const q = Number($("qualSlider").value);
+    const lev = Number($("levSlider").value);
+    fillRange($("qualSlider"));
+    fillRange($("levSlider"));
+    $("qualTick").textContent = signed(q);
+    $("levTick").textContent = lev + "x";
+    const score = q * lev;
+    $("multScore").textContent = signed(score);
+    const box = $("scoreBox");
+    box.classList.remove("chaos", "leverage", "neutral");
+    if (q < 0) {
+      box.classList.add("chaos");
+      $("verdictTitle").textContent = "Compounding Chaos";
+      $("verdictCopy").textContent = "If you have a messy operation and automate it, it just makes it worse faster.";
+    } else if (q > 0) {
+      box.classList.add("leverage");
+      $("verdictTitle").textContent = "Compounding Leverage";
+      $("verdictCopy").textContent = "If you have something good going on and automate it, it makes it better.";
+    } else {
+      box.classList.add("neutral");
+      $("verdictTitle").textContent = "No multiplier yet";
+      $("verdictCopy").textContent = "A flat operation stays flat. Structure it before you add bots.";
+    }
+  }
+
+  function renderVehicle() {
+    const n = Number($("vehSlider").value);
+    fillRange($("vehSlider"));
+    $("vehTick").textContent = n + "%";
+    if (n <= 33) {
+      $("vehTitle").textContent = "Tee off someone else's infrastructure";
+      $("vehCopy").textContent = "Align with a thriving industry and make money inside someone else's infrastructure while the getting is good.";
+    } else if (n <= 66) {
+      $("vehTitle").textContent = "Use existing platforms, then test";
+      $("vehCopy").textContent = "Use existing platforms for cash flow and distribution while testing what deserves its own vehicle.";
+    } else {
+      $("vehTitle").textContent = "Own the entire vehicle";
+      $("vehCopy").textContent = "Own the full stack when you have a specific itch that has to be scratched your way.";
+    }
+  }
+
+  function ratingSummary() {
+    const n = fmtScore(Number($("valueSlider").value));
+    const exp = Number($("splitSlider").value);
+    return [
+      "Interaction value: " + n + " / 10",
+      "Exposure vs content: " + exp + "% Exposure / " + (100 - exp) + "% Content",
+      "Micah baseline: 7.5 / 10, 75% Exposure / 25% Content"
+    ].join("\n");
+  }
+
+  async function copyText(text, btn, doneLabel) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    if (!btn) return;
+    const original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.classList.add("is-copied");
+    btn.textContent = doneLabel;
+    setTimeout(() => {
+      btn.classList.remove("is-copied");
+      btn.textContent = original;
+    }, 1600);
+  }
+
+  const state = {
+    who: "",
+    guestName: "",
+    value: 7.5,
+    split: 75,
+    learned: "",
+    nextThing: ""
+  };
+
+  function whoName() {
+    if (state.who === "Guest") return state.guestName.trim() || "Guest";
+    return state.who || "Guest";
+  }
+
+  function renderFeedback() {
+    fillRange($("fbValue"));
+    fillRange($("fbSplit"));
+    const n = Number($("fbValue").value);
+    const exp = Number($("fbSplit").value);
+    $("fbScore").innerHTML = fmtScore(n) + ' <span>/ 10</span>';
+    $("fbValueTick").textContent = fmtScore(n);
+    $("fbLabel").innerHTML = "Your interaction value<small>Micah rated 7.5 / 10</small>";
+    $("fbExpLabel").textContent = exp + "% Exposure";
+    $("fbConLabel").textContent = (100 - exp) + "% Content";
+    $("fbSplitTick").textContent = exp + " / " + (100 - exp);
+    $("fbExpBar").style.width = exp + "%";
+    $("fbConBar").style.width = (100 - exp) + "%";
+    const dv = Math.round((n - 7.5) * 10) / 10;
+    const ds = exp - 75;
+    const vBit = dv === 0 ? "Same as Micah on value." : (dv > 0 ? "+" : "") + dv + " vs Micah's 7.5.";
+    const sBit = ds === 0 ? "Same split: 75% Exposure / 25% Content." : "Split is " + exp + "% Exposure vs Micah's 75%.";
+    $("fbCompare").textContent = vBit + " " + sBit;
+    document.querySelectorAll(".who").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.who === state.who ? "true" : "false");
+    });
+    $("guestWrap").classList.toggle("is-on", state.who === "Guest");
+  }
+
+  function persist() {
+    state.value = Number($("fbValue").value);
+    state.split = Number($("fbSplit").value);
+    state.learned = $("learned").value;
+    state.nextThing = $("nextThing").value;
+    state.guestName = $("guestName").value;
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (err) {}
+  }
+
+  function restore() {
+    try {
+      const raw = localStorage.getItem(STORE);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+      state.who = saved.who || "";
+      state.guestName = saved.guestName || "";
+      $("fbValue").value = saved.value != null ? saved.value : 7.5;
+      $("fbSplit").value = saved.split != null ? saved.split : 75;
+      $("learned").value = saved.learned || "";
+      $("nextThing").value = saved.nextThing || "";
+      $("guestName").value = state.guestName;
+    } catch (err) {}
+  }
+
+  function feedbackSummary() {
+    const n = fmtScore(Number($("fbValue").value));
+    const exp = Number($("fbSplit").value);
+    const learned = $("learned").value.trim() || "(no note yet)";
+    const nextThing = $("nextThing").value.trim() || "(no next step yet)";
+    return [
+      "SpaceXMeet",
+      "From: " + whoName(),
+      "Interaction value: " + n + " / 10 (Micah: 7.5 / 10)",
+      "Exposure vs content: " + exp + "% Exposure / " + (100 - exp) + "% Content (Micah: 75 / 25)",
+      "",
+      "Was there anything that you learned tonight, or that you already knew that you wish would've been said?",
+      learned,
+      "",
+      "One thing you're testing or applying next",
+      nextThing
+    ].join("\n");
+  }
+
+  $("valueSlider").addEventListener("input", renderValue);
+  $("splitSlider").addEventListener("input", renderSplit);
+  $("qualSlider").addEventListener("input", renderMult);
+  $("levSlider").addEventListener("input", renderMult);
+  $("vehSlider").addEventListener("input", renderVehicle);
+  $("resetValue").addEventListener("click", () => {
+    $("valueSlider").value = "7.5";
+    $("splitSlider").value = "75";
+    renderValue();
+    renderSplit();
+  });
+  $("copyRating").addEventListener("click", () => copyText(ratingSummary(), $("copyRating"), "Copied"));
+
+  document.querySelectorAll(".who").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.who = btn.dataset.who;
+      renderFeedback();
+      persist();
+    });
+  });
+  ["fbValue", "fbSplit", "learned", "nextThing", "guestName"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      renderFeedback();
+      persist();
+    });
+  });
+
+  $("copySummary").addEventListener("click", () => {
+    persist();
+    copyText(feedbackSummary(), $("copySummary"), "Copied");
+  });
+
+  $("sendBack").addEventListener("click", async () => {
+    persist();
+    const text = feedbackSummary();
+    const mobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (mobile && navigator.share) {
+      try {
+        await navigator.share({ title: "SpaceXMeet", text: text });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    copyText(text, $("sendBack"), "Copied for Micah");
+  });
+
+  restore();
+  renderValue();
+  renderSplit();
+  renderMult();
+  renderVehicle();
+  renderFeedback();
+})();
+</script>
+</body>
+</html>

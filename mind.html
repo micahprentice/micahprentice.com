@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>How Does Your Mind See? | Micah Prentice</title>
+<meta name="description" content="A 90-second visual test for the Christmas dinner table. See how your mind pictures time, music, memory, and apples, then compare with someone across from you." />
+<link rel="canonical" href="https://micahprentice.com/mind" />
+<meta name="theme-color" content="#FAFBFC" />
+<meta property="og:title" content="How Does Your Mind See?" />
+<meta property="og:description" content="A 90-second dinner-table test. Ten visual rounds, a Mind Fingerprint, and a compare link you can text across the table." />
+<meta property="og:image" content="https://micahprentice.com/photos/mind-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="How Does Your Mind See? A 90-second visual mind test." />
+<meta property="og:url" content="https://micahprentice.com/mind" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Micah Prentice" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How Does Your Mind See?" />
+<meta name="twitter:description" content="A 90-second dinner-table test. Ten visual rounds, a Mind Fingerprint, and a compare link you can text across the table." />
+<meta name="twitter:image" content="https://micahprentice.com/photos/mind-og.png" />
+<meta name="twitter:image:alt" content="How Does Your Mind See? A 90-second visual mind test." />
+<link rel="icon" href="/logos/prism-icon-96.png" type="image/png" sizes="96x96" />
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FAFBFC;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --slate: #475569;
+  --muted: #64748B;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --cobalt: #2563EB;
+  --cobalt-soft: #EFF4FF;
+  --amber: #B45309;
+  --amber-soft: #FFF7ED;
+  --crimson: #9F1239;
+  --crimson-soft: #FFF1F2;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-press: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --radius: 20px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(16px, 4.4vw, 28px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+html, body { height: 100%; }
+html { background: var(--bg); }
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+::selection { background: rgba(37, 99, 235, 0.16); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.app {
+  height: 100dvh;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(1200px 480px at 50% -10%, rgba(37, 99, 235, 0.05), transparent 60%),
+    radial-gradient(700px 280px at 100% 0%, rgba(180, 83, 9, 0.05), transparent 55%),
+    var(--bg);
+}
+
+.topbar {
+  padding: calc(10px + var(--safe-top)) var(--pad) 8px;
+  display: none;
+}
+.topbar.is-on { display: block; }
+.topbar-row {
+  max-width: 720px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+.back-btn svg { width: 18px; height: 18px; }
+.progress-label {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+.segments {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+.seg {
+  height: 4px;
+  border-radius: 99px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+.seg > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--cobalt);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease);
+}
+.seg.is-done > i, .seg.is-now > i { transform: scaleX(1); }
+.seg.is-done > i { background: #94A3B8; }
+
+.stage {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px var(--pad) calc(20px + var(--safe-bot));
+}
+.panel {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro {
+  justify-content: center;
+  padding: 12px 0 24px;
+  gap: 18px;
+}
+.mark {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+}
+.kicker-free h1 {
+  font-size: clamp(34px, 8vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 760;
+  text-wrap: balance;
+  max-width: 12ch;
+}
+.lede {
+  color: var(--slate);
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.challenge {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.challenge strong { font-weight: 700; }
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--slate);
+  font-size: 13px;
+  font-weight: 600;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 99px;
+  border: 1.5px solid transparent;
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), background 0.16s, border-color 0.16s;
+  touch-action: manipulation;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+.btn-cobalt {
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-row { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 640px) {
+  .btn-row.inline { flex-direction: row; }
+  .btn-row.inline .btn { flex: 1; }
+}
+
+.quiz-head { padding: 8px 0 16px; }
+.quiz-head h2 {
+  font-size: clamp(24px, 5.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 740;
+  text-wrap: balance;
+}
+.quiz-head p {
+  margin-top: 8px;
+  color: var(--slate);
+  font-size: 15px;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.choices.two { grid-template-columns: 1fr 1fr; }
+.choices.one { grid-template-columns: 1fr; }
+.choices.one .choice {
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.choices.one .choice .art { grid-row: 1 / span 2; height: 72px; }
+.choices.one .choice strong { align-self: end; }
+.choices.one .choice span { align-self: start; }
+@media (min-width: 720px) {
+  .choices.two { gap: 12px; }
+}
+
+.choice {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  min-height: 118px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.16s var(--ease), border-color 0.16s, box-shadow 0.16s, background 0.16s;
+  touch-action: manipulation;
+}
+.choice:hover { border-color: #BFDBFE; }
+.choice:active { transform: scale(0.985); box-shadow: var(--shadow-press); }
+.choice.is-on {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.choice .art {
+  height: 72px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.choice .art svg { width: 100%; height: 72px; }
+.choice strong {
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.choice span {
+  color: var(--slate);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.specimen {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-height: 84px;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  box-shadow: var(--shadow);
+}
+.specimen:nth-child(1) { color: #1D4ED8; }
+.specimen:nth-child(2) { color: #B45309; }
+.specimen:nth-child(3) { color: #0F172A; }
+.specimen:nth-child(4) { color: #9F1239; }
+
+.compass-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 16px 12px 18px;
+  box-shadow: var(--shadow);
+}
+.compass {
+  width: min(320px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 1;
+  position: relative;
+}
+.compass svg { width: 100%; height: 100%; }
+.compass-hit {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  border-radius: 99px;
+}
+.compass-hit.n { top: 4%; left: 32%; width: 36%; height: 22%; }
+.compass-hit.s { bottom: 4%; left: 32%; width: 36%; height: 22%; }
+.compass-hit.w { left: 2%; top: 34%; width: 24%; height: 32%; }
+.compass-hit.e { right: 2%; top: 34%; width: 24%; height: 32%; }
+.compass-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.compass-extra .choice { min-height: 72px; }
+.compass-extra .art { display: none; }
+
+.apple-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 18px 16px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.apple-live {
+  width: min(240px, 70vw);
+  height: min(240px, 70vw);
+  display: grid;
+  place-items: center;
+}
+.apple-live svg { width: 100%; height: 100%; }
+.apple-caption {
+  text-align: center;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.apple-caption small {
+  display: block;
+  margin-top: 4px;
+  color: var(--slate);
+  font-weight: 500;
+  font-size: 13px;
+}
+.slider-wrap { width: 100%; padding: 4px 6px 0; }
+.slider-wrap input[type="range"] {
+  width: 100%;
+  appearance: none;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #E2E8F0, #93C5FD, #2563EB);
+  outline: none;
+}
+.slider-wrap input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--cobalt);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+.slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--cobalt);
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.continue-wrap { width: 100%; margin-top: 4px; }
+.continue-wrap .btn { width: 100%; }
+
+.result, .compare { gap: 16px; padding: 10px 0 28px; }
+.fp-wrap {
+  display: grid;
+  place-items: center;
+  padding: 8px 0 2px;
+}
+.fp-wrap svg { width: min(240px, 68vw); height: auto; }
+.result h1, .compare h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-weight: 760;
+  text-wrap: balance;
+}
+.explain {
+  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.dims { display: grid; gap: 10px; }
+.dim {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.dim-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.dim-top span:last-child { color: var(--slate); font-variant-numeric: tabular-nums; }
+.bar {
+  height: 8px;
+  border-radius: 99px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--cobalt);
+  border-radius: inherit;
+}
+.quirks {
+  display: grid;
+  gap: 8px;
+}
+.quirk {
+  background: var(--amber-soft);
+  border: 1px solid #FED7AA;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #7C2D12;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.name-field {
+  display: grid;
+  gap: 8px;
+}
+.name-field label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--slate);
+}
+.name-field input {
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0 14px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + var(--safe-bot));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+  z-index: 20;
+}
+.toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.overlap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.overlap .pct {
+  font-size: clamp(56px, 16vw, 84px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-weight: 780;
+  color: var(--cobalt);
+  font-variant-numeric: tabular-nums;
+}
+.overlap .verdict {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+}
+.overlap p { margin-top: 6px; color: var(--slate); font-size: 14px; }
+.vs-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+.vs-row h3 {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.vs-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.vs-pair div {
+  background: #F8FAFC;
+  border-radius: 12px;
+  padding: 10px;
+}
+.vs-pair small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.vs-pair strong { font-size: 13.5px; line-height: 1.3; display: block; }
+.vs-row.is-wild { border-color: #FDBA74; background: #FFFBEB; }
+
+.foot {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.foot a { color: var(--slate); }
+
+#export-canvas { position: absolute; left: -9999px; top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 900px) {
+  .choice { min-height: 132px; }
+  .choice .art, .choice .art svg { height: 84px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <button class="back-btn" id="backBtn" type="button" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Back
+      </button>
+      <div class="progress-label" id="progressLabel">01 / 10</div>
+    </div>
+    <div class="segments" id="segments" aria-hidden="true"></div>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
+<canvas id="export-canvas" width="1080" height="1350" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ROUNDS = [
+    {
+      id: "calendar",
+      title: "When you picture January through December, what shape appears in your head?",
+      hint: "Close your eyes for a second. If a shape shows up, pick the closest one.",
+      layout: "two",
+      choices: [
+        { label: "Clockwise Loop", sub: "The year turns like a clock.", art: "calClock" },
+        { label: "Counter-Clockwise Loop", sub: "The loop runs the other way.", art: "calCcw" },
+        { label: "Horizontal Timeline", sub: "Months sit on a left-to-right line.", art: "calH" },
+        { label: "Vertical Stack", sub: "The year stacks from top to bottom.", art: "calV" },
+        { label: "No Shape", sub: "Just months. No picture.", art: "calNone" }
+      ]
+    },
+    {
+      id: "numbers",
+      title: "Do numbers occupy specific places or follow a path?",
+      hint: "Think of 1 through 100. Do they sit somewhere, or stay abstract?",
+      layout: "two",
+      choices: [
+        { label: "Straight Line", sub: "A clean path from low to high.", art: "numLine" },
+        { label: "Kinked Path", sub: "Bends at 10 and 20.", art: "numKink" },
+        { label: "Winding Ribbon", sub: "A ribbon that turns through space.", art: "numRibbon" },
+        { label: "Grid or Blocks", sub: "Numbers sit in rows and tiles.", art: "numGrid" },
+        { label: "Just Numbers", sub: "No places. Only values.", art: "numNone" }
+      ]
+    },
+    {
+      id: "history",
+      title: "Where do the past and future sit around you?",
+      hint: "1850, 1950, and 2050. Where do they land if you are in the middle?",
+      layout: "two",
+      choices: [
+        { label: "Past Behind, Future Ahead", sub: "Time runs through your body.", art: "histBody" },
+        { label: "Left to Right", sub: "Past on the left, future on the right.", art: "histLR" },
+        { label: "Below to Above", sub: "Earlier years sit lower.", art: "histUp" },
+        { label: "Diagonal Landscape", sub: "Years stretch across a scene.", art: "histDiag" },
+        { label: "Just Dates", sub: "No map. Only the years.", art: "histNone" }
+      ]
+    },
+    {
+      id: "music",
+      title: "When listening to instrumental music, what spontaneously shows up?",
+      hint: "No lyrics. Just the sound. What arrives with it?",
+      layout: "two",
+      choices: [
+        { label: "Colors and Light", sub: "Hues, glow, or flashes.", art: "musColor" },
+        { label: "Moving Shapes", sub: "Forms that travel with the sound.", art: "musShape" },
+        { label: "Full Scenery or Movie", sub: "A place, a scene, a film.", art: "musScene" },
+        { label: "Pure Sound", sub: "Only the music itself.", art: "musSound" }
+      ]
+    },
+    {
+      id: "letters",
+      title: "Do numbers and letters have personalities?",
+      hint: "Look at 3, 7, A, and R. Do they feel like anyone?",
+      layout: "two",
+      specimens: true,
+      choices: [
+        { label: "Strong Personalities", sub: "Gender, mood, or a clear vibe.", art: "letStrong" },
+        { label: "Subtle Vibes", sub: "A faint feeling, easy to miss.", art: "letSubtle" },
+        { label: "Colors Only", sub: "Hue, no personality.", art: "letColor" },
+        { label: "Just Symbols", sub: "Marks on a page. Nothing more.", art: "letNone" }
+      ]
+    },
+    {
+      id: "reading",
+      title: "When you read, what happens inside your head?",
+      hint: "A novel, a news story, a recipe. What appears?",
+      layout: "one",
+      choices: [
+        { label: "Full HD Movie", sub: "Scenes play with faces, light, and motion.", art: "readMovie" },
+        { label: "Loose Sketches and Scenes", sub: "Fragments, outlines, flashes.", art: "readSketch" },
+        { label: "Pure Words and Voice", sub: "Language, maybe a voice. No pictures.", art: "readWords" }
+      ]
+    },
+    {
+      id: "memory",
+      title: "When recalling a past conversation, what do you see?",
+      hint: "Pick a real talk from last week. What comes back?",
+      layout: "one",
+      choices: [
+        { label: "First-Person Room Replay", sub: "You are there again, looking out.", art: "memFirst" },
+        { label: "Third-Person Camera View", sub: "You watch yourself from outside.", art: "memThird" },
+        { label: "Mostly What Was Said", sub: "The words return. The room does not.", art: "memWords" }
+      ]
+    },
+    {
+      id: "marsep",
+      title: "Where does September sit compared with March?",
+      hint: "March is in the center. Tap where September naturally belongs.",
+      layout: "compass",
+      choices: [
+        { label: "Higher", sub: "September sits above March." },
+        { label: "Lower", sub: "September sits below March." },
+        { label: "Left", sub: "September sits to the left." },
+        { label: "Right", sub: "September sits to the right." },
+        { label: "Across the Loop", sub: "September sits on the far side of a year loop." },
+        { label: "No Position", sub: "The months have no places." }
+      ]
+    },
+    {
+      id: "apple",
+      title: "Picture an apple.",
+      hint: "Move the slider until the apple matches what you actually see.",
+      layout: "apple",
+      choices: [
+        { label: "Blank / Pure Concept", sub: "The idea of an apple. No image." },
+        { label: "Faint Outline", sub: "A ghost of a shape." },
+        { label: "Flat Red Shape", sub: "A simple red apple, no depth." },
+        { label: "Shaded Apple", sub: "Light, shadow, and a stem." },
+        { label: "Vivid 3D Apple You Can Rotate", sub: "A solid object you can turn in your mind." }
+      ]
+    },
+    {
+      id: "problem",
+      title: "When planning or solving something hard, what runs in your head?",
+      hint: "A trip, a conflict, a work problem. What is the workspace?",
+      layout: "two",
+      choices: [
+        { label: "3D Diagrams and Systems", sub: "Maps, layers, moving parts.", art: "probSys" },
+        { label: "Visual Scenes", sub: "You picture the situation playing out.", art: "probScene" },
+        { label: "Written Lists and Words", sub: "Notes, bullets, sentences.", art: "probList" },
+        { label: "Internal Voice", sub: "You talk it through in your head.", art: "probVoice" }
+      ]
+    }
+  ];
+
+  var DIM_NAMES = ["Spatial Time", "Visual Vividness", "Sensory Cross-Wiring", "Mental Workspace"];
+  var APPLE_LABELS = [
+    "1: Blank / Pure Concept",
+    "2: Faint Outline",
+    "3: Flat Red Shape",
+    "4: Shaded Apple",
+    "5: Vivid 3D Apple You Can Rotate"
+  ];
+
+  var stageEl = document.getElementById("stage");
+  var topbar = document.getElementById("topbar");
+  var segmentsEl = document.getElementById("segments");
+  var progressLabel = document.getElementById("progressLabel");
+  var backBtn = document.getElementById("backBtn");
+  var toastEl = document.getElementById("toast");
+  var canvas = document.getElementById("export-canvas");
+
+  var state = {
+    screen: "intro",
+    round: 0,
+    answers: [null, null, null, null, null, null, null, null, null, null],
+    name: "",
+    appleTouched: false,
+    challenger: parseChallenge()
+  };
+
+  function sanitizeName(value) {
+    return String(value || "").replace(/[<>&]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
+  }
+
+  function b64urlEncode(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function b64urlDecode(str) {
+    var pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
+    var b64 = str.replace(/-/g, "+").replace(/_/g, "/") + pad;
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function parseChallenge() {
+    try {
+      var token = new URLSearchParams(location.search).get("c");
+      if (!token) return null;
+      var data = JSON.parse(b64urlDecode(token));
+      if (!data || data.v !== 1 || !Array.isArray(data.a) || data.a.length !== 10) return null;
+      var answers = data.a.map(function (n) { return Number(n); });
+      for (var i = 0; i < 10; i++) {
+        if (!Number.isInteger(answers[i]) || answers[i] < 0 || answers[i] >= ROUNDS[i].choices.length) return null;
+      }
+      return { name: sanitizeName(data.n) || "Someone", answers: answers };
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function encodeChallenge(name, answers) {
+    return b64urlEncode(JSON.stringify({ v: 1, n: sanitizeName(name), a: answers }));
+  }
+
+  function compareUrl(name, answers) {
+    return location.origin + "/mind?c=" + encodeChallenge(name, answers);
+  }
+
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+  function scoreAnswers(answers) {
+    var cal = [94, 94, 72, 68, 8][answers[0]];
+    var num = [74, 96, 100, 88, 8][answers[1]];
+    var hist = [90, 80, 86, 100, 8][answers[2]];
+    var mar = [92, 92, 92, 92, 100, 8][answers[7]];
+    var spatial = Math.round((cal + num + hist + mar) / 4);
+
+    var read = [100, 56, 12][answers[5]];
+    var mem = [90, 82, 16][answers[6]];
+    var apple = [6, 28, 52, 78, 100][answers[8]];
+    var vivid = Math.round((read + mem + apple) / 3);
+
+    var music = [100, 84, 66, 8][answers[3]];
+    var letters = [100, 62, 80, 8][answers[4]];
+    var sensoryBoost = (answers[0] < 4 && answers[1] < 4) ? 18 : 0;
+    var sensory = Math.round(clamp(music * 0.46 + letters * 0.46 + sensoryBoost, 0, 100));
+
+    var problem = [92, 78, 40, 36][answers[9]];
+    var workspace = Math.round((problem + read * 0.45 + mem * 0.35) / 1.8);
+
+    return {
+      spatial: spatial,
+      vivid: vivid,
+      sensory: sensory,
+      workspace: workspace,
+      values: [spatial, vivid, sensory, workspace]
+    };
+  }
+
+  function pickArchetype(answers, scores) {
+    var avg = (scores.spatial + scores.vivid + scores.sensory + scores.workspace) / 4;
+    if (avg < 30 && scores.vivid < 28 && scores.spatial < 32) {
+      return {
+        id: "abstract",
+        name: "The Pure Abstract",
+        blurb: "You work in concepts, language, and logic more than pictures. A faint or blank inner image is common, a trait often called aphantasia, and it is a style of mind rather than a deficit."
+      };
+    }
+    if (answers[9] === 0 && scores.spatial >= 52 && scores.workspace >= 58) {
+      return {
+        id: "systems",
+        name: "The Systems Cartographer",
+        blurb: "Hard problems become diagrams. You think in maps, layers, and moving parts, then rearrange the system until the next step is obvious."
+      };
+    }
+    var ranked = [
+      { key: "spatial", value: scores.spatial, id: "spatial", name: "The Spatial Architect", blurb: "You do not just remember time. You place it. Months, numbers, and years occupy real positions around you, a trait often called spatial-sequence synesthesia." },
+      { key: "sensory", value: scores.sensory, id: "synesthete", name: "The Synesthete Colorist", blurb: "Sound, letters, or numbers arrive with color, personality, or texture already attached. Your senses cross-wire, so the world feels annotated before you even look." },
+      { key: "vivid", value: scores.vivid, id: "cinema", name: "The Cinema Mind", blurb: "Your inner world runs like film. Books, memories, and imagined apples show up as scenes you can almost watch, closer to hyperphantasia than to a blank mental screen." },
+      { key: "workspace", value: scores.workspace, id: "hybrid", name: "The Hybrid Navigator", blurb: "No single channel owns your thinking. You switch between pictures, space, language, and sensation depending on the task in front of you." }
+    ].sort(function (a, b) { return b.value - a.value; });
+
+    if (ranked[0].value - ranked[1].value < 12) {
+      return {
+        id: "hybrid",
+        name: "The Hybrid Navigator",
+        blurb: "No single channel owns your thinking. You switch between pictures, space, language, and sensation depending on the task, which is why two people at one table can feel both familiar and foreign."
+      };
+    }
+    if (ranked[0].key === "workspace") {
+      if (answers[9] === 0) {
+        return {
+          id: "systems",
+          name: "The Systems Cartographer",
+          blurb: "Hard problems become diagrams. You think in maps, layers, and moving parts, then rearrange the system until the next step is obvious."
+        };
+      }
+      if (scores.vivid >= 60) {
+        return ranked.filter(function (r) { return r.key === "vivid"; })[0];
+      }
+    }
+    return ranked[0];
+  }
+
+  function quirksFrom(answers) {
+    var items = [];
+    var cal = ["January through December forms a clockwise loop.", "The year turns counter-clockwise in your head.", "The year sits on a horizontal timeline.", "Months stack vertically from top to bottom.", "The year has no shape at all."];
+    var num = ["Numbers run on a straight line.", "Your number path kinks at 10 and 20.", "Numbers follow a winding ribbon.", "Numbers sit in a grid of blocks.", "Numbers stay just numbers."];
+    var hist = ["The past sits behind you and the future ahead.", "History runs left to right.", "Earlier years sit below later ones.", "History stretches across a diagonal landscape.", "Dates stay just dates."];
+    var music = ["Instrumental music shows up as colors and light.", "Music arrives as moving shapes.", "Music opens a full scene or movie.", "Music stays pure sound."];
+    var letters = ["Numbers and letters have strong personalities.", "Letters and numbers carry subtle vibes.", "Letters and numbers show up as colors only.", "Letters and numbers stay just symbols."];
+    var read = ["A book plays as a full HD movie.", "Reading brings loose sketches and scenes.", "Reading stays pure words and voice."];
+    var mem = ["You replay conversations from inside the room.", "You watch past talks from a third-person camera.", "You mostly recall what was said."];
+    var mar = ["September sits higher than March.", "September sits lower than March.", "September sits left of March.", "September sits right of March.", "September sits across the year loop from March.", "March and September have no positions."];
+    var apple = ["Your apple is a blank concept.", "Your apple is a faint outline.", "Your apple is a flat red shape.", "Your apple is shaded, with light and a stem.", "Your apple is a vivid 3D object you can rotate."];
+    var problem = ["Hard problems become 3D diagrams and systems.", "You solve hard problems by picturing scenes.", "You solve hard problems with written lists and words.", "You solve hard problems with an internal voice."];
+    var packs = [cal, num, hist, music, letters, read, mem, mar, apple, problem];
+    var weight = [3, 3, 2, 4, 4, 4, 3, 4, 5, 3];
+    for (var i = 0; i < 10; i++) {
+      var distinct = answers[i] !== packs[i].length - 1 || i === 8;
+      items.push({ text: packs[i][answers[i]], score: weight[i] + (distinct ? 2 : 0) + (i === 8 ? answers[i] : 0) });
+    }
+    items.sort(function (a, b) { return b.score - a.score; });
+    return items.slice(0, 3).map(function (x) { return x.text; });
+  }
+
+  function similarity(roundIndex, a, b) {
+    if (a === b) return 1;
+    var n = ROUNDS[roundIndex].choices.length;
+    if (roundIndex === 8) return 1 - Math.abs(a - b) / 4;
+    if (roundIndex === 7) {
+      if (a === 5 || b === 5) return 0.15;
+      if ((a === 4 || b === 4) && a !== b) return 0.45;
+      return 0.35;
+    }
+    return clamp(1 - (Math.abs(a - b) / Math.max(1, n - 1)) * 0.72, 0.12, 0.88);
+  }
+
+  function overlapScore(a, b) {
+    var sum = 0;
+    for (var i = 0; i < 10; i++) sum += similarity(i, a[i], b[i]);
+    return Math.round((sum / 10) * 100);
+  }
+
+  function verdictFor(pct) {
+    if (pct >= 88) return { title: "Rare Wavelength", line: "You two keep landing on the same inner pictures." };
+    if (pct >= 72) return { title: "Shared Lens", line: "A lot overlaps, with a few sharp differences worth talking about." };
+    if (pct >= 52) return { title: "Different Lenses", line: "Same world, different inner maps. This is the fun part of the table." };
+    if (pct >= 32) return { title: "Distant Maps", line: "You are both looking at dinner, and almost nothing else matches." };
+    return { title: "Opposite Minds", line: "Your inner worlds barely share a coordinate. Ask each other the apple question out loud." };
+  }
+
+  function svgWrap(inner, vb) {
+    return '<svg viewBox="' + (vb || "0 0 120 72") + '" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + "</svg>";
+  }
+
+  var ART = {
+    calClock: svgWrap('<circle cx="60" cy="36" r="24" stroke="#0F172A" stroke-width="1.6"/><path d="M60 16v4M60 52v4M36 36h4M80 36h4" stroke="#94A3B8" stroke-width="1.4"/><path d="M78 24a22 22 0 0 1 4 16" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/><path d="M84 38l-3 6 6-1" fill="#2563EB"/><text x="60" y="39" text-anchor="middle" font-size="8" fill="#0F172A" font-family="Inter,sans-serif">JAN</text>'),
+    calCcw: svgWrap('<circle cx="60" cy="36" r="24" stroke="#0F172A" stroke-width="1.6"/><path d="M42 24a22 22 0 0 0-4 16" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/><path d="M36 38l3 6-6-1" fill="#B45309"/><text x="60" y="39" text-anchor="middle" font-size="8" fill="#0F172A" font-family="Inter,sans-serif">JAN</text>'),
+    calH: svgWrap('<path d="M14 36h92" stroke="#0F172A" stroke-width="1.6"/><circle cx="22" cy="36" r="3" fill="#2563EB"/><circle cx="46" cy="36" r="3" fill="#0F172A"/><circle cx="70" cy="36" r="3" fill="#0F172A"/><circle cx="94" cy="36" r="3" fill="#B45309"/><text x="22" y="54" text-anchor="middle" font-size="7" fill="#475569" font-family="Inter,sans-serif">JAN</text><text x="94" y="54" text-anchor="middle" font-size="7" fill="#475569" font-family="Inter,sans-serif">DEC</text>'),
+    calV: svgWrap('<path d="M60 10v52" stroke="#0F172A" stroke-width="1.6"/><rect x="48" y="12" width="24" height="8" rx="2" fill="#DBEAFE" stroke="#2563EB"/><rect x="48" y="26" width="24" height="8" rx="2" fill="#F8FAFC" stroke="#0F172A"/><rect x="48" y="40" width="24" height="8" rx="2" fill="#F8FAFC" stroke="#0F172A"/><rect x="48" y="54" width="24" height="8" rx="2" fill="#FFEDD5" stroke="#B45309"/>'),
+    calNone: svgWrap('<text x="28" y="28" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">JAN</text><text x="62" y="28" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">JUN</text><text x="44" y="50" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">DEC</text>'),
+    numLine: svgWrap('<path d="M12 40h96" stroke="#0F172A" stroke-width="1.6"/><text x="14" y="32" font-size="8" fill="#2563EB" font-family="Inter,sans-serif">1</text><text x="54" y="32" font-size="8" fill="#0F172A" font-family="Inter,sans-serif">50</text><text x="96" y="32" font-size="8" fill="#B45309" font-family="Inter,sans-serif">100</text>'),
+    numKink: svgWrap('<path d="M14 50h28v-16h28v-16h36" stroke="#0F172A" stroke-width="1.7" fill="none"/><circle cx="42" cy="50" r="2.4" fill="#2563EB"/><circle cx="70" cy="34" r="2.4" fill="#B45309"/><text x="36" y="64" font-size="7" fill="#475569" font-family="Inter,sans-serif">10</text><text x="64" y="28" font-size="7" fill="#475569" font-family="Inter,sans-serif">20</text>'),
+    numRibbon: svgWrap('<path d="M16 48c12-22 22 8 34-10s20 18 34-8 16 10 22 4" stroke="#2563EB" stroke-width="2" fill="none"/><circle cx="16" cy="48" r="2.5" fill="#0F172A"/><circle cx="106" cy="34" r="2.5" fill="#B45309"/>'),
+    numGrid: svgWrap('<g stroke="#CBD5E1"><rect x="28" y="12" width="16" height="16" rx="2" fill="#EFF4FF"/><rect x="48" y="12" width="16" height="16" rx="2" fill="#fff"/><rect x="68" y="12" width="16" height="16" rx="2" fill="#fff"/><rect x="28" y="32" width="16" height="16" rx="2" fill="#fff"/><rect x="48" y="32" width="16" height="16" rx="2" fill="#0F172A"/><rect x="68" y="32" width="16" height="16" rx="2" fill="#fff"/><rect x="28" y="52" width="16" height="12" rx="2" fill="#fff"/><rect x="48" y="52" width="16" height="12" rx="2" fill="#fff"/><rect x="68" y="52" width="16" height="12" rx="2" fill="#FFEDD5"/></g>'),
+    numNone: svgWrap('<text x="24" y="42" font-size="16" fill="#0F172A" font-family="Inter,sans-serif" font-weight="700">12</text><text x="54" y="42" font-size="16" fill="#94A3B8" font-family="Inter,sans-serif" font-weight="700">47</text><text x="86" y="42" font-size="16" fill="#0F172A" font-family="Inter,sans-serif" font-weight="700">90</text>'),
+    histBody: svgWrap('<circle cx="60" cy="38" r="8" fill="#0F172A"/><text x="60" y="41" text-anchor="middle" font-size="6" fill="#fff" font-family="Inter,sans-serif">YOU</text><path d="M28 54c8-10 16-12 24-10" stroke="#93C5FD" stroke-width="1.6" fill="none"/><path d="M68 28c10-2 18 2 26 10" stroke="#FDBA74" stroke-width="1.6" fill="none"/><text x="18" y="64" font-size="7" fill="#2563EB" font-family="Inter,sans-serif">1850</text><text x="86" y="20" font-size="7" fill="#B45309" font-family="Inter,sans-serif">2050</text>'),
+    histLR: svgWrap('<circle cx="60" cy="36" r="8" fill="#0F172A"/><text x="18" y="39" font-size="8" fill="#2563EB" font-family="Inter,sans-serif">1850</text><text x="86" y="39" font-size="8" fill="#B45309" font-family="Inter,sans-serif">2050</text><path d="M40 36h10M70 36h10" stroke="#94A3B8"/>'),
+    histUp: svgWrap('<circle cx="60" cy="36" r="8" fill="#0F172A"/><text x="60" y="16" text-anchor="middle" font-size="8" fill="#B45309" font-family="Inter,sans-serif">2050</text><text x="60" y="64" text-anchor="middle" font-size="8" fill="#2563EB" font-family="Inter,sans-serif">1850</text><path d="M60 22v6M60 44v8" stroke="#94A3B8"/>'),
+    histDiag: svgWrap('<path d="M18 56L102 16" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="36" r="7" fill="#0F172A"/><text x="16" y="66" font-size="7" fill="#2563EB" font-family="Inter,sans-serif">1850</text><text x="86" y="16" font-size="7" fill="#B45309" font-family="Inter,sans-serif">2050</text>'),
+    histNone: svgWrap('<text x="22" y="40" font-size="11" fill="#94A3B8" font-family="Inter,sans-serif">1850</text><text x="52" y="40" font-size="11" fill="#94A3B8" font-family="Inter,sans-serif">1950</text><text x="82" y="40" font-size="11" fill="#94A3B8" font-family="Inter,sans-serif">2050</text>'),
+    musColor: svgWrap('<circle cx="40" cy="34" r="14" fill="#93C5FD"/><circle cx="62" cy="30" r="12" fill="#FDBA74"/><circle cx="78" cy="42" r="10" fill="#FDA4AF"/><circle cx="54" cy="46" r="8" fill="#2563EB" opacity=".7"/>'),
+    musShape: svgWrap('<rect x="28" y="22" width="18" height="18" rx="4" fill="#DBEAFE" stroke="#2563EB"/><circle cx="70" cy="28" r="10" fill="#FFEDD5" stroke="#B45309"/><path d="M48 50l12-16 12 16z" fill="#0F172A"/>'),
+    musScene: svgWrap('<rect x="22" y="16" width="76" height="42" rx="6" fill="#EFF4FF" stroke="#0F172A"/><path d="M22 46l18-14 14 10 16-16 28 20v12H22z" fill="#BFDBFE"/><circle cx="82" cy="28" r="5" fill="#FDBA74"/>'),
+    musSound: svgWrap('<path d="M24 36h8l8-12v24l-8-12h-8z" fill="#0F172A"/><path d="M52 28c6 4 6 12 0 16M62 22c10 8 10 20 0 28" stroke="#2563EB" stroke-width="1.8" fill="none"/>'),
+    letStrong: svgWrap('<text x="28" y="44" font-size="22" fill="#1D4ED8" font-family="Inter,sans-serif" font-weight="700">3</text><text x="58" y="44" font-size="22" fill="#9F1239" font-family="Inter,sans-serif" font-weight="700">A</text><circle cx="92" cy="24" r="6" fill="#FDBA74"/>'),
+    letSubtle: svgWrap('<text x="30" y="44" font-size="22" fill="#0F172A" font-family="Inter,sans-serif" font-weight="700">7</text><text x="62" y="44" font-size="22" fill="#475569" font-family="Inter,sans-serif" font-weight="700">R</text>'),
+    letColor: svgWrap('<text x="28" y="44" font-size="22" fill="#2563EB" font-family="Inter,sans-serif" font-weight="700">3</text><text x="58" y="44" font-size="22" fill="#B45309" font-family="Inter,sans-serif" font-weight="700">A</text>'),
+    letNone: svgWrap('<text x="28" y="44" font-size="22" fill="#94A3B8" font-family="Inter,sans-serif" font-weight="700">3</text><text x="58" y="44" font-size="22" fill="#94A3B8" font-family="Inter,sans-serif" font-weight="700">A</text>'),
+    readMovie: svgWrap('<rect x="18" y="14" width="84" height="46" rx="6" fill="#0F172A"/><rect x="24" y="20" width="72" height="34" rx="3" fill="#1D4ED8"/><circle cx="60" cy="37" r="8" fill="#fff" opacity=".9"/>'),
+    readSketch: svgWrap('<path d="M28 48c8-18 20-18 28 0M62 30c8 2 14 10 16 18" stroke="#0F172A" stroke-width="1.6" fill="none"/><circle cx="40" cy="26" r="6" stroke="#2563EB" fill="none"/>'),
+    readWords: svgWrap('<path d="M28 24h64M28 34h52M28 44h58" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>'),
+    memFirst: svgWrap('<rect x="22" y="16" width="76" height="42" rx="4" stroke="#0F172A"/><path d="M22 50l20-16 16 10 18-14 22 20" stroke="#2563EB" fill="none"/><circle cx="60" cy="40" r="3" fill="#B45309"/>'),
+    memThird: svgWrap('<rect x="30" y="14" width="60" height="36" rx="4" stroke="#0F172A"/><circle cx="60" cy="30" r="6" fill="#DBEAFE" stroke="#2563EB"/><path d="M48 58h24" stroke="#0F172A"/><circle cx="86" cy="50" r="7" stroke="#B45309"/>'),
+    memWords: svgWrap('<path d="M26 28h40a8 8 0 0 1 0 16H40l-8 8v-8h-6a8 8 0 0 1 0-16z" stroke="#0F172A" fill="#F8FAFC"/>'),
+    probSys: svgWrap('<rect x="24" y="16" width="22" height="16" rx="3" stroke="#0F172A"/><rect x="74" y="16" width="22" height="16" rx="3" stroke="#0F172A"/><rect x="49" y="42" width="22" height="16" rx="3" fill="#DBEAFE" stroke="#2563EB"/><path d="M46 24h28M35 32v10h14M85 32v10H71" stroke="#94A3B8"/>'),
+    probScene: svgWrap('<circle cx="44" cy="30" r="8" fill="#FFEDD5" stroke="#B45309"/><circle cx="72" cy="32" r="8" fill="#DBEAFE" stroke="#2563EB"/><path d="M28 54h64" stroke="#0F172A"/>'),
+    probList: svgWrap('<rect x="34" y="14" width="52" height="46" rx="4" stroke="#0F172A" fill="#fff"/><path d="M44 26h32M44 36h28M44 46h24" stroke="#2563EB" stroke-width="1.8"/>'),
+    probVoice: svgWrap('<circle cx="60" cy="30" r="12" stroke="#0F172A"/><path d="M48 50c4 8 20 8 24 0" stroke="#2563EB" fill="none"/><path d="M78 24c6 4 6 12 0 16" stroke="#B45309"/>')
+  };
+
+  function appleSVG(stage, spinning) {
+    var s = clamp(stage, 0, 4);
+    if (s === 0) {
+      return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="104" r="54" stroke="#CBD5E1" stroke-dasharray="5 7" fill="none"/><text x="100" y="110" text-anchor="middle" fill="#94A3B8" font-size="13" font-family="Inter,sans-serif">concept</text></svg>';
+    }
+    var body = "M100 78c-10-18-34-16-46 4-14 24-8 62 18 78 12 8 28 8 40 0 26-16 32-54 18-78-12-20-36-22-46-4-2 4-6 4-8 0z";
+    if (s === 1) {
+      return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M104 58c-4-14 12-20 18-12" stroke="#94A3B8" stroke-width="2" fill="none"/><path d="' + body + '" stroke="#94A3B8" stroke-width="2" fill="none"/></svg>';
+    }
+    if (s === 2) {
+      return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M104 56c-4-14 14-20 18-12" stroke="#166534" stroke-width="3" fill="none"/><path d="' + body + '" fill="#DC2626"/></svg>';
+    }
+    if (s === 3) {
+      return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="ag3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F87171"/><stop offset="1" stop-color="#991B1B"/></linearGradient></defs><path d="M104 54c-4-16 14-22 20-12" stroke="#166534" stroke-width="3" fill="none"/><ellipse cx="122" cy="50" rx="12" ry="6" fill="#16A34A" transform="rotate(-24 122 50)"/><path d="' + body + '" fill="url(#ag3)"/><ellipse cx="82" cy="104" rx="10" ry="16" fill="#fff" opacity=".28"/></svg>';
+    }
+    var spin = spinning ? ' class="apple-spin"' : "";
+    return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"' + spin + '><defs><radialGradient id="ag5" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FCA5A5"/><stop offset=".45" stop-color="#EF4444"/><stop offset="1" stop-color="#7F1D1D"/></radialGradient></defs><ellipse cx="100" cy="172" rx="42" ry="8" fill="#0F172A" opacity=".12"/><path d="M104 52c-4-16 14-22 20-12" stroke="#166534" stroke-width="3.2" fill="none"/><ellipse cx="124" cy="48" rx="13" ry="6.5" fill="#22C55E" transform="rotate(-24 124 48)"/><path d="' + body + '" fill="url(#ag5)"/><ellipse cx="80" cy="102" rx="12" ry="18" fill="#fff" opacity=".34"/><path d="M128 96c8 10 10 24 6 36" stroke="#7F1D1D" stroke-width="3" opacity=".35" fill="none"/></svg>';
+  }
+
+  function fingerprintSVG(answers, scores) {
+    var cx = 160, cy = 160, parts = [];
+    parts.push('<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind Fingerprint">');
+    parts.push('<circle cx="160" cy="160" r="132" fill="#FFFFFF" stroke="#E2E8F0"/>');
+    for (var ring = 0; ring < 4; ring++) {
+      var rr = 38 + ring * 22 + (scores.values[ring] / 100) * 10;
+      parts.push('<circle cx="160" cy="160" r="' + rr.toFixed(1) + '" fill="none" stroke="' + (ring % 2 ? "#BFDBFE" : "#E2E8F0") + '" stroke-width="1.2"/>');
+    }
+    for (var i = 0; i < 10; i++) {
+      var a = answers[i] || 0;
+      var ang = (i / 10) * Math.PI * 2 - Math.PI / 2;
+      var inner = 46;
+      var outer = 78 + a * 12 + (i % 3) * 4;
+      var x1 = cx + Math.cos(ang) * inner;
+      var y1 = cy + Math.sin(ang) * inner;
+      var x2 = cx + Math.cos(ang) * outer;
+      var y2 = cy + Math.sin(ang) * outer;
+      var color = i % 3 === 0 ? "#2563EB" : i % 3 === 1 ? "#0F172A" : "#B45309";
+      parts.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + color + '" stroke-width="' + (1.6 + a * 0.35).toFixed(2) + '" stroke-linecap="round"/>');
+      var dx = cx + Math.cos(ang + 0.18) * (outer - 8);
+      var dy = cy + Math.sin(ang + 0.18) * (outer - 8);
+      parts.push('<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="' + (2.2 + a * 0.4).toFixed(1) + '" fill="' + color + '" opacity=".85"/>');
+    }
+    parts.push('<circle cx="160" cy="160" r="18" fill="#0F172A"/>');
+    parts.push('<circle cx="160" cy="160" r="7" fill="#FAFBFC"/>');
+    parts.push("</svg>");
+    return parts.join("");
+  }
+
+  function introMark() {
+    return '<svg class="mark" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="72" height="72" rx="20" fill="#0F172A"/><circle cx="36" cy="36" r="18" fill="none" stroke="#93C5FD" stroke-width="1.6"/><path d="M36 18v8M36 46v8M18 36h8M46 36h8" stroke="#FDBA74" stroke-width="1.6" stroke-linecap="round"/><circle cx="36" cy="36" r="4" fill="#fff"/></svg>';
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function () { toastEl.classList.remove("is-on"); }, 1600);
+  }
+
+  function setTopbar(on) {
+    topbar.classList.toggle("is-on", on);
+    if (!on) return;
+    var n = state.round + 1;
+    progressLabel.textContent = String(n).padStart(2, "0") + " / 10";
+    var html = "";
+    for (var i = 0; i < 10; i++) {
+      var cls = i < state.round ? "is-done" : i === state.round ? "is-now" : "";
+      html += '<div class="seg ' + cls + '"><i></i></div>';
+    }
+    segmentsEl.innerHTML = html;
+  }
+
+  function renderIntro() {
+    state.screen = "intro";
+    setTopbar(false);
+    var challenge = "";
+    if (state.challenger) {
+      challenge = '<div class="challenge"><strong>' + escapeHtml(state.challenger.name) + "</strong> challenged you to compare minds. Take the 90-second test to see how differently you both see the world.</div>";
+    }
+    stageEl.innerHTML =
+      '<section class="panel intro">' +
+        introMark() +
+        '<div class="kicker-free"><h1>How Does Your Mind See?</h1></div>' +
+        '<p class="lede">Ten visual rounds. About 90 seconds. Then compare with the person across the table.</p>' +
+        challenge +
+        '<div class="meta-row"><span class="chip">10 rounds</span><span class="chip">No account</span><span class="chip">Share a link</span></div>' +
+        '<p class="note">Not a diagnostic test. A conversation starter for how differently minds picture the same world.</p>' +
+        '<div class="btn-row"><button class="btn btn-primary" type="button" data-action="start">Begin the 90-second test</button></div>' +
+        '<p class="foot"><a href="/">micahprentice.com</a></p>' +
+      "</section>";
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  function renderQuiz() {
+    state.screen = "quiz";
+    setTopbar(true);
+    var round = ROUNDS[state.round];
+    var body = "";
+    if (round.specimens) {
+      body += '<div class="specimens" aria-hidden="true"><div class="specimen">3</div><div class="specimen">7</div><div class="specimen">A</div><div class="specimen">R</div></div>';
+    }
+    if (round.layout === "compass") {
+      body += renderCompass();
+    } else if (round.layout === "apple") {
+      body += renderApple();
+    } else {
+      body += '<div class="choices ' + round.layout + '">';
+      round.choices.forEach(function (choice, idx) {
+        var on = state.answers[state.round] === idx ? " is-on" : "";
+        body += '<button class="choice' + on + '" type="button" data-choice="' + idx + '">' +
+          '<div class="art">' + (ART[choice.art] || "") + "</div>" +
+          "<strong>" + choice.label + "</strong>" +
+          "<span>" + choice.sub + "</span>" +
+        "</button>";
+      });
+      body += "</div>";
+    }
+    stageEl.innerHTML =
+      '<section class="panel">' +
+        '<div class="quiz-head"><h2>' + round.title + "</h2><p>" + round.hint + "</p></div>" +
+        body +
+      "</section>";
+    stageEl.scrollTop = 0;
+  }
+
+  function renderCompass() {
+    var selected = state.answers[7];
+    var html = '<div class="compass-wrap"><div class="compass">' +
+      '<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<circle cx="160" cy="160" r="148" fill="#F8FAFC" stroke="#E2E8F0"/>' +
+        '<circle cx="160" cy="160" r="108" fill="none" stroke="#DBEAFE" stroke-dasharray="4 8"/>' +
+        '<circle cx="160" cy="160" r="36" fill="#0F172A"/>' +
+        '<text x="160" y="165" text-anchor="middle" fill="#fff" font-size="14" font-family="Inter,sans-serif" font-weight="700">MAR</text>' +
+        '<text x="160" y="36" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter,sans-serif" font-weight="650">Higher</text>' +
+        '<text x="160" y="298" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter,sans-serif" font-weight="650">Lower</text>' +
+        '<text x="34" y="165" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter,sans-serif" font-weight="650">Left</text>' +
+        '<text x="286" y="165" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter,sans-serif" font-weight="650">Right</text>' +
+      "</svg>" +
+      '<button class="compass-hit n" type="button" data-choice="0" aria-label="September sits higher"></button>' +
+      '<button class="compass-hit s" type="button" data-choice="1" aria-label="September sits lower"></button>' +
+      '<button class="compass-hit w" type="button" data-choice="2" aria-label="September sits left"></button>' +
+      '<button class="compass-hit e" type="button" data-choice="3" aria-label="September sits right"></button>' +
+    "</div>" +
+    '<div class="compass-extra">' +
+      '<button class="choice' + (selected === 4 ? " is-on" : "") + '" type="button" data-choice="4"><strong>Across the Loop</strong><span>Far side of the year.</span></button>' +
+      '<button class="choice' + (selected === 5 ? " is-on" : "") + '" type="button" data-choice="5"><strong>No Position</strong><span>Months have no places.</span></button>' +
+    "</div></div>";
+    return html;
+  }
+
+  function renderApple() {
+    var val = state.answers[8] == null ? 2 : state.answers[8];
+    var stage = val;
+    return '<div class="apple-stage">' +
+      '<div class="apple-live" id="appleLive">' + appleSVG(stage, stage === 4) + "</div>" +
+      '<div class="apple-caption" id="appleCaption">' + APPLE_LABELS[stage] + "<small>Slide until this matches the apple in your head.</small></div>" +
+      '<div class="slider-wrap">' +
+        '<input id="appleSlider" type="range" min="1" max="5" step="1" value="' + (stage + 1) + '" aria-label="Apple vividness" />' +
+        '<div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>' +
+      "</div>" +
+      '<div class="continue-wrap"><button class="btn btn-cobalt" type="button" data-action="apple-continue"' + (state.appleTouched ? "" : " disabled") + ">Continue</button></div>" +
+    "</div>";
+  }
+
+  function renderResult() {
+    state.screen = "result";
+    setTopbar(false);
+    var scores = scoreAnswers(state.answers);
+    var arch = pickArchetype(state.answers, scores);
+    var quirks = quirksFrom(state.answers);
+    var dims = DIM_NAMES.map(function (name, i) {
+      return '<div class="dim"><div class="dim-top"><span>' + name + "</span><span>" + scores.values[i] + "</span></div><div class=\"bar\"><i style=\"width:" + scores.values[i] + '%"></i></div></div>';
+    }).join("");
+    var quirkHtml = quirks.map(function (q) { return '<div class="quirk">' + q + "</div>"; }).join("");
+    stageEl.innerHTML =
+      '<section class="panel result">' +
+        '<div class="fp-wrap">' + fingerprintSVG(state.answers, scores) + "</div>" +
+        "<h1>" + arch.name + "</h1>" +
+        '<p class="explain">' + arch.blurb + "</p>" +
+        '<div class="dims">' + dims + "</div>" +
+        '<div class="quirks">' + quirkHtml + "</div>" +
+        '<div class="name-field"><label for="nameInput">Add your name for your card and compare link</label>' +
+        '<input id="nameInput" maxlength="24" autocomplete="given-name" placeholder="First name" value="' + escapeHtml(state.name) + '" /></div>' +
+        '<div class="btn-row inline">' +
+          '<button class="btn btn-primary" type="button" data-action="download-card">Download share card</button>' +
+          '<button class="btn btn-cobalt" type="button" data-action="compare-share">Compare With Someone</button>' +
+        "</div>" +
+        '<button class="btn btn-ghost" type="button" data-action="restart">Take it again</button>' +
+        '<p class="note">Not a diagnostic test.</p>' +
+        '<p class="foot">micahprentice.com/mind</p>' +
+      "</section>";
+    var input = document.getElementById("nameInput");
+    if (input) input.addEventListener("input", function () { state.name = sanitizeName(input.value); });
+  }
+
+  function labelFor(roundIndex, answerIndex) {
+    return ROUNDS[roundIndex].choices[answerIndex].label;
+  }
+
+  function renderCompare() {
+    state.screen = "compare";
+    setTopbar(false);
+    var a = state.challenger;
+    var bName = state.name || "You";
+    var pct = overlapScore(a.answers, state.answers);
+    var verdict = verdictFor(pct);
+    var rows = [
+      { i: 0, title: "Calendar Shape" },
+      { i: 8, title: "Apple Vividness" },
+      { i: 7, title: "March vs September" },
+      { i: 3, title: "Music" },
+      { i: 5, title: "Reading" },
+      { i: 9, title: "Problem Solving" }
+    ].map(function (row) {
+      var sim = similarity(row.i, a.answers[row.i], state.answers[row.i]);
+      var left = row.i === 8 ? (a.answers[8] + 1) + " / 5" : labelFor(row.i, a.answers[row.i]);
+      var right = row.i === 8 ? (state.answers[8] + 1) + " / 5" : labelFor(row.i, state.answers[row.i]);
+      return { title: row.title, left: left, right: right, sim: sim };
+    }).sort(function (x, y) { return x.sim - y.sim; });
+
+    var rowHtml = rows.map(function (row) {
+      return '<article class="vs-row' + (row.sim < 0.6 ? " is-wild" : "") + '"><h3>' + row.title + "</h3>" +
+        '<div class="vs-pair"><div><small>' + escapeHtml(a.name) + "</small><strong>" + row.left + "</strong></div>" +
+        "<div><small>" + escapeHtml(bName) + "</small><strong>" + row.right + "</strong></div></div></article>";
+    }).join("");
+
+    stageEl.innerHTML =
+      '<section class="panel compare">' +
+        '<div class="overlap"><div class="pct">' + pct + '%</div><div class="verdict">' + verdict.title + "</div><p>" + verdict.line + "</p></div>" +
+        "<h1>" + escapeHtml(a.name) + " vs " + escapeHtml(bName) + "</h1>" +
+        rowHtml +
+        '<div class="name-field"><label for="nameInput">Add your name for the compare card</label>' +
+        '<input id="nameInput" maxlength="24" autocomplete="given-name" placeholder="First name" value="' + escapeHtml(state.name) + '" /></div>' +
+        '<div class="btn-row inline">' +
+          '<button class="btn btn-primary" type="button" data-action="download-compare">Download compare card</button>' +
+          '<button class="btn btn-cobalt" type="button" data-action="challenge-else">Challenge someone else at the table</button>' +
+        "</div>" +
+        '<button class="btn btn-ghost" type="button" data-action="see-mine">See my Mind Fingerprint</button>' +
+        '<p class="foot">micahprentice.com/mind</p>' +
+      "</section>";
+    var input = document.getElementById("nameInput");
+    if (input) input.addEventListener("input", function () { state.name = sanitizeName(input.value); });
+  }
+
+  function finishRound() {
+    if (state.round < 9) {
+      state.round += 1;
+      if (state.round === 8 && state.answers[8] == null) state.appleTouched = false;
+      renderQuiz();
+      return;
+    }
+    if (state.challenger) renderCompare();
+    else renderResult();
+  }
+
+  function choose(idx) {
+    state.answers[state.round] = idx;
+    if (state.round === 8) return;
+    renderQuiz();
+    setTimeout(finishRound, 160);
+  }
+
+  function goBack() {
+    if (state.screen === "quiz") {
+      if (state.round === 0) renderIntro();
+      else {
+        state.round -= 1;
+        renderQuiz();
+      }
+    }
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    var words = String(text).split(" ");
+    var line = "";
+    var lines = [];
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = words[i];
+      } else line = test;
+    }
+    if (line) lines.push(line);
+    if (maxLines) lines = lines.slice(0, maxLines);
+    lines.forEach(function (ln, idx) { ctx.fillText(ln, x, y + idx * lineHeight); });
+    return lines.length;
+  }
+
+  function drawFingerprint(ctx, answers, scores, x, y, size) {
+    var img = new Image();
+    var svg = fingerprintSVG(answers, scores);
+    var blob = new Blob([svg], { type: "image/svg+xml" });
+    var url = URL.createObjectURL(blob);
+    return new Promise(function (resolve, reject) {
+      img.onload = function () {
+        ctx.drawImage(img, x, y, size, size);
+        URL.revokeObjectURL(url);
+        resolve();
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("fingerprint"));
+      };
+      img.src = url;
+    });
+  }
+
+  async function renderShareCard() {
+    var scores = scoreAnswers(state.answers);
+    var arch = pickArchetype(state.answers, scores);
+    var quirks = quirksFrom(state.answers);
+    var ctx = canvas.getContext("2d");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    ctx.fillStyle = "#FAFBFC";
+    ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = "#FFFFFF";
+    roundRect(ctx, 48, 48, 984, 1254, 36);
+    ctx.fill();
+    ctx.fillStyle = "#B45309";
+    ctx.font = "600 28px Inter, sans-serif";
+    ctx.fillText("HOW DOES YOUR MIND SEE?", 96, 130);
+    ctx.fillStyle = "#0F172A";
+    ctx.font = "750 64px Inter, sans-serif";
+    var name = state.name || "A mind at the table";
+    wrapText(ctx, name, 96, 210, 880, 70, 1);
+    ctx.fillStyle = "#2563EB";
+    ctx.font = "740 52px Inter, sans-serif";
+    wrapText(ctx, arch.name, 96, 280, 880, 58, 2);
+    await drawFingerprint(ctx, state.answers, scores, 340, 340, 400);
+    var y = 780;
+    DIM_NAMES.forEach(function (label, i) {
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "650 26px Inter, sans-serif";
+      ctx.fillText(label, 96, y);
+      ctx.fillStyle = "#475569";
+      ctx.fillText(String(scores.values[i]), 920, y);
+      ctx.fillStyle = "#E2E8F0";
+      roundRect(ctx, 96, y + 14, 888, 16, 8);
+      ctx.fill();
+      ctx.fillStyle = "#2563EB";
+      roundRect(ctx, 96, y + 14, Math.max(16, 888 * scores.values[i] / 100), 16, 8);
+      ctx.fill();
+      y += 70;
+    });
+    y += 10;
+    quirks.forEach(function (q) {
+      ctx.fillStyle = "#7C2D12";
+      ctx.font = "500 26px Inter, sans-serif";
+      wrapText(ctx, q, 96, y, 888, 32, 2);
+      y += 64;
+    });
+    ctx.fillStyle = "#64748B";
+    ctx.font = "600 24px Inter, sans-serif";
+    ctx.fillText("micahprentice.com/mind", 96, 1256);
+    return canvas;
+  }
+
+  async function renderCompareCard() {
+    var a = state.challenger;
+    var bName = state.name || "You";
+    var pct = overlapScore(a.answers, state.answers);
+    var verdict = verdictFor(pct);
+    var ctx = canvas.getContext("2d");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    ctx.fillStyle = "#FAFBFC";
+    ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = "#FFFFFF";
+    roundRect(ctx, 48, 48, 984, 1254, 36);
+    ctx.fill();
+    ctx.fillStyle = "#B45309";
+    ctx.font = "600 28px Inter, sans-serif";
+    ctx.fillText("MIND COMPARISON", 96, 130);
+    ctx.fillStyle = "#0F172A";
+    ctx.font = "750 52px Inter, sans-serif";
+    wrapText(ctx, a.name + " vs " + bName, 96, 200, 888, 58, 2);
+    ctx.fillStyle = "#2563EB";
+    ctx.font = "780 120px Inter, sans-serif";
+    ctx.fillText(pct + "%", 96, 360);
+    ctx.fillStyle = "#0F172A";
+    ctx.font = "720 40px Inter, sans-serif";
+    ctx.fillText(verdict.title, 96, 420);
+    ctx.fillStyle = "#475569";
+    ctx.font = "500 28px Inter, sans-serif";
+    wrapText(ctx, verdict.line, 96, 470, 888, 36, 2);
+    var rows = [
+      [0, "Calendar"],
+      [8, "Apple"],
+      [7, "March / September"],
+      [3, "Music"],
+      [5, "Reading"],
+      [9, "Problem solving"]
+    ];
+    var y = 540;
+    rows.forEach(function (row) {
+      var left = row[0] === 8 ? (a.answers[8] + 1) + "/5" : labelFor(row[0], a.answers[row[0]]);
+      var right = row[0] === 8 ? (state.answers[8] + 1) + "/5" : labelFor(row[0], state.answers[row[0]]);
+      ctx.fillStyle = "#F8FAFC";
+      roundRect(ctx, 96, y, 888, 100, 18);
+      ctx.fill();
+      ctx.fillStyle = "#64748B";
+      ctx.font = "650 22px Inter, sans-serif";
+      ctx.fillText(row[1].toUpperCase(), 120, y + 34);
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "650 26px Inter, sans-serif";
+      wrapText(ctx, left, 120, y + 72, 400, 28, 1);
+      wrapText(ctx, right, 560, y + 72, 400, 28, 1);
+      y += 112;
+    });
+    ctx.fillStyle = "#64748B";
+    ctx.font = "600 24px Inter, sans-serif";
+    ctx.fillText("micahprentice.com/mind", 96, 1256);
+    return canvas;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function canvasBlob() {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (!blob) reject(new Error("png"));
+        else resolve(blob);
+      }, "image/png");
+    });
+  }
+
+  async function shareOrDownload(filename, title, text) {
+    var blob = await canvasBlob();
+    var file = new File([blob], filename, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: title, text: text });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast("Card downloaded");
+  }
+
+  async function shareCompareLink() {
+    var name = state.name || "A friend";
+    var url = compareUrl(name, state.answers);
+    var text = name + " challenged you to compare minds. Take the 90-second test: " + url;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "How Does Your Mind See?", text: text, url: url });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Compare link copied");
+    } catch (err) {
+      prompt("Copy this compare link", url);
+    }
+  }
+
+  stageEl.addEventListener("click", function (e) {
+    var choice = e.target.closest("[data-choice]");
+    if (choice && state.screen === "quiz") {
+      choose(Number(choice.getAttribute("data-choice")));
+      return;
+    }
+    var actionEl = e.target.closest("[data-action]");
+    if (!actionEl) return;
+    var action = actionEl.getAttribute("data-action");
+    if (action === "start") {
+      state.round = 0;
+      renderQuiz();
+    } else if (action === "apple-continue") {
+      if (!state.appleTouched) return;
+      if (state.answers[8] == null) state.answers[8] = 2;
+      finishRound();
+    } else if (action === "download-card") {
+      renderShareCard().then(function () {
+        return shareOrDownload("mind-fingerprint.png", "How Does Your Mind See?", "My Mind Fingerprint");
+      }).catch(function () { toast("Could not export the card"); });
+    } else if (action === "compare-share") {
+      shareCompareLink();
+    } else if (action === "download-compare") {
+      renderCompareCard().then(function () {
+        return shareOrDownload("mind-compare.png", "Mind comparison", "Our mind overlap");
+      }).catch(function () { toast("Could not export the card"); });
+    } else if (action === "challenge-else") {
+      shareCompareLink();
+    } else if (action === "see-mine") {
+      renderResult();
+    } else if (action === "restart") {
+      state.answers = [null, null, null, null, null, null, null, null, null, null];
+      state.round = 0;
+      state.appleTouched = false;
+      renderIntro();
+    }
+  });
+
+  stageEl.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "appleSlider") {
+      var stage = Number(e.target.value) - 1;
+      state.answers[8] = stage;
+      state.appleTouched = true;
+      var live = document.getElementById("appleLive");
+      var cap = document.getElementById("appleCaption");
+      if (live) live.innerHTML = appleSVG(stage, stage === 4);
+      if (cap) cap.innerHTML = APPLE_LABELS[stage] + "<small>Slide until this matches the apple in your head.</small>";
+      var btn = stageEl.querySelector('[data-action="apple-continue"]');
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  backBtn.addEventListener("click", goBack);
+
+  var style = document.createElement("style");
+  style.textContent = ".apple-spin{transform-origin:100px 110px;animation:appleSpin 8s linear infinite}@keyframes appleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}";
+  document.head.appendChild(style);
+
+  window.__mind = {
+    state: state,
+    encodeChallenge: encodeChallenge,
+    scoreAnswers: scoreAnswers,
+    overlapScore: overlapScore
+  };
+
+  renderIntro();
+})();
+</script>
+</body>
+</html>

@@ -239,6 +239,51 @@ h1, h2 {
 }
 .thesis li strong { font-weight: 750; }
 
+.ways {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  gap: 10px;
+}
+.ways h2 { font-size: clamp(22px, 5.4vw, 32px); }
+.ways .opener {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.ways ol { list-style: none; display: grid; gap: 6px; }
+.ways li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.ways .n {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--cobalt);
+  padding-top: 2px;
+}
+.ways strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.ways span {
+  display: block;
+  margin-top: 1px;
+  color: var(--slate);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
 .feedback {
   width: 100%;
   max-width: 560px;
@@ -385,10 +430,17 @@ h1, h2 {
   .beat { padding: 12px 40px 16px; }
   .feedback { padding: 28px 26px 24px; }
 }
-@media (max-height: 720px) {
-  .photo { aspect-ratio: 16 / 9; max-height: 34dvh; }
+@media (max-height: 860px) {
+  .photo { max-height: 32dvh; }
+  .ways { gap: 8px; }
+  .ways li { padding: 7px 9px; }
+  .feedback { gap: 10px; padding: 16px 14px 14px; }
   .feedback textarea { min-height: 72px; }
-  h1, h2 { font-size: clamp(28px, 7vw, 40px); }
+}
+@media (max-height: 720px) {
+  .photo { aspect-ratio: 16 / 9; max-height: 28dvh; }
+  .feedback textarea { min-height: 64px; }
+  h1, h2 { font-size: clamp(24px, 6.4vw, 36px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .beat { transition: none; }
@@ -427,30 +479,34 @@ h1, h2 {
           <h1>SpaceXMeet</h1>
           <p class="sub">Noblesville, IN · Dec 21, 2026</p>
         </div>
-        <p class="take">More valuable for exposure than content. Josh had a stronger grip on Grok Bot than most of the room.</p>
+        <p class="take">Worth it for the room. Josh had a stronger grip on Grok Bot than most.</p>
       </div>
     </section>
 
-    <section class="beat" data-beat="1" aria-label="The Signal">
+    <section class="beat" data-beat="1" aria-label="Core Thesis">
       <div class="panel">
-        <h2>The Signal</h2>
         <div class="meter">
           <div class="meter-top"><span>75% Exposure</span><span>25% Content</span></div>
           <div class="bar" aria-hidden="true"><i class="exp"></i><i class="con"></i></div>
         </div>
+        <h2>Fix the op first. Then automate.</h2>
         <div class="lines">
-          <p>Bad op + automation = faster mess. Good op + automation = leverage.</p>
-          <p>Build your own vehicle or make money inside someone else's. A/B test everything.</p>
+          <p>No magic prompt. Do the non-scalable work, make the calls, prove the MVP.</p>
+          <p>Grok Bot multiplies what already works. It won't invent an initiative for you.</p>
         </div>
       </div>
     </section>
 
-    <section class="beat" data-beat="2" aria-label="Core Thesis">
-      <div class="panel thesis">
-        <h2>Do the non-scalable work first.</h2>
+    <section class="beat" data-beat="2" aria-label="5 Ways to Make Money with Grok Bot">
+      <div class="ways">
+        <h2>5 Ways to Make Money</h2>
+        <p class="opener">Saving time is cool. Here's how to actually make money with Grok Bot:</p>
         <ol>
-          <li><strong>There is no magic prompt.</strong> Make the calls, get in front of people, prove the MVP.</li>
-          <li><strong>Then bring in automation</strong> to multiply what already works.</li>
+          <li><span class="n">01</span><div><strong>Plug into a working business</strong><span>Take real ops off your plate to expand capacity.</span></div></li>
+          <li><span class="n">02</span><div><strong>Lean local digital agency</strong><span>Push their highest-margin service via Google + ads into one CRM.</span></div></li>
+          <li><span class="n">03</span><div><strong>Follow-up &amp; collections desk</strong><span>Run quotes, missed leads, and unpaid invoices for local trades.</span></div></li>
+          <li><span class="n">04</span><div><strong>48-hour creative sprints</strong><span>Sell fixed-price landing pages, decks, and ads fast.</span></div></li>
+          <li><span class="n">05</span><div><strong>Ride someone else's vehicle</strong><span>Partner with a busy operator and take a cut of booked revenue.</span></div></li>
         </ol>
       </div>
     </section>
@@ -467,7 +523,7 @@ h1, h2 {
         <label for="note">Anything you learned tonight, or already knew that you wish would've been said?</label>
         <textarea id="note" maxlength="800"></textarea>
         <button class="cta" type="submit" id="sendBtn">Send Feedback to Micah</button>
-        <button class="copy" type="button" id="copyBtn">Copy to Text Micah</button>
+        <button class="copy" type="button" id="copyBtn">Copy Summary</button>
       </form>
     </section>
   </main>

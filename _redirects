@@ -7,3 +7,8 @@
 /more /past-ideas 301
 /more/ /past-ideas 301
 /more.html /past-ideas 301
+
+# Old rundown URL now lives at SpaceXMeet
+/rundown /spacexmeet 301
+/rundown/ /spacexmeet 301
+/rundown.html /spacexmeet 301

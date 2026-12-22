@@ -167,6 +167,33 @@ h1 {
   margin-bottom: 4px;
 }
 .snap b { display: block; font-size: 14px; letter-spacing: -0.02em; font-weight: 650; }
+.snap a { color: inherit; text-decoration: none; }
+
+.thesis {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  scroll-margin-top: 84px;
+}
+.thesis h2 {
+  font-size: clamp(24px, 4.4vw, 30px);
+  font-weight: 750; letter-spacing: -0.04em; line-height: 1.15;
+  margin-bottom: 14px;
+}
+.thesis .lead {
+  font-size: 18px; line-height: 1.45; letter-spacing: -0.02em;
+  color: var(--ink); font-weight: 650; margin-bottom: 14px;
+}
+.thesis p { color: var(--slate); font-size: 15.5px; line-height: 1.6; margin-bottom: 12px; }
+.thesis p:last-child { margin-bottom: 0; }
+.thesis cite {
+  display: block; margin-top: 14px; font-style: normal;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
 
 .card {
   background: var(--surface);
@@ -368,7 +395,8 @@ details p { color: var(--slate); font-size: 14.5px; padding: 0 0 14px; }
   .readout { align-items: flex-start; flex-direction: column; }
   .readout .label { text-align: left; }
   .hero-caption { padding: 14px 16px 16px; }
-  .card { padding: 18px 16px 16px; }
+  .card, .thesis { padding: 18px 16px 16px; }
+  .thesis .lead { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
@@ -405,8 +433,17 @@ details p { color: var(--slate); font-size: 14.5px; padding: 0 0 14px; }
   <div class="snapshot" aria-label="Session snapshot">
     <div class="snap"><small>Micah rating</small><b>7.5 / 10</b></div>
     <div class="snap"><small>Value split</small><b>75% exposure</b></div>
-    <div class="snap"><small>Core rule</small><b>Fix the op, then automate</b></div>
+    <div class="snap"><small>Core Thesis</small><b><a href="#thesis">Non-scalable first</a></b></div>
   </div>
+
+  <section class="thesis" id="thesis" aria-labelledby="thesis-title">
+    <p class="eyebrow">Micah's Core Thesis</p>
+    <h2 id="thesis-title">Do the non-scalable work first.</h2>
+    <p class="lead">Most of the things that get a business off the ground and create real success are non-scalable.</p>
+    <p>Figure out the non-scalable stuff first: make the calls, do the hard initiatives, and get a real working flow before bringing in technology or automation.</p>
+    <p>Otherwise automation just duplicates something that isn't truly working yet. Once the flow works, technology and automation multiply it.</p>
+    <cite>Micah Prentice</cite>
+  </section>
 
   <section class="card" id="value" aria-labelledby="value-title">
     <p class="eyebrow">Module 1</p>
@@ -454,7 +491,7 @@ details p { color: var(--slate); font-size: 14.5px; padding: 0 0 14px; }
   <section class="card" id="multiplier" aria-labelledby="mult-title">
     <p class="eyebrow">Module 2</p>
     <h2 id="mult-title">The Automation Multiplier</h2>
-    <p class="intro">Automation does not fix a messy operation. It multiplies whatever is already there.</p>
+    <p class="intro">Once the flow works, automation multiplies it. If the flow is still messy, automation just copies the mess faster.</p>
 
     <div class="slider-block">
       <div class="slider-head"><b>Operation Quality</b><span id="qualTick">+3</span></div>
@@ -518,6 +555,10 @@ details p { color: var(--slate); font-size: 14.5px; padding: 0 0 14px; }
     <p class="intro">Short takeaways from the night, in Micah's words.</p>
     <div class="notes">
       <details open>
+        <summary>Micah's Core Thesis</summary>
+        <p>Most of the things that get a business off the ground and create real success are non-scalable. Figure out the non-scalable stuff first: make the calls, do the hard initiatives, and get a real working flow before bringing in technology or automation. Otherwise automation just duplicates something that isn't truly working yet. Once the flow works, technology and automation multiply it.</p>
+      </details>
+      <details>
         <summary>The night was worth 7.5 / 10</summary>
         <p>Valuable more for exposure than content. You can always learn from anything.</p>
       </details>

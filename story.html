@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>The Story | Micah Prentice</title>
+  <meta name="description" content="From one truck at 14 to 25+ employees, exits, real estate, and home service brands powered by Prism." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #FAFBFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --subtle: #94A3B8;
+      --border: #E2E8F0;
+      --accent: #0F172A;
+      --blue: #2563EB;
+      --radius: 18px;
+      --pad-x: clamp(16px, 4vw, 40px);
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: pan-x;
+    }
+
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    /* Top chrome: wordmark, segmented progress bar, counter */
+    .deck-header {
+      padding: max(12px, env(safe-area-inset-top)) var(--pad-x) 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(13, 1fr);
+      gap: 5px;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .seg {
+      height: 3px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s ease;
+    }
+
+    .seg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg.is-past::after,
+    .seg.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .seg.is-past::after {
+      background: #94A3B8;
+    }
+
+    .header-row {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Horizontal swipe/snap track */
+    .track {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      height: 100%;
+      width: 100%;
+    }
+
+    .track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      padding: 4px var(--pad-x) 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 920px;
+      height: 100%;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 2vh, 22px);
+      opacity: 0.35;
+      transform: scale(0.97);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-active .slide-card {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Visual stage */
+    .stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .frame {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #E2E8F0;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frame.is-contain {
+      background: #0F172A;
+    }
+
+    .frame.is-contain img {
+      object-fit: contain;
+    }
+
+    .frame.is-portrait {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .frame.is-portrait img {
+      object-position: center top;
+    }
+
+    /* Two-photo split stage */
+    .pair {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .pair {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 8px;
+      }
+    }
+
+    /* Copy block: ultra short */
+    .copy {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .headline {
+      font-size: clamp(1.35rem, 3.6vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .stat-hero {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      line-height: 1;
+    }
+
+    .stat-num {
+      font-size: clamp(2.4rem, 7vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-unit {
+      font-size: clamp(1.1rem, 2.6vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .sub {
+      font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    /* Final slide: clean typographic credibility card */
+    .now-card {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      padding: clamp(24px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .now-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .now-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .now-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .now-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .now-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Bottom nav controls */
+    .deck-footer {
+      padding: 8px var(--pad-x) max(14px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .footer-row {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #F1F5F9;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .track { scroll-behavior: auto; }
+      .slide-card, .seg::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <header class="deck-header">
+      <div class="progress-segments" id="progress" role="tablist" aria-label="Slide progress"></div>
+      <div class="header-row">
+        <a class="brand" href="/">Micah.</a>
+        <div class="counter" id="counter">01 / 13</div>
+      </div>
+    </header>
+
+    <main class="track" id="track" aria-label="Micah Prentice background slideshow">
+      <!-- 01 -->
+      <section class="slide is-active" data-index="0">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-01-truck.webp" type="image/webp" />
+                <img src="/photos/story-01-truck.jpg" alt="Truck and trailer parked inside the shop in front of a large American flag" width="1280" height="800" loading="eager" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">01 · Age 14 to 17</span>
+            <h1 class="headline">1 truck to 25+ employees.</h1>
+            <p class="sub">Started at 14 with $350. My version of the American dream at 17, running lawn and landscape.</p>
+            <div class="pills">
+              <span class="pill">$350 start</span>
+              <span class="pill">7 employees by 17</span>
+              <span class="pill">120 homes / week</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="slide" data-index="1">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-02-fleet.webp" type="image/webp" />
+                <img src="/photos/story-02-fleet.jpg" alt="Ideal Lawn + Landscape white Ford dump truck backed into the shop bay" width="1280" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">02 · Ideal Lawn + Landscape</span>
+            <h2 class="headline">5 trucks across OKC and Tulsa.</h2>
+            <p class="sub">6,000+ jobs completed, 750+ trees planted, and 3,000+ tons of material installed.</p>
+            <div class="pills">
+              <span class="pill">6,000+ jobs</span>
+              <span class="pill">50+ football fields of sod</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="slide" data-index="2">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame is-contain">
+              <picture>
+                <source srcset="/photos/story-02-evolution.webp" type="image/webp" />
+                <img src="/photos/story-02-evolution.jpg" alt="Split comparison showing burgundy F-250 on early job and white Super Duty on a $58,000 estate install" width="1080" height="1080" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">03 · 2.5 Years Apart</span>
+            <h2 class="headline">$750 job to a $58,000 backyard.</h2>
+            <p class="sub">Right people, tech that measures what matters, and putting pencil to paper on execution.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="slide" data-index="3">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-estate.webp" type="image/webp" />
+                  <img src="/photos/story-02-estate.jpg" alt="Stone retaining wall landscaped with purple and white pansies" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-estate-2.webp" type="image/webp" />
+                  <img src="/photos/story-02-estate-2.jpg" alt="Luxury estate front lawn with edged circular pansy tree ring at golden hour" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">04 · Recurring Revenue</span>
+            <h2 class="headline">Year-round estate maintenance.</h2>
+            <p class="sub">Weekly residential routes and full-property upkeep across Oklahoma City.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="slide" data-index="4">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-install.webp" type="image/webp" />
+                  <img src="/photos/story-02-install.jpg" alt="Finished landscape bed with Japanese maple, red begonias, and chartreuse border" width="1280" height="800" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-turf.webp" type="image/webp" />
+                  <img src="/photos/story-02-turf.jpg" alt="Modern poolside synthetic turf backyard installation with clean stone coping" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">05 · Custom Installs</span>
+            <h2 class="headline">Custom beds and poolside turf.</h2>
+            <p class="sub">Turf backyards around pools so grass clippings never end up in the water.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="slide" data-index="5">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-flowers-shop.webp" type="image/webp" />
+                  <img src="/photos/story-02-flowers-shop.jpg" alt="Bulk spring flowers staged across the shop floor before custom mixing" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-02-flowers-install.webp" type="image/webp" />
+                  <img src="/photos/story-02-flowers-install.jpg" alt="Finished spring flower install bordering a white limestone estate lawn" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">06 · Seasonal Flowers</span>
+            <div class="stat-hero">
+              <span class="stat-num">$225K</span>
+              <span class="stat-unit">a year in flowers</span>
+            </div>
+            <p class="sub">Spring and fall installs, bulk-ordered and custom-mixed for every home.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="slide" data-index="6">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-03-team.webp" type="image/webp" />
+                <img src="/photos/story-03-team.jpg" alt="Sunrise trailer loadouts with mulch pallets and flower flats ready to roll" width="1280" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">07 · Field Operations</span>
+            <h2 class="headline">Morning loadouts. On site by 8 a.m.</h2>
+            <p class="sub">25+ employees dispatched at sunrise across two markets.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="slide" data-index="7">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-03-crew-spreader.webp" type="image/webp" />
+                  <img src="/photos/story-03-crew-spreader.jpg" alt="Ideal Lawn &amp; Landscape crew member in blue branded hoodie spreading fertilizer" width="960" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-03-crew-team.webp" type="image/webp" />
+                  <img src="/photos/story-03-crew-team.jpg" alt="Five Ideal Lawn &amp; Landscape crew members in branded shirts working together on a lakefront estate" width="840" height="1050" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">08 · The Crew</span>
+            <h2 class="headline">Uniformed crews in the field.</h2>
+            <p class="sub">25+ employees running weekly routes and estate installs across OKC and Tulsa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="slide" data-index="8">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="pair">
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-03-oaktree.webp" type="image/webp" />
+                  <img src="/photos/story-03-oaktree.jpg" alt="Micah 35 feet up in an oak tree during Christmas lighting season" width="840" height="1050" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="frame">
+                <picture>
+                  <source srcset="/photos/story-03-boomlift.webp" type="image/webp" />
+                  <img src="/photos/story-03-boomlift.jpg" alt="Articulating boom lift extended into an oak tree at dusk" width="840" height="1050" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">09 · Holiday Lighting</span>
+            <h2 class="headline">35 feet up in an oak tree.</h2>
+            <p class="sub">Built a $300K+/yr seasonal lighting division inside a 4-month window.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="slide" data-index="9">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame is-portrait">
+              <picture>
+                <source srcset="/photos/story-03-gift.webp" type="image/webp" />
+                <img src="/photos/story-03-gift.jpg" alt="Ideal Lawn + Landscape OKC holiday chocolate gift basket on a client doorstep with truck parked outside" width="900" height="1200" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">10 · Client Care</span>
+            <h2 class="headline">Never forgetting the little details.</h2>
+            <p class="sub">Holiday baskets on clients' doorsteps, and building systems that capture those interpersonal details and connect the dots.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="slide" data-index="10">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame is-portrait">
+              <picture>
+                <source srcset="/photos/story-19-portrait.webp" type="image/webp" />
+                <img src="/photos/story-19-portrait.jpg" alt="Micah Prentice at 19 years old" width="900" height="1200" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">11 · Age 19</span>
+            <h2 class="headline">Systems beat hustle.</h2>
+            <p class="sub">Standardize the offer, make it easy to say yes, and connect what you sell to what the field builds.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="slide" data-index="11">
+        <div class="slide-card">
+          <div class="stage">
+            <div class="frame">
+              <picture>
+                <source srcset="/photos/story-04-exit.webp" type="image/webp" />
+                <img src="/photos/story-04-exit.jpg" alt="Roll Luxury Transportation custom interior" width="1280" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="eyebrow">12 · Exits &amp; Real Estate</span>
+            <h2 class="headline">Built, scaled, and exited.</h2>
+            <p class="sub">Sold Roll Luxury Transportation ($150K+ exit) and grew P&amp;L Investments to 50+ units.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="slide" data-index="12">
+        <div class="slide-card">
+          <div class="now-card">
+            <span class="eyebrow">13 · Today</span>
+            <h2 class="headline">Building the system I wished I had at 19.</h2>
+            <p class="sub">Operating home service brands in Tampa and Louisville, powered by software built for the field.</p>
+            <div class="now-grid">
+              <div class="now-item">
+                <strong>Prism</strong>
+                <span>Sales-to-field software for home services.</span>
+              </div>
+              <div class="now-item">
+                <strong>Roxy's Plumbing</strong>
+                <span>Operating plumbing in Tampa, FL.</span>
+              </div>
+              <div class="now-item">
+                <strong>Ugly Sweater Lights</strong>
+                <span>$0 to $250K in year one using our system.</span>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/">micahprentice.com</a>
+              <a class="btn btn-secondary" href="/ugly-sweater-case-study">Ugly Sweater case study</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="deck-footer">
+      <div class="footer-row">
+        <span class="hint" id="hint">Swipe or scroll to advance</span>
+        <div class="nav-btns">
+          <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous slide" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="nav-btn" id="nextBtn" type="button" aria-label="Next slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const track = document.getElementById('track');
+      const slides = Array.from(track.querySelectorAll('.slide'));
+      const total = slides.length;
+      const progress = document.getElementById('progress');
+      const counter = document.getElementById('counter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const hint = document.getElementById('hint');
+      let current = 0;
+      let wheelLock = false;
+
+      // Build clickable progress segments
+      const segs = slides.map((_, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'seg' + (i === 0 ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        btn.addEventListener('click', () => goTo(i));
+        progress.appendChild(btn);
+        return btn;
+      });
+
+      function updateUI(idx) {
+        current = idx;
+        counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+        if (idx > 0 && hint) hint.style.opacity = '0';
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        segs.forEach((s, i) => {
+          s.classList.toggle('is-active', i === idx);
+          s.classList.toggle('is-past', i < idx);
+        });
+      }
+
+      function goTo(idx) {
+        const clamped = Math.max(0, Math.min(total - 1, idx));
+        track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+        updateUI(clamped);
+      }
+
+      // Sync active slide on swipe/scroll
+      let scrollTimer = null;
+      track.addEventListener('scroll', () => {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          if (idx !== current) updateUI(idx);
+        }, 40);
+      }, { passive: true });
+
+      // Buttons
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        }
+      });
+
+      // Vertical mouse wheel / trackpad advances slides smoothly
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && Math.abs(e.deltaY) > 18) {
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          goTo(current + (e.deltaY > 0 ? 1 : -1));
+          setTimeout(() => { wheelLock = false; }, 380);
+        }
+      }, { passive: false });
+
+      // Keep aligned on resize
+      window.addEventListener('resize', () => {
+        track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' });
+      });
+    })();
+  </script>
+</body>
+</html>

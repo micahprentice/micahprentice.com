@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <title>SpaceXMeet | Micah Prentice</title>
-<meta name="description" content="A short SpaceXMeet debrief for Trevor and Josh. Dec 21, 2026, Noblesville, IN." />
+<meta name="description" content="A short SpaceXMeet debrief. Dec 21, 2026, Noblesville, IN." />
 <meta name="theme-color" content="#0B0B0A" />
 <link rel="canonical" href="https://micahprentice.com/spacexmeet" />
 <meta property="og:title" content="SpaceXMeet" />
-<meta property="og:description" content="A short SpaceXMeet debrief for Trevor and Josh." />
+<meta property="og:description" content="A short SpaceXMeet debrief from Noblesville, IN." />
 <meta property="og:image" content="https://micahprentice.com/photos/rundown-meetup.jpg" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="800" />
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Micah Prentice" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="SpaceXMeet" />
-<meta name="twitter:description" content="A short SpaceXMeet debrief for Trevor and Josh." />
+<meta name="twitter:description" content="A short SpaceXMeet debrief from Noblesville, IN." />
 <meta name="twitter:image" content="https://micahprentice.com/photos/rundown-meetup.jpg" />
 <meta name="twitter:image:alt" content="Grok Bot Meetup Indiana, Dec 21, 2026, Noblesville, IN" />
 <link rel="icon" href="/logos/prism-icon-96.png" type="image/png" sizes="96x96" />
@@ -371,23 +371,19 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
   gap: 14px;
   padding-top: 8px;
 }
-.who {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--hair-inv);
-}
-.who button {
-  min-height: 44px;
-  padding: 0 12px;
-  color: rgba(245, 242, 234, 0.62);
+.answer input[type="text"] {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  padding: 12px;
   font-size: 15px;
-  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.05);
+  caret-color: var(--ivory);
 }
-.who button + button { border-left: 1px solid var(--hair-inv); }
-.who button[aria-pressed="true"] {
-  background: var(--ivory);
-  color: var(--night);
-}
+.answer input[type="text"]::placeholder { color: rgba(245, 242, 234, 0.38); }
 .value-row {
   display: flex;
   justify-content: space-between;
@@ -557,7 +553,7 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
         <div class="hero-copy">
           <h1>SpaceXMeet</h1>
           <p class="sub">Noblesville, IN · Dec 21, 2026</p>
-          <p class="take">Worth it for the room. Josh had a stronger grip on Grok Bot than most.</p>
+          <p class="take">Worth it for the room. Sharp builders, real energy, and plenty to test.</p>
         </div>
       </div>
     </section>
@@ -626,11 +622,8 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
     <section class="beat" data-beat="3" aria-label="Your answer">
       <form class="answer" id="form">
         <p class="eyebrow">Your answer</p>
-        <h2>Your turn, Trevor &amp; Josh.</h2>
-        <div class="who" role="group" aria-label="Who are you?">
-          <button type="button" data-who="Trevor" aria-pressed="false">Trevor</button>
-          <button type="button" data-who="Josh" aria-pressed="false">Josh</button>
-        </div>
+        <h2>Your turn.</h2>
+        <input id="name" type="text" maxlength="80" placeholder="Your name" autocomplete="name" aria-label="Your name" />
         <div class="value-row"><b>Value Tonight</b><span class="serif-num" id="valueOut">7</span></div>
         <input id="value" type="range" min="0" max="10" step="1" value="7" aria-label="Value tonight from 0 to 10" />
         <label for="note">Anything you learned tonight, or already knew that you wish would've been said?</label>
@@ -663,7 +656,6 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
   let paused = false;
   let hold = false;
   let timer = null;
-  let who = "";
 
   function fillRange(el) {
     const pct = ((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100;
@@ -673,7 +665,7 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
   function persist() {
     try {
       localStorage.setItem(STORE, JSON.stringify({
-        who: who,
+        name: document.getElementById("name").value,
         value: document.getElementById("value").value,
         note: document.getElementById("note").value
       }));
@@ -685,19 +677,16 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
       const raw = localStorage.getItem(STORE);
       if (!raw) return;
       const saved = JSON.parse(raw);
-      who = saved.who || "";
       if (saved.value != null) document.getElementById("value").value = saved.value;
+      document.getElementById("name").value = saved.name || "";
       document.getElementById("note").value = saved.note || "";
     } catch (err) {}
     document.getElementById("valueOut").textContent = document.getElementById("value").value;
     fillRange(document.getElementById("value"));
-    document.querySelectorAll("[data-who]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", btn.dataset.who === who ? "true" : "false");
-    });
   }
 
   function summary() {
-    const name = who || "Guest";
+    const name = document.getElementById("name").value.trim() || "Guest";
     const value = document.getElementById("value").value;
     const note = document.getElementById("note").value.trim() || "(no note yet)";
     return [
@@ -802,13 +791,7 @@ h1 { font-size: clamp(48px, 12vw, 84px); color: var(--ivory); }
     if (e.key === " ") { e.preventDefault(); paused = !paused; paint(); }
   });
 
-  document.querySelectorAll("[data-who]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      who = btn.dataset.who;
-      persist();
-      restore();
-    });
-  });
+  document.getElementById("name").addEventListener("input", persist);
   document.getElementById("value").addEventListener("input", (e) => {
     document.getElementById("valueOut").textContent = e.target.value;
     fillRange(e.target);

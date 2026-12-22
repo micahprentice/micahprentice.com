@@ -16,7 +16,10 @@
 <meta name="twitter:title" content="Ugly Sweater Lights: $0 to $250K in one year | Micah Prentice" />
 <meta name="twitter:description" content="Built Ugly Sweater Holiday Lighting in Tampa from $0 to $250K in one year using our proven system that works." />
 <meta name="twitter:image" content="https://micahprentice.com/og-micah.jpg" />
-<link rel="icon" href="logos/prism-icon-96.png" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -135,8 +138,8 @@ picture { display: contents; }
   border-bottom: 1px solid transparent; transition: border-color .25s, box-shadow .25s, background .25s;
 }
 #nav.scrolled { border-color: var(--border-light); box-shadow: 0 6px 24px rgba(12,26,46,0.06); background: rgba(255,255,255,0.86); }
-.nav-logo { font-size: 18px; font-weight: 800; text-decoration: none; letter-spacing: -0.6px; flex-shrink: 0; }
-.nav-logo span { color: var(--primary); }
+.nav-logo { flex-shrink: 0; display: flex; align-items: center; text-decoration: none; line-height: 0; }
+.nav-logo img { display: block; height: 22px; width: auto; }
 .nav-links { display: flex; gap: 2px; align-items: center; flex: 1; justify-content: center; }
 .nav-link {
   padding: 7px 13px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted);
@@ -258,7 +261,7 @@ picture { display: contents; }
 <body>
 <div id="scroll-progress"></div>
 <nav id="nav">
-  <a href="/" class="nav-logo">Micah<span>.</span></a>
+  <a href="/" class="nav-logo" aria-label="Micah"><img src="/logos/micah-wordmark.svg" alt="Micah" width="81" height="22" /></a>
   <div class="nav-links">
     <a href="/#home-services" class="nav-link">Home Services</a>
     <a href="/#leverage" class="nav-link">Leverage</a>

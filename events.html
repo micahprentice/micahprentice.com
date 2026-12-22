@@ -16,7 +16,10 @@
 <meta name="twitter:title" content="Custom event tech. Without the lock-in. | Micah Prentice" />
 <meta name="twitter:description" content="Registration, RSVPs, check-in, attendee portals, and follow-up for corporate events. Built to your brand in days, owned by you, no per-registrant licensing." />
 <meta name="twitter:image" content="https://micahprentice.com/og-micah.jpg" />
-<link rel="icon" href="logos/prism-icon-96.png" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -242,9 +245,9 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid transparent; transition: border-color .25s, box-shadow .25s, background .25s;
 }
 #nav.scrolled { border-color: var(--border-light); box-shadow: 0 6px 24px rgba(12,26,46,0.06); background: rgba(255,255,255,0.86); }
-.nav-logo { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 800; text-decoration: none; letter-spacing: -0.4px; flex-shrink: 0; display: flex; align-items: center; gap: 2px; }
-.nav-logo span { color: var(--pink); }
-.nav-crumb { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border); }
+.nav-logo { flex-shrink: 0; display: flex; align-items: center; text-decoration: none; line-height: 0; }
+.nav-logo img { display: block; height: 22px; width: auto; }
+.nav-crumb { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; color: var(--muted); letter-spacing: 0; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border); }
 .nav-links { display: flex; gap: 2px; align-items: center; flex: 1; justify-content: center; }
 .nav-link {
   padding: 7px 13px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted);
@@ -566,7 +569,7 @@ section { padding: 88px 0; }
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="/" class="nav-logo">Micah<span>.</span><span class="nav-crumb">Events</span></a>
+  <a href="/" class="nav-logo" aria-label="Micah"><img src="/logos/micah-wordmark.svg" alt="Micah" width="81" height="22" /><span class="nav-crumb">Events</span></a>
   <div class="nav-links">
     <a href="#who" class="nav-link">Who it's for</a>
     <a href="#build" class="nav-link">What I build</a>
